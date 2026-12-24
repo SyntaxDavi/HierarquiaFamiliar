@@ -9,8 +9,8 @@
 <style>
 /* Inspiração: panos de parede bordados das cozinhas do Sul. Linha azul = pai, vermelha = mãe, amarela = quem está vendo. */
 :root{color-scheme:light;
- --mesa:#f4f6f8;--pano:#fff;--trama:#0f172a0a;--tx:#1f2733;--tx2:#6b7686;--bd:#e3e7ec;
- --pai:#2f68b5;--paif:#f2f7fd;--mae:#b8434a;--maef:#fdf4f4;--eu:#8a6a16;--euf:#fffaed;--eul:#c9a44a;
+ --mesa:#f4f6f8;--pano:#fff;--tx:#1f2733;--tx2:#6b7686;--bd:#e3e7ec;
+ --pai:#2f68b5;--fio:#94aed6;--paif:#f2f7fd;--mae:#b8434a;--maef:#fdf4f4;--eu:#8a6a16;--euf:#fffaed;--eul:#c9a44a;
  --ac:#2b3545;--acx:#fff;--duv:#8a5a1d;--duvf:#fdf8f0;--som:#0f172a14}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%}
@@ -37,9 +37,6 @@ header nav b{display:inline-block;min-width:21px;padding:0 6px;border-radius:11p
 #corpo{flex:1;display:flex;min-height:0}
 #area{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 #ferr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 20px}
-.seg{display:flex;border:1px solid var(--bd);border-radius:9px;background:var(--pano);padding:2px;flex:none}
-.seg button{border:0;min-height:36px;padding:4px 13px;display:flex;gap:7px;align-items:center;background:none;color:var(--tx2);border-radius:7px;white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--mesa);color:var(--tx);font-weight:600}
 #busca{position:relative;flex:1 1 130px;max-width:270px}
 #achados{position:absolute;z-index:30;top:calc(100% + 4px);left:0;min-width:100%;width:max-content;max-width:min(360px,80vw);max-height:300px;overflow:auto;background:var(--pano);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px var(--som);padding:4px}
 #achados li{padding:7px 10px;border-radius:7px;cursor:pointer;line-height:1.3}#achados li[aria-selected=true],#achados li:hover{background:var(--mesa)}
@@ -47,37 +44,42 @@ header nav b{display:inline-block;min-width:21px;padding:0 6px;border-radius:11p
 .vista{flex:1;min-height:0;overflow:auto;padding:22px 20px 60px}
 .vista>*{max-width:1180px;margin-inline:auto}
 
-/* árvore */
-#v-arvore{flex:1;min-height:0;position:relative}
-#tela{position:absolute;inset:0;overflow:hidden;overflow:clip;touch-action:none;cursor:grab;background:var(--pano) radial-gradient(circle,var(--trama) 1.1px,transparent 1.3px) 0 0/9px 9px;border-top:1px solid var(--bd)}
-#tela.pega{cursor:grabbing}#tela:focus-visible{outline-offset:-4px}
-#mundo{position:absolute;left:0;top:0;transform-origin:0 0}
-#mundo svg.fios{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.suave{transition:transform .32s ease-out}
-.c{position:absolute;width:var(--w);min-height:54px;text-align:left;padding:7px 12px 8px;border-radius:9px;line-height:1.25;background:var(--f);border:2px solid var(--l);display:flex;flex-direction:column;justify-content:center;touch-action:none;overflow:hidden;box-shadow:0 1px 3px var(--som)}
-.c:hover{border-color:var(--t);box-shadow:0 3px 10px var(--som)}
-.c .nm{font-weight:600;font-size:15px;overflow-wrap:anywhere}.c .sb{font-size:12.5px;color:var(--t)}
-.c .tg{font-size:12px;display:flex;gap:4px 10px;flex-wrap:wrap;margin-top:1px}
-.c.duv{border-style:dashed;background:var(--pano)}
-.c.grupo{background:var(--pano);box-shadow:4px 4px 0 -1px var(--f),4px 4px 0 1px var(--l);overflow:visible}
-.c.trilha{box-shadow:0 0 0 2px var(--tx)}
-.c.sel{box-shadow:0 0 0 4px var(--tx)}
+/* árvore: antepassados acima, filhos abaixo, cada nível um passo para a direita */
+#v-arvore{background:var(--pano);border-top:1px solid var(--bd);padding-top:12px}
+#mundo{max-width:680px}#mundo>.sub{margin-bottom:14px}#mundo>.no+.no{margin-top:24px}
+.cima>li,.baixo>li{--pas:max(4px,calc(18px - 2px*var(--nv)));--x:calc(var(--pas)*.45);position:relative;padding-left:var(--pas)}
+.cima>li{padding-bottom:10px}.baixo>li{padding-top:10px}
+.cima,.corpo{position:relative}
+/* linhas: o canto que chega em cada cartão e o traço que segue até o próximo */
+.cima>li+li::before,.baixo>li:not(:last-child)::before,li>.no>.cima::before,li>.no>.corpo::before{content:"";position:absolute;left:calc(var(--x) - var(--pas));top:0;bottom:0;border:0 solid var(--fio);border-left-width:2px}
+.cima>li+li::before,.baixo>li:not(:last-child)::before{left:var(--x)}
+.cima>li>.no>.cima::before{content:none}.baixo>li>.no>.cima::before{top:-18px}
+li>.no>.corpo::before{width:calc(var(--pas) - var(--x))}
+.baixo>li>.no>.corpo::before{top:-18px;bottom:auto;height:42px;border-bottom-width:2px;border-bottom-left-radius:min(8px,var(--pas))}
+.cima>li>.no>.corpo::before{top:22px;bottom:-18px;border-top-width:2px;border-top-left-radius:min(8px,var(--pas))}
+.cartao{position:relative;z-index:1;max-width:520px;background:var(--f);border:1.5px solid var(--l);border-radius:9px;overflow:hidden;box-shadow:0 1px 3px var(--som)}
+.cartao.duv{border-style:dashed;background:var(--pano)}
+.cartao.lado{display:flex}.gente{flex:1;min-width:0}
+.tit{font-size:13px;font-weight:600;color:var(--tx2);padding:5px 12px 0}
+.um{display:flex}.um+.um{border-top:1px solid var(--bd)}.um.E{background:var(--euf)}
+.cartao button{border:0;border-radius:0;background:none;min-height:46px;line-height:1.25}.cartao button:hover{background:var(--mesa)}.cartao button:focus-visible{outline-offset:-3px}
+.c{flex:1;min-width:0;text-align:left;padding:5px 12px}
+.c .nm{display:block;font-weight:600;overflow-wrap:anywhere}.c .sb{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13px;color:var(--tx2)}
+.cartao .c.sel{background:var(--euf);box-shadow:inset 0 0 0 3px var(--tx)}
+.cartao .abre{flex:none;color:var(--pai);font-size:14px;font-weight:600;padding:5px 12px;border-left:1px solid var(--bd)}
+.cartao>.abre{display:block;width:100%;text-align:left;border-left:0;border-top:1px solid var(--bd)}
+.cartao.lado>.abre{width:92px;text-align:center;padding:5px 6px;border-top:0;border-left:1px solid var(--bd)}
+.novo>.no>.corpo>.cartao{animation:surge .5s ease-out}@keyframes surge{from{opacity:.15}}
 .duvt{color:var(--duv);font-weight:600}.mem{color:var(--tx2);display:inline-flex;gap:5px;align-items:center}.mem svg{width:11px;height:11px;flex:none}
-
-.resumo .c{min-height:0;padding:3px 8px 4px;border-width:1.5px;border-radius:7px;box-shadow:none}.resumo .sb,.resumo .tg{display:none}.resumo .nm{font-size:16px;line-height:1.08;font-weight:500}.resumo .c.sel{box-shadow:0 0 0 4px var(--tx)}.resumo .c.trilha{box-shadow:0 0 0 2px var(--tx)}
-.longe .c{padding:3px 9px}.longe .sb,.longe .tg{display:none}.longe .nm{font-size:19.5px;line-height:1.12}
-#gers{position:absolute;inset:0 auto 0 0;width:108px;overflow:hidden;background:linear-gradient(90deg,var(--pano) 68%,transparent);border-right:1px solid var(--bd);pointer-events:none}
-#gers span{position:absolute;left:0;width:108px;padding:0 0 0 6px;white-space:nowrap;display:flex;align-items:center;font-size:.74rem;font-weight:600;color:var(--tx2);line-height:1.2}
-.cu{display:none}#zoom button{white-space:nowrap}#zoom{margin-left:auto;display:flex;gap:6px;flex:none}
-#leg{position:absolute;z-index:3;left:14px;bottom:12px;display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--tx2);background:var(--pano);padding:3px 8px;border-radius:7px;pointer-events:none}#leg i{width:24px;height:14px;border:1.5px dashed var(--tx2);border-radius:4px}
-#dica{position:absolute;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ac);color:var(--acx);border-radius:10px;padding:9px 16px;font-size:.92rem;line-height:1.35;width:max-content;max-width:calc(100% - 32px);pointer-events:none;text-align:center}
+#recolher{margin-left:auto;white-space:nowrap}
 
 /* gerações */
-.ger{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 26px;padding:20px 0;border-top:1px solid var(--bd)}
-.ger:first-child{border:0;padding-top:0}
-.ger h2{font-size:1.3rem}.ger>div:first-child p{color:var(--tx2);font-size:.9rem}
+.ger{border-top:1px solid var(--bd);padding:6px 0}.ger:first-child{border-top:0}
+.ger summary{display:flex;align-items:center;gap:4px 12px;min-height:48px;cursor:pointer;list-style:none}.ger summary::-webkit-details-marker{display:none}
+.ger summary::after{content:"+";margin-left:auto;padding:0 6px;font-size:1.3rem;color:var(--pai)}.ger[open]>summary::after,.ger details[open]>summary::after{content:"−"}
+.ger h2{font-size:1.3rem}.ger summary span{color:var(--tx2);font-size:.9rem;white-space:nowrap}.ger>.lados{padding:4px 0 14px}
 .lados{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px 22px}
-.lados h3{font:600 .9rem "Segoe UI",system-ui,sans-serif;color:var(--t);margin-bottom:7px}
+.lados h3{font:600 .9rem "Segoe UI",system-ui,sans-serif;color:var(--t);margin-bottom:7px}.lados summary h3{margin:0}
 .ln{display:block;width:100%;text-align:left;line-height:1.35;background:var(--f);border:1px solid var(--l);border-left-width:5px;margin-bottom:7px;padding:8px 12px}
 .ln.duv{border-style:dashed;border-left-style:solid;background:var(--pano)}.ln.sel{outline:3px solid var(--tx)}
 .ln b{font-weight:600;display:block;overflow-wrap:anywhere}.ln small{display:block;font-size:.84rem;color:var(--tx2)}.ln small.sb{color:var(--t)}.ln small.duvt{color:var(--duv)}
@@ -85,17 +87,19 @@ header nav b{display:inline-block;min-width:21px;padding:0 6px;border-radius:11p
 /* perguntas e pistas */
 .estreita{max-width:760px}
 .vista h2.tt{font-size:1.6rem;margin-bottom:6px}.sub{color:var(--tx2)}
-#pontos{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 18px}
-#pontos svg{width:17px;height:17px;color:var(--bd)}#pontos svg.f{color:var(--mae)}
+
+
 .q{background:var(--pano);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:12px}
 .q p{font-weight:600;overflow-wrap:anywhere}.q small{color:var(--tx2);display:block;font-size:.9rem;margin-top:2px}
 .q form{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}.q input{flex:1 1 220px;width:auto}
-.q textarea{flex:1 1 100%}.gq h3{font-size:1.15rem;margin:20px 0 8px}.gq:first-child h3{margin-top:0}
+.q textarea{flex:1 1 100%}
 .q.ok{background:none}.q .rs{flex:1 1 200px;border-left:4px solid var(--eul);padding-left:10px;overflow-wrap:anywhere;white-space:pre-wrap}
 .q button[aria-pressed=true]{background:var(--ac);color:var(--acx)}
 .acoes{background:var(--pano);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-top:22px}
 .acoes h3{font-size:1.15rem;margin-bottom:4px}.acoes+.acoes{margin-top:12px}
 .fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#qs{margin-top:16px}.sec{border-top:1px solid var(--bd)}.sec>summary{display:flex;align-items:center;gap:12px;padding:14px 0;font-weight:600;font-size:1.1rem;cursor:pointer;list-style:none}.sec>summary::-webkit-details-marker{display:none}.sec>summary::before{content:"+";width:1em;color:var(--tx2)}.sec[open]>summary::before{content:"−"}.sec>summary span{flex:1}.sec>summary small{color:var(--tx2);font-weight:400;font-size:.9rem}.sec ol{list-style:none;padding:0;margin:0 0 10px}
+.tempo li{display:flex;gap:16px;padding:9px 0}.tempo b{flex:none;width:3em}
 .pista{padding:18px 0;border-top:1px solid var(--bd)}.pista h3{font-size:1.15rem}.pista p{margin-top:5px;overflow-wrap:anywhere}
 .grau{font-size:.88rem;color:var(--duv);font-weight:600}
 
@@ -118,10 +122,8 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 
 /* explorar */
 #ex{max-width:620px}#v-exp{padding-top:12px}
-.rol,#ramos{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;position:relative;padding:3px;align-items:center;overscroll-behavior-x:contain}.rol::-webkit-scrollbar,#ramos::-webkit-scrollbar{display:none}
-.rol button,#ramos button{flex:none;border-radius:20px;white-space:nowrap;padding:6px 14px;font-size:.92rem}
-.rol button[aria-pressed=true],#ramos button[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
-#ramos{flex:1 1 100%;order:3;min-width:0}
+.rol{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;position:relative;padding:3px;align-items:center;overscroll-behavior-x:contain}.rol::-webkit-scrollbar{display:none}
+.rol button{flex:none;border-radius:20px;white-space:nowrap;padding:6px 14px;font-size:.92rem}
 .lin{gap:2px;margin-top:6px}.lin button{border:0;background:none;padding:6px 7px;color:var(--pai)}.lin button[aria-current]{color:var(--tx);font-weight:700}.lin span{color:var(--tx2);flex:none}
 .bl{margin-top:18px}.bl h3,.bl summary{font:600 .9rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin:0 4px 6px}
 .bl summary{cursor:pointer;color:var(--pai);display:flex;align-items:center;min-height:44px;margin-bottom:0}.bl summary::after{content:"+";margin-left:auto;font-size:1.2rem;font-weight:400}.bl[open] summary::after{content:"−"}
@@ -131,10 +133,9 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 .fx{background:var(--pano);border:1px solid var(--bd);border-top:3px solid var(--pai);border-radius:12px;padding:14px 16px;margin-top:6px}.fx:focus{outline:none}
 .fx h2{font-size:1.45rem;overflow-wrap:anywhere}.fx .rel{color:var(--pai);padding:0;margin-top:2px}.fx .dd{color:var(--tx2)}.fx .mem{margin-left:10px}.fx .fila{margin-top:12px}
 .quem{border-top:1px solid var(--bd);padding-top:6px}.quem p{color:var(--tx2);font-size:.9rem;margin:0 4px 8px}
-#ir{width:auto;flex:0 1 190px}#ramosel{display:none}
+#ir{width:auto;flex:0 1 190px}
 @media(max-width:1240px){header{grid-template-columns:1fr}#titulo,header nav{grid-column:1;justify-self:center}}
 @media(max-width:760px){
- #gers{width:74px}#gers span{width:68px;font-size:.72rem;padding:0 5px;white-space:normal}
  html{font-size:15px}body{font-size:1rem}input,select,textarea{font-size:16px}
  header{padding:7px 14px}#titulo{font-size:1.4rem}
  body{padding-bottom:calc(51px + env(safe-area-inset-bottom))}
@@ -143,48 +144,43 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
  header nav b{font-size:.68rem;line-height:16px;min-width:16px;padding:0 4px;margin-left:2px}
  button,input,select,summary{min-height:44px}#fechar{width:44px;height:44px}.cam button{min-height:44px;min-width:44px}.pista a{display:inline-block;padding:10px 0}
  #aviso{bottom:calc(72px + env(safe-area-inset-bottom))}
- #ramos{display:none}#ramosel{display:block}#ir,#ramosel{flex:0 1 44%;width:0;min-width:0;padding:6px 8px}
- #ferr{padding:7px 14px;gap:8px}.seg button{padding:4px 9px}.lg{display:none}.cu{display:inline!important}#busca{max-width:none}#achados{max-width:calc(100vw - 28px)}
+ #ir{flex:0 1 44%;width:0;min-width:0;padding:6px 8px}
+ #ferr{padding:7px 14px;gap:8px}#busca{max-width:none}#achados{max-width:calc(100vw - 28px)}
  .vista{padding:14px 14px 40px}#v-exp{padding-top:2px}.lin{margin-top:0}.lin button{min-height:40px;font-size:.88rem;padding:4px 6px}.bl{margin-top:14px}.fx{padding:12px 14px}.fx h2{font-size:1.3rem}.fx .fila button{flex:1;min-height:42px;padding:6px}
- .ln{border-width:0 0 1px 3px;border-radius:0;margin:0;padding:7px 12px;background:var(--pano);border-bottom-color:var(--bd)}.ln .fa{display:none}.ger{padding:14px 0;gap:8px}.ger h2{font-size:1.1rem}.vista h2.tt{font-size:1.3rem}.q{padding:12px 14px;margin-bottom:8px}.acoes{padding:14px}.pista{padding:14px 0}.pista h3{font-size:1.05rem}
- #zoom{position:absolute;z-index:5;bottom:10px;right:10px}#zoom button{min-width:42px;min-height:42px;padding:4px 11px;font-size:.88rem;box-shadow:0 2px 8px var(--som)}#dica{bottom:70px}#leg{bottom:64px}#v-arvore:has(#dica:not([hidden])) #leg{display:none}
- .ger{grid-template-columns:minmax(0,1fr)}
+ .ln{border-width:0 0 1px 3px;border-radius:0;margin:0;padding:7px 12px;background:var(--pano);border-bottom-color:var(--bd)}.ln .fa{display:none}.ger h2{font-size:1.1rem}.vista h2.tt{font-size:1.3rem}.q{padding:12px 14px;margin-bottom:8px}.acoes{padding:14px}.pista{padding:14px 0}.pista h3{font-size:1.05rem}
+ #recolher{position:absolute;z-index:5;right:12px;bottom:12px;box-shadow:0 2px 8px var(--som)}#v-arvore{padding-bottom:72px}
+ /* com a pessoa aberta embaixo, sobra espaço para o cartão dela subir */
+ #corpo:has(#painel:not([hidden])) #v-arvore{padding-bottom:78dvh}#corpo:has(#painel:not([hidden])) #recolher{display:none}
  #painel{position:fixed;z-index:40;inset:auto 0 0 0;width:auto;max-height:72dvh;padding:14px 16px 24px;border:0;border-top:3px solid var(--tx);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px var(--som)}
  #painel.alto{max-height:88dvh}}
-@media(max-width:360px){#zoom button{padding:4px 8px;font-size:.86rem}}
-@media(min-width:761px){.rol,#ramos{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:761px){.rol{flex-wrap:wrap}.cima>li,.baixo>li{--pas:max(16px,calc(34px - 2px*var(--nv)))}.cartao.lado>.abre{width:120px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
 <h1 id="titulo">Família Muller</h1>
 <nav aria-label="Partes da página">
-<button data-v="exp">Explorar</button><button data-v="arvore">Árvore</button><button data-v="ger">Gerações</button><button data-v="per">Perguntas<b id="nper"></b></button><button data-v="pis">Pistas</button>
+<button data-v="exp">Explorar</button><button data-v="arvore">Árvore</button><button data-v="ger">Gerações</button><button data-v="per">Perguntas<b id="nper"></b></button><button data-v="pis">Histórias</button>
 </nav>
 </header>
 <div id="corpo">
 <main id="area">
 <div id="ferr">
-<select id="ir" aria-label="Ir para uma parte da família"></select><select id="ramosel" aria-label="Que ramo da família mostrar"></select>
-<div id="ramos" role="group" aria-label="Que ramo da família mostrar"></div>
+<select id="ir" aria-label="Ir para uma parte da família"></select>
 <div id="busca"><input id="nome" type="search" placeholder="Buscar nome" aria-label="Buscar pessoa pelo nome" role="combobox" aria-expanded="false" aria-controls="achados" aria-autocomplete="list" autocomplete="off"><ul id="achados" role="listbox" aria-label="Pessoas encontradas" hidden></ul></div>
-<div id="zoom"><button id="eu">Centralizar</button><button id="ajustar">Ver tudo</button><button id="menos" aria-label="Diminuir">−</button><button id="mais" aria-label="Aumentar">+</button></div>
+<button id="recolher" type="button" hidden>Recolher tudo</button>
 </div>
 <section id="v-exp" class="vista" aria-label="Explorar a família"><div id="ex"></div></section>
-<section id="v-arvore" aria-label="Árvore da família">
-<div id="tela" tabindex="0" role="group" aria-label="Árvore. Use as setas para andar e as teclas mais e menos para o tamanho."><div id="mundo"></div><div id="gers" aria-hidden="true"></div></div>
-<p id="leg"><i></i>Tracejado: falta confirmar</p>
-<p id="dica">Toque em alguém para ver os detalhes. Para ver menos gente, escolha um ramo em cima.</p>
-</section>
+<section id="v-arvore" class="vista" aria-label="Árvore da família" hidden><div id="mundo"></div></section>
 <section id="v-ger" class="vista" aria-label="Família por geração" hidden></section>
 <section id="v-per" class="vista" aria-label="Perguntas" hidden><div class="estreita">
-<h2 class="tt">Perguntas para confirmar</h2><p class="sub" id="cont"></p><div id="pontos" aria-hidden="true"></div>
-<ol id="qs"></ol>
+<h2 class="tt">Perguntas para confirmar</h2><p class="sub" id="cont"></p>
+<div id="qs"></div>
 <div class="acoes"><h3>Enviar para o Davi</h3><p>O que você preencher aqui fica só no seu aparelho. Copie e mande para o Davi, que atualiza a árvore para todo mundo.</p><div class="fila"><button class="p" id="copiar">Copiar respostas para o Davi</button></div></div>
 <div class="acoes"><h3>Guardar uma cópia</h3><p>Se preencheu bastante coisa, salve um backup para não perder.</p><div class="fila"><button id="exportar">Salvar backup</button><button id="importar">Abrir backup</button><input type="file" id="arq" accept=".json" aria-label="Arquivo de backup" hidden></div></div>
 </div></section>
-<section id="v-pis" class="vista" aria-label="Pistas" hidden><div class="estreita"><h2 class="tt">O que a pesquisa pública encontrou</h2><p class="sub" style="margin-bottom:16px">Cada pista diz o quanto ela é certa. Os links abrem a fonte.</p><div id="ps"></div></div></section>
+<section id="v-pis" class="vista" aria-label="Histórias" hidden><div class="estreita"><h2 class="tt">Histórias da família</h2><p class="sub" style="margin-bottom:16px">O que veio dos avós, do livro da família e dos registros públicos.</p><div id="ps"></div></div></section>
 </main>
 <aside id="painel" aria-label="Pessoa escolhida" hidden></aside>
 </div>
@@ -498,18 +494,36 @@ const BASE=[
 ];
 /* t: 'sn' (sim ou não) ou 'tx'; campo: atualiza a pessoa; ok: ids cuja dedução o "sim" confirma */
 const PERGUNTAS=[
-{"id": "documento", "t": "tx", "g": "Sobre o Francisco", "q": "O RG do Francisco ou a certidão de casamento traz os pais como Estevão (ou Stefano) Müller e Ana Maria Weber? Como está escrito?", "m": "O Francisco já confirmou os nomes. O papel mostra a grafia certa."},
-{"id": "doisleopoldos", "t": "tx", "g": "Sobre o Francisco", "q": "Quem se chamava Leopoldo Camilo: o irmão do Francisco, o tio que morou em Capanema, ou os dois?", "m": "Nos registros do tio aparece só Leopoldo."},
-{"id": "conjirmaos", "t": "tx", "g": "Sobre o Francisco", "q": "Com quem os irmãos do Francisco casaram, quais filhos tiveram e onde foram morar?", "m": "Vale um irmão de cada vez, com o que lembrarem."},
-{"id": "mesjose", "t": "tx", "g": "Sobre a Iría", "q": "Em que mês de 1991 o José Arthur, pai da Iría, faleceu?", "m": "A lápide mostra dia 25, mas as flores cobrem o mês na foto."},
-{"id": "irmaosvivos", "t": "tx", "g": "Sobre a Iría", "q": "Quais irmãos da Iría ainda estão vivos, e em que cidade moram?", "m": "O livro já trouxe os casamentos e os filhos. Só a cidade, sem endereço."},
-{"id": "cidadecas", "t": "tx", "g": "Casamento e mudança", "q": "Em que cidade o Francisco e a Iría casaram, em 1970?", "m": "É nesse cartório que está a certidão com o nome dos pais dos dois."},
-{"id": "missal", "t": "tx", "g": "Casamento e mudança", "q": "Quando a família chegou a Missal, e de que cidade veio?", "m": "Vale contar também quem veio junto."},
+{"id": "missal", "t": "tx", "g": "Comece por estas", "q": "Quando a família chegou a Missal, e de que cidade veio?", "m": "Vale contar também quem veio junto."},
+{"id": "filhosfi", "t": "tx", "g": "Comece por estas", "q": "Em que ordem nasceram o Jair, o Davi Antônio, o Jean e a Janice, e em que cidade?", "m": "O livro da família Vuaden também cita só esses quatro filhos."},
+{"id": "cidadecas", "t": "tx", "g": "Comece por estas", "q": "Em que cidade o Francisco e a Iría casaram, em 1970?", "m": "É nesse cartório que está a certidão com o nome dos pais dos dois."},
+{"id": "conjirmaos", "t": "tx", "g": "Comece por estas", "q": "Com quem os irmãos do Francisco casaram, quais filhos tiveram e onde foram morar?", "m": "Vale um irmão de cada vez, com o que lembrarem."},
+{"id": "irmaosvivos", "t": "tx", "g": "Comece por estas", "q": "Quais irmãos da Iría ainda estão vivos, e em que cidade moram?", "m": "O livro já trouxe os casamentos e os filhos. Só a cidade, sem endereço."},
+{"id": "casainf", "t": "tx", "g": "Infância", "q": "Como era a casa e o lugar onde cada um cresceu?", "m": "Se era perto de rio, igreja ou venda, isso ajuda a achar o lugar."},
+{"id": "lingua", "t": "tx", "g": "Infância", "q": "Que língua se falava em casa? Ainda lembram de alguma palavra, reza ou música?", "m": "Se puder, grave no celular. É o tipo de coisa que se perde."},
+{"id": "escola", "t": "tx", "g": "Infância", "q": "Onde estudaram, e até que série?", "m": ""},
+{"id": "trabalho", "t": "tx", "g": "Infância", "q": "O que a família plantava e criava? Com que idade começaram a trabalhar?", "m": ""},
+{"id": "comoestevao", "t": "tx", "g": "Pais e avós", "q": "Como eram o Estevão e a Ana Maria? O que faziam, e do que gostavam?", "m": "São os pais do Francisco."},
+{"id": "comojose", "t": "tx", "g": "Pais e avós", "q": "Como eram o José Arthur e a Wilma? O que faziam, e do que gostavam?", "m": "São os pais da Iría."},
+{"id": "avosvivos", "t": "tx", "g": "Pais e avós", "q": "Vocês chegaram a conhecer algum dos avós? O que lembram deles?", "m": "O avô Emilio morreu em 1949, quando a Iría era pequena. Falta saber quando a avó Elisabetha morreu."},
+{"id": "origemmuller", "t": "tx", "g": "Pais e avós", "q": "De onde diziam que os Müller vieram? Falavam de alguma cidade ou país?", "m": "É a maior falta da árvore: não se sabe de onde veio o primeiro Müller."},
+{"id": "pequenos", "t": "tx", "g": "Pais e avós", "q": "Algum irmão ou irmã morreu pequeno e não está na árvore?", "m": "Era comum naquela época, e muitas vezes não ficou registrado."},
+{"id": "tumulo", "t": "tx", "g": "Pais e avós", "q": "Onde o Estevão e a Ana Maria estão enterrados?", "m": "Uma foto da lápide confirma as datas, como aconteceu com a Wilma."},
+{"id": "mesjose", "t": "tx", "g": "Pais e avós", "q": "Em que mês de 1991 o José Arthur, pai da Iría, faleceu?", "m": "A lápide mostra dia 25, mas as flores cobrem o mês na foto."},
+{"id": "daviant", "t": "tx", "g": "Pais e avós", "q": "Em que ano o Davi Antônio nasceu, e em que ano faleceu?", "m": ""},
+{"id": "conheceram", "t": "tx", "g": "Casamento e mudança", "q": "Como vocês se conheceram, e como foi a festa do casamento?", "m": "Quem foram os padrinhos também ajuda."},
+{"id": "comecomissal", "t": "tx", "g": "Casamento e mudança", "q": "Como era Missal quando chegaram? O que já tinha, e o que era mato?", "m": ""},
 {"id": "saojose", "t": "sn", "g": "Casamento e mudança", "q": "A família já morou na Linha São José, em Missal?", "m": "Uma família Müller foi das primeiras de lá. Falta saber se é a nossa ou se é parente."},
 {"id": "ceu64", "t": "tx", "g": "Casamento e mudança", "q": "Alguém da família morou em Céu Azul ou em Capanema? Quem, e quando?", "m": "Em 1964, um grupo saiu de Piratuba (SC) para Céu Azul."},
-{"id": "filhosfi", "t": "tx", "g": "Filhos e histórias", "q": "Em que ordem nasceram o Jair, o Davi Antônio, o Jean e a Janice, e em que cidade?", "m": "O livro da família Vuaden também cita só esses quatro filhos."},
-{"id": "daviant", "t": "tx", "g": "Filhos e histórias", "q": "Em que ano o Davi Antônio nasceu, e em que ano faleceu?", "m": ""},
-{"id": "historias", "t": "tx", "g": "Filhos e histórias", "q": "Que história da família eles querem que os netos e bisnetos conheçam?", "m": "Por exemplo: a viagem, o trabalho na roça, a língua que falavam em casa, de onde diziam que a família veio."}
+{"id": "documento", "t": "tx", "g": "Dúvidas da pesquisa", "q": "O RG do Francisco ou a certidão de casamento traz os pais como Estevão (ou Stefano) Müller e Ana Maria Weber? Como está escrito?", "m": "O Francisco já confirmou os nomes. O papel mostra a grafia certa."},
+{"id": "doisleopoldos", "t": "tx", "g": "Dúvidas da pesquisa", "q": "Quem se chamava Leopoldo Camilo: o irmão do Francisco, o tio que morou em Capanema, ou os dois?", "m": "Nos registros do tio aparece só Leopoldo."},
+{"id": "engel", "t": "tx", "g": "Dúvidas da pesquisa", "q": "A Alma Engel, esposa do José Armando, era parente da Madalena Engel, esposa do tio Leopoldo?", "m": "Um tio e um sobrinho casaram com mulheres de mesmo sobrenome."},
+{"id": "portouniao", "t": "tx", "g": "Dúvidas da pesquisa", "q": "A família morou em Porto União, SC, antes de Peritiba?", "m": "O Silvestre, irmão do Francisco, foi batizado lá em 1925."},
+{"id": "julesja", "t": "tx", "g": "Dúvidas da pesquisa", "q": "A Iría já tinha ouvido a história do Jules e da Maria, que vieram da Suíça? Como contavam em casa?", "m": ""},
+{"id": "historias", "t": "tx", "g": "Para guardar", "q": "Que história da família eles querem que os netos e bisnetos conheçam?", "m": "Por exemplo: a viagem, o trabalho na roça, a língua que falavam em casa, de onde diziam que a família veio."},
+{"id": "receita", "t": "tx", "g": "Para guardar", "q": "Que comida de família não pode se perder? Como se faz?", "m": ""},
+{"id": "fotos", "t": "tx", "g": "Para guardar", "q": "Tem fotos antigas guardadas? Quem aparece nelas?", "m": "Vale fotografar a foto e escrever os nomes de quem está nela."},
+{"id": "recado", "t": "tx", "g": "Para guardar", "q": "Que recado querem deixar para os netos e bisnetos?", "m": ""}
 ];
 const PISTAS=[
 {"t": "A Iría descende de suíços de Vouvry", "g": "Livro da família Vuaden, com cópias de documentos", "x": "O livro \"Família Vuaden: Sua História, Sua Gente\", de João Afonso Vuaden, confirma o caminho: Iría, José Arthur, Emilio e Jules César Vuadens. O registro de Vouvry anota que o Jules saiu para o Brasil em 12/04/1876. O livro mostra até a casa onde ele morava lá, em uma foto. O nome mudou nos cartórios: Vuadin, Waden, Vuadens, Vuaden, Wuaden.", "f": [["Lista da Associação Suíço-Valesana", "https://www.asvb.com.br/media/cf723_.asvb.---todos-nomes-imigr.-suicos-para-o-site-da-asvb---17.10.2023.pdf"], ["Emilio no FamilySearch", "https://www.familysearch.org/pt/tree/person/details/GKZZ-4YR"]]},
@@ -529,8 +543,39 @@ const PISTAS=[
 {"t": "Uma origem na atual República Tcheca", "g": "Pais confirmados no cartório, origem só em árvore colaborativa", "x": "Hermann Reinisch e Anna Antonia Eger, avós da bisavó Wilma, teriam casado em 1887 na região que hoje é a República Tcheca. Falta conferir o documento.", "f": [["Germano no FamilySearch", "https://www.familysearch.org/pt/tree/person/details/GTNY-762"]]},
 {"t": "Famílias da região de Peritiba foram para Céu Azul em 1964", "g": "Pode explicar a ligação dos Muller com a cidade", "x": "Segundo o IBGE, em outubro de 1964 várias famílias de origem alemã saíram de Piratuba (SC) para Céu Azul (PR). A fonte não cita os Muller.", "f": [["IBGE: Céu Azul", "https://servicodados.ibge.gov.br/api/v1/biblioteca?aspas=3&codmun=410530"]]}
 ];
+const LINHA=[
+["1673", "Nasce Jean Vuadin, na Suíça. É o nome mais antigo da árvore."],
+["1863", "Pedro Müller, avô do Francisco, nasce em São José do Hortêncio, RS."],
+["1876", "Jules César Vuadens sai de Vouvry, na Suíça, para o Brasil."],
+["1888", "Jules e Maria morrem em Roca Sales, RS. Os seis filhos são criados por parentes e vizinhos."],
+["1901", "Estevão Müller nasce em Poço das Antas, RS."],
+["1919", "Chegam os primeiros alemães a Peritiba, SC, vindos de Poço das Antas, segundo o IBGE."],
+["1924", "Estevão e Ana Maria se casam."],
+["1934", "José Arthur e Wilma se casam em Peritiba."],
+["1943", "Francisco nasce."],
+["1945", "Iría nasce."],
+["1963", "Missal é fundada, no Paraná."],
+["1970", "Francisco e Iría se casam."]
+];
+const CURIOSIDADES=[
+["As duas famílias já se cruzavam em 1915", "Em maio, os pais da Wilma casaram em Poço das Antas, RS. Em dezembro, o Pedro Müller, avô do Francisco, casou pela segunda vez no mesmo lugar. O Francisco e a Iría só casariam 55 anos depois."],
+["Ausente na Suíça, 36 anos depois de morrer", "Em 1924, o tribunal de Monthey, na Suíça, declarou o Jules ausente. Ele tinha morrido no Brasil em 1888. Está no registro de Vouvry, na página 8 do livro da família."],
+["Registrado mais de dez anos depois", "O Estevão nasceu em 1901, mas o cartório só anotou o nascimento em 1913."],
+["Casa cheia", "O Estevão e a Ana Maria tiveram 14 filhos. O José Arthur e a Wilma, 12. Na Suíça, os pais do Jules também tiveram 12."],
+["Um tio, um sobrinho e duas Engel", "O Leopoldo casou com a Rosa Maria Magdalena Engel. O sobrinho dele, José Armando, casou com a Alma Maria Engel. Falta saber se as duas eram parentes."],
+["Muitas Marias", "Dezenove pessoas da árvore têm Maria no nome. Na Suíça, mais quatro se chamavam Marie."],
+["Uma lembrança em alemão", "O santinho da morte do Olindo Vuaden, primo do José Arthur, foi impresso em alemão em 1941."]
+];
+const FALTA=[
+["De onde veio o primeiro Müller", "O mais antigo da árvore é o Cornelius, de 1823. Não sabemos em que lugar ele nasceu."],
+["Um papel com os pais do Francisco", "Ele já confirmou os nomes. Falta ver em um documento, como a certidão do casamento de 1970."],
+["O casamento do Estevão com a Ana Maria", "Foi em 08/10/1924, segundo a árvore colaborativa. O registro não apareceu."],
+["A chegada a Missal", "Não sabemos o ano, nem de que cidade a família veio."],
+["Os irmãos do Francisco e da Iría", "Faltam casamentos, filhos e cidades de quase todos os irmãos do Francisco, e as datas dos irmãos da Iría."],
+["O erro de 1762 na linha suíça", "Um antepassado teria pais de 17 e 12 anos. O registro civil de Vouvry pode ter a resposta."]
+];
 /* ==== fim dos dados ==== */
-let RAIZ='davi',REF=null;const CH='familia-muller-v1';
+let REF=null;const CH='familia-muller-v1';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let S={ed:{},ad:[],re:{}};
 try{const o=JSON.parse(localStorage.getItem(CH)||'{}');if(o&&typeof o==='object')S=Object.assign(S,o)}catch(e){}
@@ -547,7 +592,7 @@ const pts=(lin,x0=0,y0=0)=>lin.map((l,y)=>[...l].map((c,x)=>c==='#'?xis(x+x0,y+y
 const FL=["#.#.#","#####",".###.","..#..","..#.."];
 const flor=()=>sv('svg',{viewBox:'0 0 5 5','aria-hidden':'true'},sv('path',{d:pts(FL),stroke:'currentColor','stroke-width':.42,fill:'none'}));
 /* ==== pessoas e parentesco ==== */
-let P={},GER={},PRE={},LADO={},REL={};
+let P={},GER={},LADO={},REL={};
 const nsei=v=>/^n[ãa]o sei\b/i.test(v||'');
 function montar(){P={};const add=new Set(S.ad.map(a=>a.id));
  for(const b of [...BASE,...S.ad]){const e=S.ed[b.id]||{},x={...b,...e};
@@ -557,7 +602,7 @@ function montar(){P={};const add=new Set(S.ad.map(a=>a.id));
   x.p=[0,1].map(k=>e.p&&e.p[k]&&(add.has(e.p[k])||!bp[k])?e.p[k]:bp[k]||null);x.par=[...(e.par||b.par||[])];P[b.id]=x}
  for(const x of Object.values(P)){x.p=x.p.map(q=>q&&P[q]&&q!==x.id?q:null);x.par=x.par.filter(q=>P[q]&&q!==x.id)}
  for(const q of PERGUNTAS)if(q.ok&&S.re[q.id]==='Sim')q.ok.forEach(i=>P[i]&&(P[i].ded=''));
- if(!P[RAIZ])RAIZ='davi';REF=P[S.eu]?S.eu:null;percorrer();ramo();REL={};for(const i in P)REL[i]=REF?parentesco(i):neutro(i)}
+ REF=P[S.eu]?S.eu:null;percorrer();ramo();ramificar();REL={};for(const i in P)REL[i]=REF?parentesco(i):neutro(i)}
 const todos=()=>Object.values(P),filhos=id=>todos().filter(x=>x.p.includes(id));
 const casado=(a,b)=>P[a].par.includes(b)||P[b].par.includes(a);
 const conj=id=>{const s=new Set(P[id].par);for(const x of todos())if(x.par.includes(id))s.add(x.id);filhos(id).forEach(f=>f.p.forEach(q=>q&&q!==id&&s.add(q)));return[...s]};
@@ -572,9 +617,9 @@ function andarDe(r){const G={[r]:0},A={[r]:null},f=[r];
  return[G,A]}
 let RG={},RP={},RL={},RAM={};
 /* GER conta a partir do Francisco e da Iría, que são sempre a geração 2; RG e RP são do ponto de vista de quem olha */
-function percorrer(){[GER,PRE]=andarDe(RAIZ);const d=2-GER.francisco;for(const i in GER)GER[i]+=d;[RG,RP]=andarDe(REF||'francisco')}
+function percorrer(){[GER]=andarDe('francisco');for(const i in GER)GER[i]+=2;[RG,RP]=andarDe(REF||'francisco')}
 const segue=(A,id)=>{if(!(id in A))return[];const r=[];for(let i=id;i;i=A[i])r.unshift(i);return r};
-const caminho=id=>segue(PRE,id),ligacao=id=>segue(RP,id);
+const ligacao=id=>segue(RP,id);
 const descende=id=>{const s=new Set([id]);for(const i of s)filhos(i).forEach(f=>s.add(f.id));return s};
 function ramo(){LADO={};for(const i in P)LADO[i]=i===REF?'E':'L';
  const espalha=(c,topo)=>{const f=Object.keys(c);for(const i of f)for(const x of [...filhos(i).map(a=>a.id),...conj(i),...P[i].p.filter(Boolean)])if(!c[x]&&!topo.has(x)){c[x]=c[i];f.push(x)}return c};
@@ -631,181 +676,65 @@ const nomeGer=g=>{if(REF&&REF in GER){const d=g-GER[REF];return NV[d]||(d>4?`${d
 const datas=x=>{const v=x.vivo===false||x.fal;return x.nasc&&x.fal?`${x.nasc} – ${x.fal}`:x.nasc?(v?`nasceu em ${x.nasc}`:x.nasc):x.fal?`faleceu em ${x.fal}`:''};
 const ano=t=>{const m=/\d{4}/.exec(t||'');return m?(/aprox/i.test(t)?'aprox. ':'')+m[0]:t||''};
 const anos=x=>datas({...x,nasc:ano(x.nasc),fal:ano(x.fal)}).replace('nasceu em','n.').replace('faleceu em','f.');
+const porNasc=(a,b)=>(+ano(P[a.id].nasc).replace(/\D/g,'')||9999)-(+ano(P[b.id].nasc).replace(/\D/g,'')||9999);
 const partiu=x=>x.vivo===false||(x.vivo==null&&!!x.fal);
 
-/* ==== posições: uma coluna por geração, pai em cima e mãe embaixo ==== */
-let W=196,G1=14,G2=27,GV=52,resumo=false; // resumo: só os nomes, para a família caber na tela
-let filtro='';
-const RAMOS=()=>[['','Todos'],['desc','Francisco e Iría'],...filhos('francisco').map(f=>[f.id,f.n.replace(/ (Francisco|José|Maria)? ?Muller$/,'')]),['F','Antepassados do Francisco'],['I','Antepassados da Iría']];
-function visiveis(){const casa=i=>i==='francisco'||i==='iria',k=filtro;
- return new Set(Object.keys(P).filter(i=>!k||(k==='F'?RAM[i]==='F'||i==='francisco':k==='I'?RAM[i]==='I'||i==='iria':casa(i)||(k==='desc'?RAM[i]!=='F'&&RAM[i]!=='I':RAM[i]===k))))}
-const raizDe=k=>k==='F'?'francisco':k==='I'?'iria':P[k]?filhos(k)[0]?.id||k:'davi';
-function porRamo(k){filtro=k;RAIZ=raizDe(k);montar();if(sel&&!visiveis().has(sel))sel=null;modo='ver';botoesLado();desenhar();geracoes();painel()}
-/* famílias grandes: quatro ou mais irmãos de um avô, bisavô... viram um cartão que abre e fecha */
-const abertos=new Set(),GR={};
-function agrupar(ids){for(const k in GR)delete GR[k];const dir=linhagem(RAIZ);
- for(const [i,a] of dir){if(GER[i]<2||!ids.has(i))continue;const m=irmaos(i).map(x=>x.id).filter(j=>ids.has(j)&&!dir.has(j)&&!Object.values(GR).some(g=>g.m.includes(j)));if(m.length<4)continue;
-  GR['g:'+i]={de:i,m};if(abertos.has(i))continue;
-  const f=[...m];for(const j of f){if(!ids.has(j)||dir.has(j))continue;ids.delete(j);filhos(j).forEach(x=>f.push(x.id));conj(j).forEach(c=>GER[c]===GER[j]&&!P[c].p.some(q=>ids.has(q))&&f.push(c))}}}
-function abrirGrupo(id){for(const k in GR){const g=GR[k];if(!abertos.has(g.de)&&(g.m.includes(id)||caminho(id).some(i=>g.m.includes(i)))){abertos.add(g.de);desenhar();return}}}
-function cartaoGrupo(k){const g=GR[k],ab=abertos.has(g.de),nm=g.m.map(prim);
- return el('button',{className:`c grupo ${LADO[g.de]}`,type:'button','aria-expanded':String(ab),onclick:()=>{const p=pos[k],vx=tx+p.x*z,vy=ty+p.y*z;ab?abertos.delete(g.de):abertos.add(g.de);mexeu=true;desenhar();tx=vx-pos[k].x*z;ty=vy-pos[k].y*z;aplicar();$$('.grupo').find(c=>c.dataset.id===k)?.focus({preventScroll:true})}},
-  el('span',{className:'nm'},`${ab?'−':'+'} ${g.m.length} irmãos de ${curto(g.de)}`),el('span',{className:'sb'},ab?'Recolher':nm.slice(0,3).join(', ')+' e mais '+(nm.length-3)))}
-function dispor(ids,alt){
- const vis=new Set(),dir=new Set([...linhagem(RAIZ).keys()].filter(i=>i!==RAIZ)),ger=i=>GR[i]?GER[GR[i].de]:GER[i]??0;
- const livre=i=>i&&ids.has(i)&&!vis.has(i)&&!dir.has(i);
- const mov=(b,d)=>{b.n.forEach(n=>n.y+=d);for(const g in b.c){b.c[g][0]+=d;b.c[g][1]+=d}return b};
- const dist=(a,b,gap)=>{let d=-Infinity;for(const g in b.c)if(a.c[g])d=Math.max(d,a.c[g][1]+gap-b.c[g][0]);return d};
- const une=(a,b)=>{a.n.push(...b.n);for(const g in b.c)a.c[g]=a.c[g]?[Math.min(a.c[g][0],b.c[g][0]),Math.max(a.c[g][1],b.c[g][1])]:[...b.c[g]];return a};
- const vazio=()=>({n:[],c:{}});
- const pilha=(bs,gap)=>{const r=vazio();for(const b of bs)if(b&&b.n.length){const d=dist(r,b,gap);une(r,mov(b,d===-Infinity?0:d))}return r};
- const y=(b,i)=>b.n.find(n=>n.id===i)?.y;
- const carta=i=>({n:[{id:i,y:alt[i]/2}],c:{[ger(i)]:[0,alt[i]]}});
- const casal=lst=>{ // cartões empilhados com os filhos ainda livres ao lado
-  const t=pilha(lst.map(carta),G1),fs=[...new Set(lst.flatMap(i=>filhos(i).map(f=>f.id)))].filter(livre);
-  const k=pilha(fs.map(f=>desc(f)),G1);if(!k.n.length)return t;
-  const ks=fs.map(f=>y(k,f)).filter(v=>v!=null),ts=t.n.map(n=>n.y);
-  return une(t,mov(k,(Math.min(...ts)+Math.max(...ts)-Math.min(...ks)-Math.max(...ks))/2))};
- const comPar=i=>{const r=[i];for(const c of conj(i))if(livre(c)){vis.add(c);r.push(c)}return r};
- const desc=i=>{if(!livre(i))return vazio();vis.add(i);return casal(comPar(i))};
- const anc=(id,lado)=>{
-  vis.add(id);const [pf,pm]=P[id].p,ir=irmaos(id).map(x=>x.id).filter(livre);
-  const so=(a,b)=>ir.filter(i=>a&&P[i].p.includes(a)&&b&&!P[i].p.includes(b)),hp=so(pf,pm),hm=so(pm,pf),ch=ir.filter(i=>!hp.includes(i)&&!hm.includes(i));
-  const eu=casal(lado==='L'?comPar(id).reverse():comPar(id)),d=l=>l.map(desc),G=GR['g:'+id]?[carta('g:'+id)]:[];
-  const C=pilha(lado==='L'?[...d(hp),...G,...d(ch),eu,...d(hm)]:[...d(hp),eu,...G,...d(ch),...d(hm)],G1);
-  const sobe=(q,l)=>q&&ids.has(q)&&!vis.has(q)?anc(q,l):null,F=sobe(pf,'L'),M=sobe(pm,'R');
-  if(!F&&!M)return C;
-  const cs=[id,...ch].map(i=>y(C,i)).filter(v=>v!=null),ca=(Math.min(...cs)+Math.max(...cs))/2;
-  if(!M)return une(F,mov(C,Math.max(dist(F,C,G2),y(F,pf)-ca)));
-  if(!F)return une(M,mov(C,Math.min(-dist(C,M,G2),y(M,pm)-ca)));
-  const a=dist(F,C,G2),b=dist(C,M,G2),fy=y(F,pf),my=y(M,pm);
-  const m=Math.max(dist(F,M,G2),a+b),c=Math.min(Math.max((fy+my+m)/2-ca,a),m-b);
-  return une(une(F,mov(C,c)),mov(M,m))};
- let T=anc(RAIZ,'L');dir.clear();
- for(let r;(r=[...ids].filter(i=>!vis.has(i))).length;){ // família de quem entrou por casamento e pessoas soltas
-  const x=[...vis].find(i=>P[i].p.some(q=>r.includes(q)));let b;
-  if(x)b=pilha(P[x].p.map((q,k)=>q&&livre(q)?anc(q,k?'R':'L'):null),G2);
-  else{const s=r.find(i=>[...conj(i),...P[i].p].some(q=>vis.has(q)));b=s?desc(s):anc(r[0],'L')}
-  let d=dist(T,b,34);if(d===-Infinity)d=0;
-  if(x&&b.n.length){ // procura o espaço livre mais perto, logo acima de quem casou
-   const ps=P[x].p.map(q=>y(b,q)).filter(v=>v!=null),alvo=y(T,x)-ps.reduce((a,c)=>a+c,0)/ps.length;
-   const cabeEm=k=>b.n.every(n=>T.n.every(t=>ger(t.id)!==ger(n.id)||Math.abs(t.y-n.y-k)>=(alt[t.id]+alt[n.id])/2+G2));
-   for(let k=0;k<Math.abs(d-alvo);k+=8){const e=[alvo+k,alvo-k].find(cabeEm);if(e!=null){d=e;break}}}
-  T=une(T,mov(b,d))}
- return T}
-
-/* ==== desenho da árvore ==== */
-let pos={},uni=[],TW=0,TH=0,sel=null,ROWY={},ROWH={};
-function tags(x){const t=[];if(partiu(x))t.push(el('span',{className:'mem'},flor(),'em memória'));if(x.ded)t.push(el('span',{className:'duvt'},'? a confirmar'));return t}
-function desenhar(){
- const M=$('#mundo'),ids=visiveis(),cs={},alt={};M.replaceChildren();M.classList.remove('longe');agrupar(ids);
- [W,G1,G2,GV]=resumo?[152,7,15,90]:[196,14,27,52];M.classList.toggle('resumo',resumo);M.style.setProperty('--w',W+'px');
- for(const i of ids){const x=P[i],d=anos(x),t=tags(x);
-  cs[i]=el('button',{className:`c ${LADO[i]}${x.ded?' duv':''}`,type:'button',onclick:()=>escolher(i)},el('span',{className:'nm'},x.n),el('span',{className:'sb'},REL[i]+(d?' · '+d:'')),t.length?el('span',{className:'tg'},t):null);
-  cs[i].dataset.id=i;M.append(cs[i])}
- for(const k in GR){cs[k]=cartaoGrupo(k);cs[k].dataset.id=k;M.append(cs[k])}
- for(const i in cs)alt[i]=cs[i].offsetHeight;
- const larg={};for(const i in cs)larg[i]=W;
- const gd=i=>GR[i]?GER[GR[i].de]:GER[i]??0,N=dispor(ids,larg).n,gs=N.map(n=>gd(n.id)),g0=Math.min(...gs),g1=Math.max(...gs),x0=Math.min(...N.map(n=>n.y-W/2));
- ROWH={};N.forEach(n=>{const g=gd(n.id);ROWH[g]=Math.max(ROWH[g]||0,alt[n.id])});
- ROWY={};let yy=0;for(let g=g1;g>=g0;g--){if(ROWH[g]==null)continue;ROWY[g]=yy;yy+=ROWH[g]+GV}
- TH=Math.max(0,yy-GV);
- pos={};N.forEach(n=>{const g=gd(n.id);pos[n.id]={g,x:n.y-W/2-x0,y:ROWY[g]+ROWH[g]/2,h:alt[n.id]}});
- TW=Math.max(...N.map(n=>pos[n.id].x))+W;
- M.style.width=TW+'px';M.style.height=TH+'px';
- M.append(...N.sort((a,b)=>pos[a.id].g-pos[b.id].g||a.y-b.y).map(({id})=>{const c=cs[id];c.style.left=pos[id].x+'px';c.style.top=pos[id].y-alt[id]/2+'px';c.style.height=alt[id]+'px';return c}));
- fios();
- $('#gers').replaceChildren(...Object.keys(ROWY).map(g=>{const s=el('span',{},nomeGer(+g));s.dataset.g=g;return s}));
- marcar();aplicar()}
-function fios(){
- const m=new Map();const liga=(q,f)=>{const k=[...q].sort().join('|');m.has(k)||m.set(k,{q,f:[]});f&&m.get(k).f.push(f)};
- for(const i in pos){if(GR[i]){if(!abertos.has(GR[i].de))liga(P[GR[i].de].p.filter(j=>j&&pos[j]),i);continue}const q=P[i].p.filter(j=>j&&pos[j]);if(q.length)liga(q,i);for(const c of P[i].par)if(pos[c])liga([i,c].sort(),null)}
- uni=[...m.values()];const de={},cx=i=>pos[i].x+W/2;
- // casal sem filhos, lado a lado: um traço curto entre os dois cartões
- for(const u of uni)if(!u.f.length){const [a,b]=[...u.q].sort((i,j)=>pos[i].x-pos[j].x);u.lado=pos[a].g===pos[b].g&&pos[b].x-pos[a].x<W*1.6;if(u.lado)u.d=`M${pos[a].x+W} ${pos[a].y}H${pos[b].x}`}
- for(const u of uni){u.g=u.f.length?pos[u.f[0]].g:pos[u.q[0]].g-1;const xs=[...u.q,...u.f].map(cx);u.m=xs.reduce((a,b)=>a+b)/xs.length;u.sx={};u.q.forEach(i=>u.lado?u.sx[i]=cx(i):(de[i]??=[]).push(u))}
- for(const i in de)de[i].sort((a,b)=>a.m-b.m).forEach((u,k,a)=>u.sx[i]=cx(i)+(k-(a.length-1)/2)*9);
- for(const u of uni){u.f.forEach(i=>u.sx[i]=cx(i));const v=Object.values(u.sx);u.a=Math.min(...v);u.b=Math.max(...v)}
- // faixas: uniões que dividem o mesmo vão ficam uma acima da outra, na ordem com menos cruzamentos
- const dentro=(xs,u)=>xs.filter(x=>x>u.a-3&&x<u.b+3).length,cruza=(e,d)=>dentro(e.q.map(i=>e.sx[i]),d)+dentro(d.f.map(i=>d.sx[i]),e);
- for(const g of new Set(uni.map(u=>u.g))){const us=uni.filter(u=>u.g===g&&!u.lado).sort((a,b)=>cruza(a,b)-cruza(b,a)||a.a-b.a);let mx=0;
-  us.forEach((u,k)=>{u.fx=0;for(let j=0;j<k;j++)if(us[j].a<u.b+6&&u.a<us[j].b+6)u.fx=Math.max(u.fx,us[j].fx+1);mx=Math.max(mx,u.fx)});
-  const base=ROWY[g]!=null?ROWY[g]-GV/2:(ROWY[g+1]??0)+(ROWH[g+1]??0)+GV/2,passo=Math.min(11,(GV-12)/Math.max(mx,1));
-  us.forEach(u=>u.y=base+(u.fx-mx/2)*passo)}
- const s=sv('svg',{class:'fios',width:TW,height:TH,'aria-hidden':'true'}),lado=()=>'L';
- for(const u of uni){if(u.lado){s.append(sv('path',{d:u.d,class:lado(u),style:'fill:none;stroke:var(--l);stroke-width:2.4'}));continue}const r=Math.min(9,(u.b-u.a)/2);let d=u.b-u.a>1?`M${u.a+r} ${u.y}H${u.b-r}`:'';
-  const ponta=(x,y)=>{const dy=y<u.y?-1:1;d+=`M${x} ${y}`+(r<1?`V${u.y}`:x<=u.a?`V${u.y+dy*r}Q${x} ${u.y} ${x+r} ${u.y}`:x>=u.b?`V${u.y+dy*r}Q${x} ${u.y} ${x-r} ${u.y}`:`V${u.y}`)};
-  u.q.forEach(i=>ponta(u.sx[i],pos[i].y+pos[i].h/2));u.f.forEach(i=>ponta(u.sx[i],pos[i].y-pos[i].h/2));
-  s.append(sv('path',{d,class:lado(u),style:'fill:none;stroke:var(--l);stroke-width:2.4;stroke-linecap:round'}))}
- s.append(sv('path',{id:'trilha',style:'fill:none;stroke:var(--tx);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round'}));
- $('#mundo').prepend(s)}
-function marcar(){const cam=sel?ligacao(sel):[];
- $$('#mundo .c').forEach(c=>{c.classList.toggle('sel',c.dataset.id===sel);c.classList.toggle('trilha',c.dataset.id!==sel&&cam.includes(c.dataset.id));GR[c.dataset.id]||c.setAttribute('aria-pressed',c.dataset.id===sel)});
- $$('.ln').forEach(c=>c.classList.toggle('sel',c.dataset.id===sel));
- let d='';for(let k=1;k<cam.length;k++){const [a,b]=[cam[k-1],cam[k]];if(!pos[a]||!pos[b])continue;const mesma=pos[a].g===pos[b].g,[f,q]=pos[a].g<pos[b].g?[a,b]:[b,a];
-  const u=uni.find(u=>mesma?u.q.includes(a)&&u.q.includes(b):u.f.includes(f)&&u.q.includes(q));
-  if(u?.lado)d+=u.d;else if(u)d+=`M${u.sx[f]} ${pos[f].y+(mesma?1:-1)*pos[f].h/2}V${u.y}H${u.sx[q]}V${pos[q].y+pos[q].h/2}`}
- $('#trilha')?.setAttribute('d',d)}
-
-/* ==== andar e zoom ==== */
-const V=$('#tela');let z=1,tx=0,ty=0,mexeu=false,semAnim=false;const ZMIN=.18,ZMAX=2,TOPO=8;let ESQ=112;
-const estreito=()=>matchMedia('(max-width:760px)').matches;
-function livreTela(){ESQ=estreito()?78:112;let h=V.clientHeight;const p=$('#painel');if(!p.hidden&&estreito())h=Math.max(TOPO+120,p.getBoundingClientRect().top-V.getBoundingClientRect().top);return{w:V.clientWidth,h}}
-function aplicar(suave){const {w,h}=livreTela(),m=90;tx=Math.min(w-m,Math.max(ESQ+m-TW*z,tx));ty=Math.min(h-m/2,Math.max(TOPO+m/2-TH*z,ty));
- const M=$('#mundo');M.classList.toggle('suave',!!suave&&!semAnim);if(suave)semAnim=false;M.classList.toggle('longe',!resumo&&z<.72);M.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;V.style.backgroundPosition=`${tx}px ${ty}px`;
- $('#leg').hidden=!resumo;$('#ajustar').textContent=tudoVisivel()?'Ver de perto':'Ver tudo';
- $$('#gers span').forEach(s=>{const g=+s.dataset.g;s.style.top=ty+ROWY[g]*z+'px';s.style.height=ROWH[g]*z+'px'})}
-function zoomEm(f,x=V.clientWidth/2,y=livreTela().h/2,suave){
- if(resumo&&f>1&&z*f>1.12){ // chegou perto: troca o resumo pelos cartões completos, sem tirar do lugar a pessoa sob o cursor
-  const wx=(x-tx)/z,wy=(y-ty)/z,k=Object.keys(pos).reduce((a,b)=>{const d=i=>Math.hypot(pos[i].x+W/2-wx,pos[i].y-wy);return d(b)<d(a)?b:a}),sx=tx+(pos[k].x+W/2)*z,sy=ty+pos[k].y*z;
-  porModo(false);z=1;tx=sx-pos[k].x-W/2;ty=sy-pos[k].y;mexeu=true;return aplicar()}
- const n=Math.min(ZMAX,Math.max(ZMIN,z*f));tx=x-(x-tx)*n/z;ty=y-(y-ty)*n/z;z=n;mexeu=true;aplicar(suave)}
-const pe=()=>$('#dica').hidden?38:66;
-const cabe=()=>{const {w,h}=livreTela();return Math.min((w-ESQ-32)/TW,(h-TOPO-pe()-12)/TH)};
-function porModo(v){if(resumo!==v){resumo=v;desenhar();semAnim=true}}
-const tudoVisivel=()=>{const {w,h}=livreTela();if(resumo&&estreito())return true;return resumo&&tx>=ESQ-1&&tx+TW*z<=w+1&&(estreito()||ty>=TOPO-1&&ty+TH*z<=h+1)};
-function verTudo(suave){porModo(true);const {w,h}=livreTela();
- // no celular cabe de lado a lado, e o resto se ve arrastando: reduzir ate a altura deixaria os nomes ilegiveis
- if(estreito()){z=Math.max(.55,Math.min(1,(w-ESQ-16)/TW));const m=alvo();tx=TW*z<=w-ESQ?ESQ+(w-ESQ-TW*z)/2:(w+ESQ)/2-m.x*z;ty=TH*z<=h-66-TOPO?TOPO+(h-66-TOPO-TH*z)/2:h*.45-m.y*z;return aplicar(suave)}
- z=Math.max(ZMIN,Math.min(1.15,cabe()));tx=ESQ+(w-ESQ-TW*z)/2;ty=TOPO+(h-TOPO-pe()-TH*z)/2;aplicar(suave)}
-/* quem precisa aparecer primeiro: o casal, ou a pessoa com os pais dela */
-function alvo(){const i=REF&&pos[REF]?REF:filtro==='F'?'francisco':filtro==='I'?'iria':null;
- let q=(i?[i,...P[i].p]:['francisco','iria']).filter(a=>a&&pos[a]);if(!q.length)q=[pos[RAIZ]?RAIZ:Object.keys(pos)[0]];
- // nos antepassados começa por um dos pais; quem ficaria longe demais para caber junto sai do enquadramento
- if(!REF&&i&&q.length>1)q.push(q.shift());
- const cabeX=(livreTela().w-ESQ-12)/(estreito()?.6:.92);q=q.reduce((a,b)=>{const t=[...a,b].map(k=>pos[k].x);return Math.max(...t)-Math.min(...t)+W<=cabeX?[...a,b]:a},[]);if(!q.length)q=[Object.keys(pos)[0]];
- const xs=q.map(a=>pos[a].x+W/2),ys=q.map(a=>pos[a].y),lx=Math.max(...xs)-Math.min(...xs)+W;
- return{x:(Math.max(...xs)+Math.min(...xs))/2,y:(Math.max(...ys)+Math.min(...ys))/2,lx,k:i?.5:.3}}
-function paraVoce(suave){porModo(false);const {w,h}=livreTela(),m=alvo();z=estreito()?Math.max(.6,Math.min(.86,(w-ESQ-12)/m.lx)):.92;tx=(w+ESQ)/2-m.x*z;ty=h*m.k-m.y*z;aplicar(suave)}
-const inicio=()=>{if(!V.clientWidth)return;porModo(false);const c=cabe();
- if(c>=.62){const {w,h}=livreTela();z=Math.min(1,c);tx=ESQ+(w-ESQ-TW*z)/2;ty=TOPO+(h-TOPO-pe()-TH*z)/2;return aplicar()}
- verTudo();if(z<.66||estreito())paraVoce()};
-function mostrar(id,centro){const p=pos[id];if(!p||!V.clientWidth)return;if(centro&&z<.8)z=.9;const {w,h}=livreTela(),x=tx+p.x*z,y=ty+(p.y-p.h/2)*z,lw=W*z,lh=p.h*z;
- if(centro||x<ESQ+8||x+lw>w-8)tx=Math.max(ESQ+12,(w+ESQ-lw)/2)-p.x*z;if(centro||y<TOPO+8||y+lh>h-8)ty=(TOPO+h)/2-p.y*z;aplicar(true)}
-const dedos=new Map();let arrastou=false,ini=null;
-V.addEventListener('pointerdown',e=>{if(e.button)return;if(!dedos.size){arrastou=false;ini={x:e.clientX,y:e.clientY}}dedos.set(e.pointerId,{x:e.clientX,y:e.clientY})});
-V.addEventListener('pointermove',e=>{const a=dedos.get(e.pointerId);if(!a)return;const n={x:e.clientX,y:e.clientY};
- if(dedos.size===1){if(!arrastou&&Math.hypot(n.x-ini.x,n.y-ini.y)<7)return;if(!arrastou){arrastou=true;$('#dica').hidden=true;V.classList.add('pega');try{V.setPointerCapture(e.pointerId)}catch(_){}}
-  tx+=n.x-a.x;ty+=n.y-a.y;mexeu=true;aplicar()}
- else if(dedos.size===2){arrastou=true;const o=[...dedos].find(([k])=>k!==e.pointerId)[1],r=V.getBoundingClientRect(),d0=Math.hypot(a.x-o.x,a.y-o.y)||1,d1=Math.hypot(n.x-o.x,n.y-o.y)||1;
-  tx+=(n.x-a.x)/2;ty+=(n.y-a.y)/2;zoomEm(d1/d0,(n.x+o.x)/2-r.left,(n.y+o.y)/2-r.top)}
- dedos.set(e.pointerId,n)});
-const solta=e=>{dedos.delete(e.pointerId);if(!dedos.size)V.classList.remove('pega')};addEventListener('pointerup',solta);addEventListener('pointercancel',solta);
-V.addEventListener('click',e=>{if(arrastou){e.stopPropagation();e.preventDefault();arrastou=false}},true);
-V.addEventListener('wheel',e=>{e.preventDefault();if(e.shiftKey){tx-=e.deltaY||e.deltaX;mexeu=true;return aplicar()}const r=V.getBoundingClientRect(),d=e.deltaMode?e.deltaY*30:e.deltaY;zoomEm(Math.exp(-Math.max(-120,Math.min(120,d))*(e.ctrlKey?.008:.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-V.addEventListener('keydown',e=>{const s={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]}[e.key];if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(s){tx+=s[0];ty+=s[1];mexeu=true;aplicar()}else if(e.key==='+'||e.key==='=')zoomEm(1.2);else if(e.key==='-')zoomEm(1/1.2);else if(e.key==='0')verTudo();else return;e.preventDefault()});
-V.addEventListener('focusin',e=>{const c=e.target.closest('.c');if(c&&c.matches(':focus-visible'))mostrar(c.dataset.id)});
-let lw=0;new ResizeObserver(()=>{if(!V.clientWidth)return;const mudou=V.clientWidth!==lw;lw=V.clientWidth;if(sel&&pos[sel])mudou?mostrar(sel):aplicar();else if(!mexeu)inicio();else aplicar()}).observe(V);
-$('#mais').onclick=()=>zoomEm(1.25,undefined,undefined,true);$('#menos').onclick=()=>zoomEm(.8,undefined,undefined,true);
-$('#ajustar').onclick=()=>{if(!tudoVisivel()){mexeu=false;return verTudo(true)}mexeu=true;if(sel&&pos[sel]){porModo(false);z=.92;mostrar(sel,true)}else paraVoce(true)};$('#eu').onclick=()=>{mexeu=true;paraVoce(true)};
+/* ==== árvore: cada pessoa tem um só lugar. "p:id" abre os pais dela, para cima; "f:id" abre os filhos do cartão, para baixo ==== */
+let ONDE={},GALHOS={},RAIZES=[],sel=null,marca=null;
+const V=$('#v-arvore'),abertos=new Set(['f:francisco']);
+function ramificar(){ONDE={};GALHOS={};RAIZES=[];
+ // um cartão junta a pessoa (ou os pais de alguém) com os cônjuges
+ const cartao=(ids,de,via)=>{const n={gente:[...new Set([...ids,...ids.flatMap(conj)])],de,via};n.gente.forEach(i=>ONDE[i]??=n);return n};
+ const crescer=ids=>{const f=[cartao(ids)];RAIZES.push(f[0]);const por=(k,n)=>{(GALHOS[k]??=[]).push(n);f.push(n)};
+  for(const n of f){for(const i of n.gente){const p=P[i].p.filter(q=>q&&!ONDE[q]);if(ONDE[i]===n&&p.length)por('p:'+i,cartao(p,n,'p:'+i))}
+   const k='f:'+n.gente[0];for(const x of todos().filter(x=>x.p.some(q=>n.gente.includes(q))).sort(porNasc))if(!ONDE[x.id])por(k,cartao([x.id],n,k))}};
+ crescer(['francisco','iria']);for(const i in P)if(!ONDE[i])crescer([i]);
+ for(const k of abertos)if(!GALHOS[k])abertos.delete(k)}
+const chaves=n=>[...n.gente.map(i=>'p:'+i),'f:'+n.gente[0]].filter(k=>GALHOS[k]?.[0].de===n);
+const recolher=k=>{abertos.delete(k);GALHOS[k].forEach(n=>chaves(n).forEach(recolher))};
+function botaoAbre(k,t,rotulo){const a=abertos.has(k);return el('button',{type:'button',className:'abre','data-k':k,'aria-expanded':String(a),'aria-label':rotulo,onclick:()=>alternar(k)},(a?'− ':'+ ')+t)}
+function umaPessoa(i,n){const x=P[i],d=anos(x),kp='p:'+i,pais=x.p[0]&&x.p[1]?'pais':x.p[0]?'pai':'mãe';
+ // o parentesco só aparece quando o lugar na árvore não basta para entender
+ const r=REF||x.rel||(n.gente.length>2&&i!==n.gente[0])||(n.via?.[0]==='f'&&n.de.gente.length>2&&i===n.gente[0]);
+ const sb=[r?el('span',{},REL[i]):null,d?el('span',{},d):null,partiu(x)?el('span',{className:'mem'},flor(),'em memória'):null,x.ded?el('span',{className:'duvt'},'? a confirmar'):null].filter(Boolean);
+ return el('div',{className:'um '+LADO[i]},el('button',{type:'button',className:'c','data-id':i,onclick:()=>escolher(i)},el('span',{className:'nm'},x.n),sb.length?el('span',{className:'sb'},sb):null),
+  GALHOS[kp]?.[0].de===n?botaoAbre(kp,pais,`${pais[0].toUpperCase()+pais.slice(1)} de ${x.n}`):null)}
+function galho(n,nv,nova){const cima=n.gente.filter(i=>GALHOS['p:'+i]?.[0].de===n),kf='f:'+n.gente[0],fs=GALHOS[kf]||[],de=n.via?.[0]==='p'?n.via.slice(2):null;
+ const ramos=(c,ks)=>{const ns=ks.filter(k=>abertos.has(k)).flatMap(k=>GALHOS[k]);return ns.length?el('ul',{className:c},ns.map(m=>el('li',{className:m.via===nova?'novo':'',style:'--nv:'+nv},galho(m,nv+1,nova)))):null};
+ let bf=null;if(fs.length){const ir=de&&fs.every(m=>irmaos(de).some(x=>x.id===m.gente[0])),t=`${fs.length} ${ir?'irmão':'filho'}${fs.length>1?'s':''}`+(ir?' de '+curto(de):'');bf=botaoAbre(kf,t,ir?t:`${t} de ${lista(n.gente.map(i=>P[i].n))}`)}
+ return el('div',{className:'no'},ramos('cima',cima.map(i=>'p:'+i)),
+  el('div',{className:'corpo'},el('div',{className:'cartao L'+(n.gente.some(i=>P[i].ded)?' duv':'')+(cima.length||!bf?'':' lado')},
+   el('div',{className:'gente'},de?el('p',{className:'tit'},`${P[de].p.every(Boolean)?'Pais':P[de].p[0]?'Pai':'Mãe'} de ${P[de].n}`):null,n.gente.map(i=>umaPessoa(i,n))),bf),ramos('baixo',[kf])))}
+function desenhar(nova){const [r,...soltos]=RAIZES;
+ $('#mundo').replaceChildren(el('p',{className:'sub'},'Toque no + para abrir mais gente e no nome para ver os detalhes.'),galho(r,0,nova),...(soltos.length?[el('h2',{},'Sem ligação ainda'),...soltos.map(n=>galho(n,0,nova))]:[]));
+ marcar();botaoRecolher()}
+function botaoRecolher(){$('#recolher').hidden=vista!=='arvore'||(abertos.size===1&&abertos.has('f:francisco'))}
+const naTela=(a,v)=>$$('#mundo [data-'+a+']').find(b=>b.dataset[a]===v);
+/* muda a árvore sem tirar do lugar o que a pessoa tocou */
+function segurar(a,v,fn){const y=naTela(a,v)?.getBoundingClientRect().top;$('#mundo').style.paddingBottom='';fn();const b=naTela(a,v);if(y==null||!b)return b;
+ const d=()=>b.getBoundingClientRect().top-y;V.scrollTop+=d();if(d()>1){$('#mundo').style.paddingBottom=d()+'px';V.scrollTop+=d()}return b}
+const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+/* rola só o necessário para o elemento aparecer inteiro, ou até o meio */
+function trazer(e,meio){const v=V.getBoundingClientRect(),q=$('#painel').getBoundingClientRect(),r=e.getBoundingClientRect(),a=v.top+8,b=(q.height&&q.left<v.right?Math.min(v.bottom,q.top):v.bottom)-8;
+ const d=meio?Math.min(r.top-a,(r.top+r.bottom-a-b)/2):r.top<a?r.top-a:r.bottom>b?Math.min(r.bottom-b,r.top-a):0;
+ if(d)V.scrollBy({top:d,behavior:meio||calmo.matches?'auto':'smooth'})}
+function alternar(k){const abre=!abertos.has(k);segurar('k',k,()=>{abre?abertos.add(k):recolher(k);desenhar(abre?k:null)}).focus({preventScroll:true});
+ if(abre)trazer($('#mundo .novo>.no>.corpo>.cartao'))}
+function mostrar(id,meio){if(vista!=='arvore'||!ONDE[id])return;let n=ONDE[id],falta=false;for(;n.de;n=n.de)if(!abertos.has(n.via)){abertos.add(n.via);falta=true}
+ if(falta)desenhar();trazer(naTela('id',id),meio)}
+function marcar(){const m=sel||marca;$$('.c,.ln').forEach(c=>c.classList.toggle('sel',c.dataset.id===m))}
+$('#recolher').onclick=()=>{abertos.clear();abertos.add('f:francisco');marca=null;$('#mundo').style.paddingBottom='';desenhar();V.scrollTop=0;naTela('k','f:francisco').focus({preventScroll:true})};
 
 /* ==== lista por geração ==== */
-function geracoes(){const ids=visiveis(),gs=[...new Set([...ids].map(i=>GER[i]??'x'))].sort((a,b)=>a==='x'?1:b==='x'?-1:b-a);
- const nome=k=>k==='F'?'Família do Francisco':k==='I'?'Família da Iría':k==='fi'?'O casal':P[k]?`Ramo: ${P[k].n}`:'Falta ligar';
- $('#v-ger').replaceChildren(...gs.map(g=>{const t=[...ids].filter(i=>(GER[i]??'x')===g),ks=[...new Set(t.map(i=>RAM[i]))].sort((a,b)=>(b==='fi')-(a==='fi'));
-  return el('section',{className:'ger'},el('div',{},el('h2',{},g==='x'?'Sem ligação ainda':g===2&&!REF?'Francisco, Iría e irmãos':nomeGer(g)),el('p',{},(t.length===1?'1 pessoa':t.length+' pessoas'))),
-   el('div',{className:'lados'},ks.map(k=>el('div',{className:'L'},el('h3',{},nome(k)),t.filter(i=>RAM[i]===k).sort((a,b)=>(pos[a]?.x??0)-(pos[b]?.x??0)).map(linha)))))}));marcar()}
+const gerAbertas=new Set(['2','1','0','-1']);
+function geracoes(){const ids=Object.keys(ONDE),gs=[...new Set(ids.map(i=>GER[i]??'x'))].sort((a,b)=>a==='x'?1:b==='x'?-1:b-a);
+ const nome=k=>k==='F'?'Família do Francisco':k==='I'?'Família da Iría':k==='fi'?'O casal':P[k]?`Ramo: ${P[k].n}`:'Falta ligar',conta=t=>t.length===1?'1 pessoa':t.length+' pessoas';
+ const dobra=(k,cl,tit,t,f)=>el('details',{className:cl,open:gerAbertas.has(k),ontoggle:e=>e.target.open?gerAbertas.add(k):gerAbertas.delete(k)},el('summary',{},tit,el('span',{},conta(t))),f);
+ $('#v-ger').replaceChildren(...gs.map(g=>{const t=ids.filter(i=>(GER[i]??'x')===g),ks=[...new Set(t.map(i=>RAM[i]))].sort((a,b)=>(b==='fi')-(a==='fi')||(a==='F'||a==='I')-(b==='F'||b==='I'));
+  // nas gerações do casal para baixo, tios e primos ficam recolhidos
+  return dobra(''+g,'ger',el('h2',{},g==='x'?'Sem ligação ainda':g===2&&!REF?'Francisco, Iría e irmãos':nomeGer(g)),t,
+   el('div',{className:'lados'},ks.map(k=>{const l=t.filter(i=>RAM[i]===k),h=el('h3',{},nome(k));return g<=2&&(k==='F'||k==='I')?dobra(g+k,'L',h,l,l.map(linha)):el('div',{className:'L'},h,l.map(linha))})))}));marcar()}
+function abrirGeracao(id){gerAbertas.add(''+(GER[id]??'x')).add(GER[id]+RAM[id]);geracoes();$$('.ln').find(c=>c.dataset.id===id)?.scrollIntoView({block:'center'})}
 function linha(i){const x=P[i],f=[!x.nasc&&'nascimento',!x.local&&'cidade',x.vivo===false&&!x.fal&&'falecimento'].filter(Boolean);
  const b=el('button',{className:`ln ${LADO[i]}${x.ded?' duv':''}`,type:'button',onclick:()=>escolher(i)},el('b',{},x.n),el('small',{className:'sb'},REL[i]),
   [datas(x),x.local].some(Boolean)?el('small',{},[datas(x),x.local].filter(Boolean).join(' · ')):null,partiu(x)?el('small',{},el('span',{className:'mem'},flor(),'em memória')):null,
@@ -818,9 +747,8 @@ const confirmar=(t,sim)=>new Promise(r=>{const fim=v=>{dlg.onclose=null;if(dlg.o
 const podeSair=async()=>!sujo||await confirmar('Você ainda não salvou o que digitou. Sair mesmo assim?','Sair sem salvar');
 async function escolher(id,centro){if(!P[id]||!await podeSair())return;
  if(vista==='exp'&&foco1!==id)focar(id);
- if(filtro&&!visiveis().has(id))porRamo(ramoCom(id));
- abrirGrupo(id);sel=id;modo='ver';sujo=false;volta=id;$('#dica').hidden=true;painel();marcar();mostrar(id,centro);if(!history.state?.painel)history.pushState({painel:1},'');$('#painel h2')?.focus({preventScroll:true})}
-async function fechar(){if(!await podeSair())return;sujo=false;sel=null;if(history.state?.painel)await new Promise(r=>{addEventListener('popstate',r,{once:true});setTimeout(r,300);history.back()});modo='ver';painel();marcar();aplicar();
+ sel=id;modo='ver';sujo=false;volta=id;segurar('id',id,painel);marcar();mostrar(id,centro);if(!history.state?.painel)history.pushState({painel:1},'');$('#painel h2')?.focus({preventScroll:true})}
+async function fechar(){if(!await podeSair())return;sujo=false;sel=marca=null;if(history.state?.painel)await new Promise(r=>{addEventListener('popstate',r,{once:true});setTimeout(r,300);history.back()});modo='ver';segurar('id',volta,painel);marcar();
  const l=vista==='ger'?'.ln':vista==='exp'?'.fx':'.c';$$(l).find(c=>c.dataset.id===volta)?.focus({preventScroll:true})}
 const muda=(m,foco)=>{modo=m;sujo=false;painel();$('#painel').scrollTop=0;$(foco||'#painel h2')?.focus({preventScroll:true})};
 const pessoa=(i,r)=>el('button',{type:'button',className:'pes '+LADO[i],onclick:()=>escolher(i,true)},P[i].n,el('small',{},r));
@@ -831,7 +759,7 @@ function painel(){const A=$('#painel');A.hidden=!sel||!P[sel];if(A.hidden){sel=n
  if(x.ded)A.append(el('div',{className:'duvb'},el('b',{},'A confirmar'),x.ded));
  const dd=v=>el('dd',{className:v?'':'nada'},v||'falta saber'),dt=t=>el('dt',{},t);
  A.append(el('dl',{},dt('Nascimento'),dd(x.nasc),partiu(x)?[dt('Falecimento'),dd(x.fal)]:x.vivo==null?[dt('Vivo ou falecido'),dd('')]:[],dt('Cidade de origem'),dd(x.local)),x.obs?el('div',{className:'obs'},el('h3',{},'Observações e fontes'),el('p',{},...x.obs.split(/(https:\/\/[^\s]+?)(?=\.?(?:\s|$))/).map((t,k)=>k%2?el('a',{href:t,target:'_blank',rel:'noopener noreferrer'},'ver registro'):t))):'',
-  el('button',{type:'button',className:'p',onclick:()=>muda('editar','#painel input')},'Corrigir dados'));
+  el('button',{type:'button',className:'p',onclick:()=>muda('editar','#painel input')},'Corrigir dados'),vista==='arvore'?'':el('button',{type:'button',style:'margin-left:8px',onclick:()=>naArvore(id)},'Ver na árvore'));
  const rep=vista==='exp';const cam=ligacao(id);if(cam.length>2)A.append(el('h3',{},REF?'O caminho até você':'Ligação com o Francisco'),el('div',{className:'cam'},cam.flatMap((i,k)=>[k?el('span',{'aria-hidden':'true'},'›'):null,el('button',{type:'button',className:LADO[i],title:P[i].n,onclick:()=>escolher(i,true)},curto(i))])));
  const mais=(t,m,c='')=>el('button',{type:'button',className:'mais '+c,onclick:()=>muda(m,'#painel input')},t);
  if(!rep||!x.p[0]||!x.p[1])A.append(el('h3',{},rep?'Falta na árvore':'Pais'),...[0,1].map(k=>x.p[k]?(rep?'':pessoa(x.p[k],k?'mãe':'pai')):mais(k?'+ Adicionar mãe':'+ Adicionar pai',k?'mae':'pai','pes')));
@@ -846,7 +774,7 @@ function formEditar(id){const x=P[id],I={},cp=(k,r)=>{I[k]=el('input',{value:x[k
  const f=el('form',{oninput:()=>sujo=true},cp('n','Nome completo'),el('div',{className:'duo'},cp('nasc','Nascimento'),cp('fal','Falecimento')),el('label',{},'Situação',I.vivo),cp('local','Cidade de origem'),el('label',{},'Observações e histórias',I.obs),botoes('Salvar'));
  // grava só o que mudou, para não esconder dados novos da pesquisa
  f.onsubmit=e=>{e.preventDefault();const o={};for(const k of ['n','nasc','fal','local','obs']){const v=I[k].value.trim();if(v!==(x[k]||''))o[k]=v||(k==='n'?x.n:' ')}
-  const v=I.vivo.value===''?null:I.vivo.value==='1';if(v!==(x.vivo??null))o.vivo=v;if(Object.keys(o).length)S.ed[id]={...S.ed[id],...o};modo='ver';sujo=false;tudo();avisar('Dados salvos.');$('#painel h2')?.focus({preventScroll:true})};return f}
+  const v=I.vivo.value===''?null:I.vivo.value==='1';if(v!==(x.vivo??null))o.vivo=v;if(Object.keys(o).length)S.ed[id]={...S.ed[id],...o};modo='ver';sujo=false;tudo();avisar('Dados salvos.');mostrar(id);$('#painel h2')?.focus({preventScroll:true})};return f}
 function formNovo(id,t){const x=P[id],q=prim(id),tit={pai:`Quem é o pai de ${q}?`,mae:`Quem é a mãe de ${q}?`,irmao:`Novo irmão ou irmã de ${q}`,filho:`Novo filho ou filha de ${q}`,conj:`Cônjuge de ${q}`}[t];
  if(t==='irmao'&&!x.p.some(Boolean))return el('div',{},el('h3',{},tit),el('p',{},'Adicione primeiro o pai ou a mãe, para a árvore saber onde ligar os irmãos.'),el('div',{className:'fila'},el('button',{type:'button',onclick:()=>muda('ver')},'Voltar')));
  const nm=el('input',{}),er=el('p',{role:'alert',className:'erro'}),cj=conj(id),ou=el('select',{},cj.map(c=>el('option',{value:c},P[c].n)),el('option',{value:''},'Não sei'));
@@ -857,7 +785,7 @@ function formNovo(id,t){const x=P[id],q=prim(id),tit={pai:`Quem é o pai de ${q}
   else if(t==='irmao')novo.p=[...x.p];
   else if(t==='filho'){const o=cj.length&&ou.value||null;novo.p=genero(id)==='f'||(o&&genero(o)==='m'&&genero(id)!=='m')?[o,id]:[id,o]}
   else novo.par=[id];
-  S.ad.push(novo);modo='ver';sujo=false;tudo();avisar(`${n} entrou na árvore.`);mostrar(id);$('#painel h2')?.focus({preventScroll:true})};return f}
+  S.ad.push(novo);modo='ver';sujo=false;tudo();avisar(`${n} entrou na árvore.`);mostrar(novo.id);$('#painel h2')?.focus({preventScroll:true})};return f}
 async function remover(id){if(!await confirmar(`Remover ${P[id].n} da árvore?`,'Remover'))return;const n=P[id].n;
  S.ad=S.ad.filter(a=>a.id!==id);const l=o=>{if(o.p)o.p=o.p.map(q=>q===id?null:q);if(o.par)o.par=o.par.filter(q=>q!==id)};S.ad.forEach(l);Object.values(S.ed).forEach(l);delete S.ed[id];sel=null;tudo();avisar(`${n} saiu da árvore.`)}
 addEventListener('keydown',e=>{if(e.key!=='Escape'||dlg.open||!sel||e.target.id==='nome')return;modo==='ver'?fechar():podeSair().then(v=>v&&muda('ver'))});
@@ -867,15 +795,16 @@ const lim=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let
 function buscar(){const t=lim($('#nome').value.trim()),u=$('#achados'),ps=t.split(/\s+/);const r=t?todos().filter(x=>ps.every(p=>lim(x.n+' '+REL[x.id]).includes(p))).sort((a,b)=>lim(b.n).startsWith(t)-lim(a.n).startsWith(t)):[];foco=Math.max(0,Math.min(foco,r.length-1));
  u.hidden=!t;$('#nome').setAttribute('aria-expanded',!!t);u.replaceChildren(...(r.length?r.map((x,k)=>el('li',{id:'ac'+k,role:'option','aria-selected':String(k===foco),onpointerdown:e=>{e.preventDefault();pegar(x.id)}},x.n,el('small',{},REL[x.id]))):[el('li',{role:'option','aria-disabled':'true'},'Ninguém com esse nome')]));
  r.length?$('#nome').setAttribute('aria-activedescendant','ac'+foco):$('#nome').removeAttribute('aria-activedescendant');u.children[foco]?.scrollIntoView({block:'nearest'});return r}
-async function pegar(id){$('#nome').value='';foco=0;buscar();$('#nome').blur();if(vista==='exp')return focar(id);await escolher(id,true);if(vista==='ger')$$('.ln').find(c=>c.dataset.id===id)?.scrollIntoView({block:'center'})}
+async function pegar(id){$('#nome').value='';foco=0;buscar();$('#nome').blur();if(vista==='exp')return focar(id);await escolher(id,true);if(vista==='ger')abrirGeracao(id)}
 $('#nome').oninput=()=>{foco=0;buscar()};$('#nome').onfocus=buscar;$('#nome').onblur=()=>{$('#achados').hidden=true;$('#nome').setAttribute('aria-expanded',false)};
 $('#nome').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();foco+=e.key==='ArrowDown'?1:-1;buscar()}else if(e.key==='Enter'){const r=buscar();if(r[foco])pegar(r[foco].id)}else if(e.key==='Escape'){$('#nome').value='';buscar()}};
 
 /* ==== perguntas e pistas ==== */
-function contar(){const n=PERGUNTAS.filter(q=>S.re[q.id]).length,f=PERGUNTAS.length-n;$('#nper').textContent=f;$('#nper').hidden=!f;
- $('#cont').textContent=`${n} de ${PERGUNTAS.length} respondidas. Responda o que souber, na ordem que quiser.`;
- $('#pontos').replaceChildren(...PERGUNTAS.map((_,i)=>sv('svg',{viewBox:'0 0 10 10',class:i<n?'f':''},sv('path',{d:'M1.5 1.5L8.5 8.5M8.5 1.5L1.5 8.5',stroke:'currentColor','stroke-width':2.4,'stroke-linecap':'round'}))))}
-function perguntas(){let g='';$('#qs').replaceChildren(...PERGUNTAS.flatMap(q=>{const t=q.g&&q.g!==g?el('li',{className:'gq'},el('h3',{},g=q.g)):null;return[t,item(q)].filter(Boolean)}))}
+function contar(){const n=PERGUNTAS.filter(q=>S.re[q.id]).length,f=PERGUNTAS.length-n;$('#nper').textContent=f;$('#nper').hidden=!f;$$('#qs [data-g]').forEach(e=>{const qs=PERGUNTAS.filter(q=>q.g===e.dataset.g);e.textContent=`${qs.filter(q=>S.re[q.id]).length} de ${qs.length}`});
+ $('#cont').textContent=`${n} de ${PERGUNTAS.length} respondidas. Responda o que souber, na ordem que quiser.`;}
+function perguntas(){$('#qs').replaceChildren(...[...new Set(PERGUNTAS.map(q=>q.g))].map((g,i)=>secao(g,!i,el('ol',{},...PERGUNTAS.filter(q=>q.g===g).map(q=>item(q))))));contar()}
+const secAb={};
+const secao=(t,aberta,...f)=>el('details',{className:'sec',open:secAb[t]??aberta,ontoggle:e=>{if(e.target===e.currentTarget)secAb[t]=e.target.open}},el('summary',{},el('span',{},t),el('small',{'data-g':t})),...f);
 function item(q,mudando){const at=S.re[q.id],li=el('li',{className:'q'+(at&&!mudando?' ok':'')});
  const troca=(m,s)=>{const n=item(q,m);li.replaceWith(n);n.querySelector(s||'button,input')?.focus()};
  const resp=v=>{S.re[q.id]=v;if(q.pes)S.ed[q.pes]={...S.ed[q.pes],[q.campo]:v};tudo();troca()};
@@ -885,8 +814,9 @@ function item(q,mudando){const at=S.re[q.id],li=el('li',{className:'q'+(at&&!mud
   else{const i=el('textarea',{rows:2,'aria-label':q.q,value:at||'',oninput:()=>{const v=i.value.trim();if(v&&!q.pes){S.re[q.id]=v;salvar();contar()}}});fm.onsubmit=e=>{e.preventDefault();if(i.value.trim())resp(i.value.trim())};fm.append(i,el('button',{className:'p'},'Salvar'))}
   if(at)fm.append(el('button',{type:'button',onclick:()=>troca()},'Cancelar'),el('button',{type:'button',onclick:()=>{delete S.re[q.id];if(q.pes&&S.ed[q.pes])delete S.ed[q.pes][q.campo];tudo();troca()}},'Apagar resposta'))}
  li.append(el('p',{},q.q),q.m?el('small',{},q.m):'',fm);return li}
-function pistas(){$('#ps').replaceChildren(...PISTAS.map(p=>{const f=el('p',{},'Fontes: ');p.f.forEach(([n,u],i)=>f.append(i?', ':'',el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},n)));
- return el('article',{className:'pista'},el('h3',{},p.t),el('p',{className:'grau'},p.g),el('p',{},p.x),p.f.length?f:null)}))}
+function pistas(){const par=l=>l.map(([t,x])=>el('article',{className:'pista'},el('h3',{},t),el('p',{},x)));
+ $('#ps').replaceChildren(secao('Curiosidades',true,...par(CURIOSIDADES)),secao('Linha do tempo',false,el('ol',{className:'tempo'},...LINHA.map(([a,x])=>el('li',{},el('b',{},a),el('span',{},x))))),secao('O que falta descobrir',false,...par(FALTA)),secao('O que a pesquisa encontrou',false,...PISTAS.map(p=>{const f=el('p',{},'Fontes: ');p.f.forEach(([n,u],i)=>f.append(i?', ':'',el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},n)));
+ return el('article',{className:'pista'},el('h3',{},p.t),el('p',{className:'grau'},p.g),el('p',{},p.x),p.f.length?f:null)})))}
 
 /* ==== copiar e backup ==== */
 function texto(){const l=['Minhas respostas da árvore:',''];PERGUNTAS.forEach(q=>S.re[q.id]&&l.push(`- ${q.q} ${S.re[q.id]}`));
@@ -903,13 +833,12 @@ $('#arq').onchange=async e=>{const arq=e.target.files[0];if(!arq)return;let o;tr
 
 /* ==== explorar: uma pessoa por vez, tocar para andar ==== */
 let foco1='francisco';
-const ramoCom=id=>{const k=RAM[id];return k==='fi'?'desc':k||''};
 const ABAS=['arvore','ger','per','pis'];
 const lerRota=()=>{const h=location.hash.slice(1),m=/^p\/(.+)$/.exec(h);let id='francisco';try{if(m)id=decodeURIComponent(m[1])}catch(_){}return{v:ABAS.includes(h)?h:'exp',id:P[id]?id:'francisco'}};
 /* cada aba, pessoa e painel aberto é um passo do botão voltar */
 function vaiPara(h){if(history.state?.painel)history.replaceState(null,'','#'+h);else if(location.hash!=='#'+h)history.pushState(null,'','#'+h);rota()}
 function rota(){const {v,id}=lerRota();if(v==='exp')foco1=id;
- if(v!==vista){vista=v;if(v==='per')perguntas();if((v==='arvore'||v==='ger')&&!arvVista){arvVista=true;porRamo('desc')}botoesVista()}
+ if(v!==vista){vista=v;marca=null;if(v==='per')perguntas();botoesVista()}
  painel();marcar();if(v==='exp')explorar(true)}
 function focar(id){if(!P[id])return;if(sel!==id)sel=null;vaiPara('p/'+encodeURIComponent(id))}
 addEventListener('popstate',()=>{if(sel&&!history.state?.painel){if(sujo){history.pushState({painel:1},'');return fechar()}sel=null;modo='ver'}rota()});
@@ -917,12 +846,13 @@ const quantos=n=>n===1?'1 filho':n+' filhos';
 /* uma pessoa por linha: nome, um resumo curto e a seta */
 function item1(id,papel){const x=P[id],n=filhos(id).length;
  return el('li',{},el('button',{type:'button',className:'lx'+(id===REF?' eu':''),onclick:()=>focar(id)},el('span',{},el('b',{},x.n),el('small',{},[id===REF?'você':'',papel,anos(x),n&&papel!=='pai'&&papel!=='mãe'?quantos(n):''].filter(Boolean).join(' · '),x.ded?el('i',{className:'duvt'},' a confirmar'):null)),el('span',{className:'seta','aria-hidden':'true'},'›')))}
+/* atalhos: na aba Explorar mostra a pessoa, na Árvore abre o caminho até ela */
+function atalhos(){const s=$('#ir');s.replaceChildren(el('option',{value:''},'Ir para…'),...[[REF,'Você'],['francisco','Francisco e Iría'],...filhos('francisco').map(f=>[f.id,f.n.replace(/ (Francisco|José|Maria)? ?Muller$/,'')]),['stefano','Estevão'],['cornelius','Müller mais antigos'],['jules','Vuadens, da Suíça'],['hermann','Reinisch']].filter(a=>P[a[0]]).map(([i,t])=>el('option',{value:i},t)));
+ s.onchange=()=>{const v=s.value;s.value='';if(v)vista==='arvore'?naArvore(v):focar(v)}}
 function explorar(topo){if(!P[foco1])foco1='francisco';const id=foco1,x=P[id],E=$('#ex'),cj=conj(id),fi=filhos(id),ir=irmaos(id);
- const por=(a,b)=>(+ano(P[a.id].nasc).replace(/\D/g,'')||9999)-(+ano(P[b.id].nasc).replace(/\D/g,'')||9999);fi.sort(por);ir.sort(por);
+ fi.sort(porNasc);ir.sort(porNasc);
  // linha direta, do mais antigo até a pessoa
  const lin=[id];for(let q=id;q=P[q].p[0]||P[q].p[1];)lin.unshift(q);
- const atalhos=[['francisco','Francisco e Iría'],...filhos('francisco').map(f=>[f.id,f.n.replace(/ (Francisco|José|Maria)? ?Muller$/,'')]),['stefano','Estevão'],['cornelius','Müller mais antigos'],['jules','Vuadens, da Suíça'],['hermann','Reinisch']].filter(a=>P[a[0]]);
- const sir=$('#ir');sir.replaceChildren(el('option',{value:''},'Ir para…'),...atalhos.map(([i,t])=>el('option',{value:i},t)));sir.value='';sir.onchange=()=>{const v=sir.value;sir.value='';if(v)focar(v)};
  const quem=el('select',{id:'quem','aria-label':'Quem é você na família?',onchange:e=>{if(e.target.value)S.eu=e.target.value;else delete S.eu;tudo();if(S.eu)focar(S.eu)}},el('option',{value:''},'Ninguém escolhido'),...todos().filter(a=>GER[a.id]<=2&&a.vivo!==false&&(RAM[a.id]!=='F'&&RAM[a.id]!=='I')).sort((a,b)=>a.n.localeCompare(b.n)).map(a=>el('option',{value:a.id},a.n)));quem.value=REF||'';
  const lis=(t,f)=>f.length?el('section',{className:'bl'},el('h3',{},t),el('ul',{className:'lst'},f)):'';
  const trilho=lin.length>1?el('nav',{className:'rol lin','aria-label':'Linha direta'},lin.flatMap((i,k)=>[k?el('span',{'aria-hidden':'true'},'›'):null,el('button',{type:'button','aria-current':i===id?'true':null,onclick:()=>focar(i)},curto(i))])):null;
@@ -938,17 +868,15 @@ function explorar(topo){if(!P[foco1])foco1='francisco';const id=foco1,x=P[id],E=
   el('details',{className:'bl quem'},el('summary',{},REF?`Você é ${curto(REF)}`:'Quem é você na família?'),el('p',{},'Escolha seu nome para ver seu parentesco com cada pessoa. Fica só neste aparelho.'),quem));
  for(const r of E.querySelectorAll('.rol'))r.scrollLeft=r.scrollWidth;
  if(topo)$('#v-exp').scrollTop=0}
-async function naArvore(id){await abrir('arvore');if(!visiveis().has(id)||estreito())porRamo(ramoCom(id));abrirGrupo(id);$('#dica').hidden=true;mexeu=true;porModo(false);sel=id;marcar();z=estreito()?.86:.92;mostrar(id,true)}
+async function naArvore(id){if(vista!=='arvore')await abrir('arvore');else if(sel)await fechar();if(vista!=='arvore'||sel)return;marca=id;marcar();mostrar(id,true);naTela('id',id)?.focus({preventScroll:true})}
 
 /* ==== partes da página ==== */
-let vista='exp',arvVista=false;
+let vista='exp';
 async function abrir(v){if(v===vista||!await podeSair())return;if(v==='exp'&&sel)foco1=sel;sel=null;sujo=false;modo='ver';vaiPara(v==='exp'?'p/'+encodeURIComponent(foco1):v)}
-function botoesVista(){for(const n of ['exp','arvore','ger','per','pis'])$('#v-'+n).hidden=n!==vista;$('#ferr').hidden=vista==='per'||vista==='pis';$('#zoom').hidden=vista!=='arvore';$('#ramos').hidden=$('#ramosel').hidden=vista==='exp';$('#ir').hidden=vista!=='exp';$$('header nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
-function botoesLado(){const rs=$('#ramosel');rs.replaceChildren(...RAMOS().map(([k,t])=>el('option',{value:k},k?t:'Família toda')));rs.value=filtro;rs.onchange=async()=>{const k=rs.value;if(!await podeSair()){rs.value=filtro;return}sujo=false;porRamo(k);mexeu=false;inicio()};
- $('#ramos').replaceChildren(...RAMOS().map(([k,t])=>el('button',{type:'button','aria-pressed':String(k===filtro),onclick:async()=>{if(!await podeSair())return;sujo=false;porRamo(k);mexeu=false;inicio();botoesLado()}},t)));const a=$('#ramos [aria-pressed=true]');if(a)$('#ramos').scrollLeft=a.offsetLeft-60}
+function botoesVista(){for(const n of ['exp','arvore','ger','per','pis'])$('#v-'+n).hidden=n!==vista;$('#ferr').hidden=vista==='per'||vista==='pis';$('#ir').hidden=vista==='ger';botaoRecolher();$$('header nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 $$('header nav button').forEach(b=>b.onclick=()=>abrir(b.dataset.v));
-function tudo(gravar=true){if(gravar)salvar();montar();desenhar();geracoes();contar();painel();if(vista==='exp')explorar()}
-montar();foco1=lerRota().id;botoesVista();botoesLado();tudo(false);perguntas();pistas();inicio();if(lerRota().v!=='exp')rota();
+function tudo(gravar=true){if(gravar)salvar();montar();desenhar();geracoes();atalhos();contar();painel();if(vista==='exp')explorar()}
+montar();foco1=lerRota().id;botoesVista();tudo(false);perguntas();pistas();if(lerRota().v!=='exp')rota();
 </script>
 </body>
 </html>
