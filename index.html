@@ -27,9 +27,9 @@ input,select,textarea{background:var(--pano);border:1px solid var(--tx2);border-
 .L{--l:var(--pai);--f:var(--paif);--t:var(--pai)}.R{--l:var(--mae);--f:var(--maef);--t:var(--mae)}.S{--l:var(--tx2);--f:var(--pano);--t:var(--tx2)}.E{--l:var(--eul);--f:var(--euf);--t:var(--eu)}
 .ponto{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--l);flex:none}
 
-header{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px 20px 8px;background:var(--pano);border-bottom:1px solid var(--bd)}
-#titulo{font-size:1.32rem;font-weight:600;letter-spacing:.01em;flex:0 1 auto;min-width:0}
-header nav{display:flex;gap:2px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 24px;padding:12px 20px 6px;background:var(--pano);border-bottom:1px solid var(--bd)}
+#titulo{font-size:1.6rem;font-weight:600;letter-spacing:.01em;grid-column:2;text-align:center}
+header nav{display:flex;gap:2px;grid-column:3;justify-self:end}
 header nav button{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;padding:8px 14px 6px;color:var(--tx2);white-space:nowrap}
 header nav button:hover{color:var(--tx)}
 header nav button[aria-current]{color:var(--tx);font-weight:600;border-bottom-color:var(--mae)}
@@ -116,40 +116,39 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 #aviso{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ac);color:var(--acx);padding:10px 18px;border-radius:10px;max-width:90vw}#aviso:empty{display:none}
 
 /* explorar */
-#ex{max-width:760px}#v-exp{padding-top:12px}
+#ex{max-width:620px}#v-exp{padding-top:12px}
 .rol,#ramos{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;position:relative;padding:3px;align-items:center;overscroll-behavior-x:contain}.rol::-webkit-scrollbar,#ramos::-webkit-scrollbar{display:none}
 .rol button,#ramos button{flex:none;border-radius:20px;white-space:nowrap;padding:6px 14px;font-size:.92rem}
 .rol button[aria-pressed=true],#ramos button[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
 #ramos{flex:1 1 100%;order:3;min-width:0}
 .lin{gap:2px;margin-top:6px}.lin button{border:0;background:none;padding:6px 7px;color:var(--pai)}.lin button[aria-current]{color:var(--tx);font-weight:700}.lin span{color:var(--tx2);flex:none}
-.bl{margin-top:16px}.bl h3{font:600 .95rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin-bottom:7px}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}.bl details .grade{margin-top:8px}.grade.dois{grid-template-columns:1fr 1fr}
-.cx{text-align:left;border:1.5px solid var(--pai);background:var(--paif);border-radius:11px;padding:9px 12px;min-height:62px;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
-.cx b{font-weight:600;overflow-wrap:anywhere}.cx small{color:var(--tx2);font-size:.83rem}.cx small:empty{display:none}.cx .nf{color:var(--pai)}
-.cx.duv{border-style:dashed;background:var(--pano)}.cx.eu{border-color:var(--eul);background:var(--euf)}
-.elo{display:block;width:2px;height:20px;background:var(--pai);margin:6px auto -4px}
-.fx{background:var(--pano);border:2px solid var(--pai);border-radius:16px;padding:18px;margin-top:4px;box-shadow:0 4px 18px var(--som)}.fx.duv{border-style:dashed}.fx:focus{outline:none}
-.fx h2{font-size:1.55rem;margin:2px 0 4px}.fx .rel{color:var(--pai);padding:0}.fx .dd{color:var(--tx2)}.fx .fila{margin-top:14px}
-.com{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:12px;color:var(--tx2)}.com button{background:var(--paif);border-color:var(--pai);color:var(--tx)}
-.vaz{color:var(--tx2);text-align:center;margin-top:16px;font-size:.92rem}
-.bl summary{cursor:pointer;color:var(--pai);font-weight:600;padding:12px 2px}
-.quem{display:block;margin-top:30px;padding:16px;background:var(--pano);border:1px solid var(--bd);border-radius:12px}.quem span{display:block;color:var(--tx2);font-size:.9rem;margin:2px 0 10px}
-@media(max-width:1060px){header{flex-wrap:wrap}}
+.bl{margin-top:18px}.bl h3,.bl summary{font:600 .9rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin:0 4px 6px}
+.bl summary{cursor:pointer;color:var(--pai);display:flex;align-items:center;min-height:44px;margin-bottom:0}.bl summary::after{content:"+";margin-left:auto;font-size:1.2rem;font-weight:400}.bl[open] summary::after{content:"−"}
+.lst{background:var(--pano);border:1px solid var(--bd);border-radius:12px;overflow:hidden}.lst li+li{border-top:1px solid var(--bd)}
+.lx{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:0;background:none;text-align:left;padding:7px 14px;min-height:48px;line-height:1.3}.lx:hover{background:var(--mesa)}.lx:focus-visible{outline-offset:-3px}
+.lx>span:first-child{flex:1;min-width:0}.lx b{font-weight:600;display:block;overflow-wrap:anywhere}.lx small{display:block;color:var(--tx2);font-size:.85rem}.lx small:empty{display:none}.lx i{font-style:normal}.lx .seta{color:var(--tx2);font-size:1.2rem;line-height:1}.lx.eu{background:var(--euf)}
+.fx{background:var(--pano);border:1px solid var(--bd);border-top:3px solid var(--pai);border-radius:12px;padding:14px 16px;margin-top:6px}.fx:focus{outline:none}
+.fx h2{font-size:1.45rem;overflow-wrap:anywhere}.fx .rel{color:var(--pai);padding:0;margin-top:2px}.fx .dd{color:var(--tx2)}.fx .mem{margin-left:10px}.fx .fila{margin-top:12px}
+.quem{border-top:1px solid var(--bd);padding-top:6px}.quem p{color:var(--tx2);font-size:.9rem;margin:0 4px 8px}
+#ir{width:auto;flex:0 1 190px}#ramosel{display:none}
+@media(max-width:1240px){header{grid-template-columns:1fr}#titulo,header nav{grid-column:1;justify-self:center}}
 @media(max-width:760px){
  #gers{width:74px}#gers span{width:68px;font-size:.72rem;padding:0 5px;white-space:normal}
- header{padding:9px 14px;gap:4px}#titulo{font-size:1.1rem}
- body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
- header nav{position:fixed;z-index:35;inset:auto 0 0 0;background:var(--pano);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);justify-content:space-around;gap:0}
- header nav button{flex:1 1 0;padding:6px 0 4px;font-size:.8rem;min-height:55px;border-bottom:0;border-top:3px solid transparent}header nav button[aria-current]{border-top-color:var(--mae)}
+ html{font-size:15px}body{font-size:1rem}input,select,textarea{font-size:16px}
+ header{padding:7px 14px}#titulo{font-size:1.4rem}
+ body{padding-bottom:calc(51px + env(safe-area-inset-bottom))}
+ header nav{position:fixed;z-index:35;inset:auto 0 0 0;background:var(--pano);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);justify-content:space-around;justify-self:stretch;gap:0}
+ header nav button{flex:1 1 0;padding:4px 0;font-size:.82rem;min-height:50px;border-bottom:0;border-top:3px solid transparent}header nav button[aria-current]{border-top-color:var(--mae)}
  header nav b{font-size:.68rem;line-height:16px;min-width:16px;padding:0 4px;margin-left:2px}
  button,input,select,summary{min-height:44px}#fechar{width:44px;height:44px}.cam button{min-height:44px;min-width:44px}.pista a{display:inline-block;padding:10px 0}
  #aviso{bottom:calc(72px + env(safe-area-inset-bottom))}
- #ramos{margin:0 -14px;padding:0 14px;flex-basis:calc(100% + 28px)}
- #ferr{padding:7px 14px;gap:8px}.seg button{padding:4px 9px}.lg{display:none}.cu{display:inline!important}#busca{max-width:none}#achados{left:auto;right:0}
- .vista{padding:18px 14px 70px}
- #zoom{position:absolute;z-index:5;bottom:14px;right:12px}#zoom button{min-width:44px;min-height:44px;box-shadow:0 2px 8px var(--som)}#dica{bottom:70px}#leg{bottom:64px}#v-arvore:has(#dica:not([hidden])) #leg{display:none}
+ #ramos{display:none}#ramosel{display:block}#ir,#ramosel{flex:0 1 44%;width:0;min-width:0;padding:6px 8px}
+ #ferr{padding:7px 14px;gap:8px}.seg button{padding:4px 9px}.lg{display:none}.cu{display:inline!important}#busca{max-width:none}#achados{max-width:calc(100vw - 28px)}
+ .vista{padding:14px 14px 40px}#v-exp{padding-top:2px}.lin{margin-top:0}.lin button{min-height:40px;font-size:.88rem;padding:4px 6px}.bl{margin-top:14px}.fx{padding:12px 14px}.fx h2{font-size:1.3rem}.fx .fila button{flex:1;min-height:42px;padding:6px}
+ .ln{border-width:0 0 1px 3px;border-radius:0;margin:0;padding:7px 12px;background:var(--pano);border-bottom-color:var(--bd)}.ln .fa{display:none}.ger{padding:14px 0;gap:8px}.ger h2{font-size:1.1rem}.vista h2.tt{font-size:1.3rem}.q{padding:12px 14px;margin-bottom:8px}.acoes{padding:14px}.pista{padding:14px 0}.pista h3{font-size:1.05rem}
+ #zoom{position:absolute;z-index:5;bottom:10px;right:10px}#zoom button{min-width:42px;min-height:42px;padding:4px 11px;font-size:.88rem;box-shadow:0 2px 8px var(--som)}#dica{bottom:70px}#leg{bottom:64px}#v-arvore:has(#dica:not([hidden])) #leg{display:none}
  .ger{grid-template-columns:minmax(0,1fr)}
- #painel{position:fixed;z-index:40;inset:auto 0 0 0;width:auto;max-height:56dvh;border:0;border-top:3px solid var(--tx);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px var(--som)}
+ #painel{position:fixed;z-index:40;inset:auto 0 0 0;width:auto;max-height:72dvh;padding:14px 16px 24px;border:0;border-top:3px solid var(--tx);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px var(--som)}
  #painel.alto{max-height:88dvh}}
 @media(max-width:360px){#zoom button{padding:4px 8px;font-size:.86rem}}
 @media(min-width:761px){.rol,#ramos{flex-wrap:wrap}}
@@ -166,6 +165,7 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 <div id="corpo">
 <main id="area">
 <div id="ferr">
+<select id="ir" aria-label="Ir para uma parte da família"></select><select id="ramosel" aria-label="Que ramo da família mostrar"></select>
 <div id="ramos" role="group" aria-label="Que ramo da família mostrar"></div>
 <div id="busca"><input id="nome" type="search" placeholder="Buscar nome" aria-label="Buscar pessoa pelo nome" role="combobox" aria-expanded="false" aria-controls="achados" aria-autocomplete="list" autocomplete="off"><ul id="achados" role="listbox" aria-label="Pessoas encontradas" hidden></ul></div>
 <div id="zoom"><button id="eu">Centralizar</button><button id="ajustar">Ver tudo</button><button id="menos" aria-label="Diminuir">−</button><button id="mais" aria-label="Aumentar">+</button></div>
@@ -590,7 +590,7 @@ $('#mais').onclick=()=>zoomEm(1.25,undefined,undefined,true);$('#menos').onclick
 $('#ajustar').onclick=()=>{if(!tudoVisivel()){mexeu=false;return verTudo(true)}mexeu=true;if(sel&&pos[sel]){porModo(false);z=.92;mostrar(sel,true)}else paraVoce(true)};$('#eu').onclick=()=>{mexeu=true;paraVoce(true)};
 
 /* ==== lista por geração ==== */
-function geracoes(){const ids=visiveis(),gs=[...new Set([...ids].map(i=>GER[i]??'x'))].sort((a,b)=>a==='x'?1:b==='x'?-1:a-b);
+function geracoes(){const ids=visiveis(),gs=[...new Set([...ids].map(i=>GER[i]??'x'))].sort((a,b)=>a==='x'?1:b==='x'?-1:b-a);
  const nome=k=>k==='F'?'Família do Francisco':k==='I'?'Família da Iría':k==='fi'?'O casal':P[k]?`Ramo: ${P[k].n}`:'Falta ligar';
  $('#v-ger').replaceChildren(...gs.map(g=>{const t=[...ids].filter(i=>(GER[i]??'x')===g),ks=[...new Set(t.map(i=>RAM[i]))].sort((a,b)=>(b==='fi')-(a==='fi'));
   return el('section',{className:'ger'},el('div',{},el('h2',{},g==='x'?'Sem ligação ainda':g===2&&!REF?'Francisco, Iría e irmãos':nomeGer(g)),el('p',{},(t.length===1?'1 pessoa':t.length+' pessoas'))),
@@ -598,7 +598,7 @@ function geracoes(){const ids=visiveis(),gs=[...new Set([...ids].map(i=>GER[i]??
 function linha(i){const x=P[i],f=[!x.nasc&&'nascimento',!x.local&&'cidade',x.vivo===false&&!x.fal&&'falecimento'].filter(Boolean);
  const b=el('button',{className:`ln ${LADO[i]}${x.ded?' duv':''}`,type:'button',onclick:()=>escolher(i)},el('b',{},x.n),el('small',{className:'sb'},REL[i]),
   [datas(x),x.local].some(Boolean)?el('small',{},[datas(x),x.local].filter(Boolean).join(' · ')):null,partiu(x)?el('small',{},el('span',{className:'mem'},flor(),'em memória')):null,
-  x.ded?el('small',{className:'duvt'},'? '+x.ded):null,f.length?el('small',{},'Falta: '+f.join(', ')):null);b.dataset.id=i;return b}
+  x.ded?el('small',{className:'duvt'},'? '+x.ded):null,f.length?el('small',{className:'fa'},'Falta: '+f.join(', ')):null);b.dataset.id=i;return b}
 
 /* ==== painel ==== */
 let modo='ver',sujo=false,volta=null;
@@ -609,7 +609,7 @@ async function escolher(id,centro){if(!P[id]||!await podeSair())return;
  if(vista==='exp'&&foco1!==id)focar(id);
  if(filtro&&!visiveis().has(id))porRamo(ramoCom(id));
  abrirGrupo(id);sel=id;modo='ver';sujo=false;volta=id;$('#dica').hidden=true;painel();marcar();mostrar(id,centro);if(!history.state?.painel)history.pushState({painel:1},'');$('#painel h2')?.focus({preventScroll:true})}
-async function fechar(){if(!await podeSair())return;sujo=false;sel=null;if(history.state?.painel)history.back();modo='ver';painel();marcar();aplicar();
+async function fechar(){if(!await podeSair())return;sujo=false;sel=null;if(history.state?.painel)await new Promise(r=>{addEventListener('popstate',r,{once:true});setTimeout(r,300);history.back()});modo='ver';painel();marcar();aplicar();
  const l=vista==='ger'?'.ln':vista==='exp'?'.fx':'.c';$$(l).find(c=>c.dataset.id===volta)?.focus({preventScroll:true})}
 const muda=(m,foco)=>{modo=m;sujo=false;painel();$('#painel').scrollTop=0;$(foco||'#painel h2')?.focus({preventScroll:true})};
 const pessoa=(i,r)=>el('button',{type:'button',className:'pes '+LADO[i],onclick:()=>escolher(i,true)},P[i].n,el('small',{},r));
@@ -621,12 +621,12 @@ function painel(){const A=$('#painel');A.hidden=!sel||!P[sel];if(A.hidden){sel=n
  const dd=v=>el('dd',{className:v?'':'nada'},v||'falta saber'),dt=t=>el('dt',{},t);
  A.append(el('dl',{},dt('Nascimento'),dd(x.nasc),partiu(x)?[dt('Falecimento'),dd(x.fal)]:x.vivo==null?[dt('Vivo ou falecido'),dd('')]:[],dt('Cidade de origem'),dd(x.local)),x.obs?el('div',{className:'obs'},el('h3',{},'Observações e fontes'),el('p',{},...x.obs.split(/(https:\/\/[^\s]+?)(?=\.?(?:\s|$))/).map((t,k)=>k%2?el('a',{href:t,target:'_blank',rel:'noopener noreferrer'},'ver registro'):t))):'',
   el('button',{type:'button',className:'p',onclick:()=>muda('editar','#painel input')},'Corrigir dados'));
- const cam=ligacao(id);if(cam.length>2)A.append(el('h3',{},REF?'O caminho até você':'Ligação com o Francisco'),el('div',{className:'cam'},cam.flatMap((i,k)=>[k?el('span',{'aria-hidden':'true'},'›'):null,el('button',{type:'button',className:LADO[i],title:P[i].n,onclick:()=>escolher(i,true)},curto(i))])));
+ const rep=vista==='exp';const cam=ligacao(id);if(cam.length>2)A.append(el('h3',{},REF?'O caminho até você':'Ligação com o Francisco'),el('div',{className:'cam'},cam.flatMap((i,k)=>[k?el('span',{'aria-hidden':'true'},'›'):null,el('button',{type:'button',className:LADO[i],title:P[i].n,onclick:()=>escolher(i,true)},curto(i))])));
  const mais=(t,m,c='')=>el('button',{type:'button',className:'mais '+c,onclick:()=>muda(m,'#painel input')},t);
- A.append(el('h3',{},'Pais'),...[0,1].map(k=>x.p[k]?pessoa(x.p[k],k?'mãe':'pai'):mais(k?'+ Adicionar mãe':'+ Adicionar pai',k?'mae':'pai','pes')));
- const ir=irmaos(id);if(ir.length)A.append(el('h3',{},'Irmãos'),...ir.map(i=>{const c=i.p.filter(q=>q&&x.p.includes(q)),um=c.length===1&&x.p.filter(Boolean).length===2;return pessoa(i.id,um?`por parte de ${c[0]===x.p[0]?'pai':'mãe'}`:REL[i.id])}));
- const cj=conj(id);if(cj.length)A.append(el('h3',{},'Cônjuge ou par'),...cj.map(c=>pessoa(c,P[c].rel||P[id].rel?'namoro':casado(id,c)?'cônjuge':'filhos em comum')));
- const fi=filhos(id);if(fi.length)A.append(el('h3',{},'Filhos'),...fi.map(f=>pessoa(f.id,REL[f.id])));
+ if(!rep||!x.p[0]||!x.p[1])A.append(el('h3',{},rep?'Falta na árvore':'Pais'),...[0,1].map(k=>x.p[k]?(rep?'':pessoa(x.p[k],k?'mãe':'pai')):mais(k?'+ Adicionar mãe':'+ Adicionar pai',k?'mae':'pai','pes')));
+ const ir=irmaos(id);if(ir.length&&!rep)A.append(el('h3',{},'Irmãos'),...ir.map(i=>{const c=i.p.filter(q=>q&&x.p.includes(q)),um=c.length===1&&x.p.filter(Boolean).length===2;return pessoa(i.id,um?`por parte de ${c[0]===x.p[0]?'pai':'mãe'}`:REL[i.id])}));
+ const cj=conj(id);if(cj.length&&!rep)A.append(el('h3',{},'Cônjuge ou par'),...cj.map(c=>pessoa(c,P[c].rel||P[id].rel?'namoro':casado(id,c)?'cônjuge':'filhos em comum')));
+ const fi=filhos(id);if(fi.length&&!rep)A.append(el('h3',{},'Filhos'),...fi.map(f=>pessoa(f.id,REL[f.id])));
  A.append(el('h3',{},'Adicionar'),el('div',{className:'fila',style:'margin-top:0'},mais('+ Irmão ou irmã','irmao'),mais('+ Filho ou filha','filho'),mais('+ Cônjuge','conj')));
  if(S.ad.some(a=>a.id===id))A.append(el('div',{className:'fila',style:'margin-top:22px'},el('button',{type:'button',onclick:()=>remover(id)},'Remover da árvore')))}
 const botoes=t=>el('div',{className:'fila'},el('button',{className:'p'},t),el('button',{type:'button',onclick:()=>muda('ver')},'Cancelar'));
@@ -698,41 +698,43 @@ const lerRota=()=>{const h=location.hash.slice(1),m=/^p\/(.+)$/.exec(h);let id='
 /* cada aba, pessoa e painel aberto é um passo do botão voltar */
 function vaiPara(h){if(history.state?.painel)history.replaceState(null,'','#'+h);else if(location.hash!=='#'+h)history.pushState(null,'','#'+h);rota()}
 function rota(){const {v,id}=lerRota();if(v==='exp')foco1=id;
- if(v!==vista){vista=v;if(v==='per')perguntas();if(v==='arvore'&&!arvVista){arvVista=true;porRamo('desc')}botoesVista()}
+ if(v!==vista){vista=v;if(v==='per')perguntas();if((v==='arvore'||v==='ger')&&!arvVista){arvVista=true;porRamo('desc')}botoesVista()}
  painel();marcar();if(v==='exp')explorar(true)}
 function focar(id){if(!P[id])return;if(sel!==id)sel=null;vaiPara('p/'+encodeURIComponent(id))}
 addEventListener('popstate',()=>{if(sel&&!history.state?.painel){if(sujo){history.pushState({painel:1},'');return fechar()}sel=null;modo='ver'}rota()});
-function cartao(id,cls=''){const x=P[id],n=filhos(id).length,b=el('button',{type:'button',className:`cx ${cls}${x.ded?' duv':''}${id===REF?' eu':''}`,onclick:()=>focar(id)},el('b',{},x.n),el('small',{},[id===REF?'você':'',anos(x)].filter(Boolean).join(' · ')),n&&cls!=='pai'?el('small',{className:'nf'},n===1?'1 filho(a)':n+' filhos'):null);
- if(cls==='pai'&&x.p.some(Boolean))b.append(el('small',{className:'nf'},'tem pais na árvore'));return b}
-function explorar(topo){if(!P[foco1])foco1='francisco';const id=foco1,x=P[id],E=$('#ex'),pp=x.p.filter(Boolean),cj=conj(id),fi=filhos(id),ir=irmaos(id);
+const quantos=n=>n===1?'1 filho':n+' filhos';
+/* uma pessoa por linha: nome, um resumo curto e a seta */
+function item1(id,papel){const x=P[id],n=filhos(id).length;
+ return el('li',{},el('button',{type:'button',className:'lx'+(id===REF?' eu':''),onclick:()=>focar(id)},el('span',{},el('b',{},x.n),el('small',{},[id===REF?'você':'',papel,anos(x),n&&papel!=='pai'&&papel!=='mãe'?quantos(n):''].filter(Boolean).join(' · '),x.ded?el('i',{className:'duvt'},' a confirmar'):null)),el('span',{className:'seta','aria-hidden':'true'},'›')))}
+function explorar(topo){if(!P[foco1])foco1='francisco';const id=foco1,x=P[id],E=$('#ex'),cj=conj(id),fi=filhos(id),ir=irmaos(id);
  const por=(a,b)=>(+ano(P[a.id].nasc).replace(/\D/g,'')||9999)-(+ano(P[b.id].nasc).replace(/\D/g,'')||9999);fi.sort(por);ir.sort(por);
  // linha direta, do mais antigo até a pessoa
  const lin=[id];for(let q=id;q=P[q].p[0]||P[q].p[1];)lin.unshift(q);
  const atalhos=[['francisco','Francisco e Iría'],...filhos('francisco').map(f=>[f.id,f.n.replace(/ (Francisco|José|Maria)? ?Muller$/,'')]),['stefano','Estevão'],['cornelius','Müller mais antigos'],['jules','Vuadens, da Suíça'],['hermann','Reinisch']].filter(a=>P[a[0]]);
- const quem=el('select',{id:'quem',onchange:e=>{if(e.target.value)S.eu=e.target.value;else delete S.eu;tudo();if(S.eu)focar(S.eu)}},el('option',{value:''},'Ninguém escolhido'),...todos().filter(a=>GER[a.id]<=2&&a.vivo!==false&&(RAM[a.id]!=='F'&&RAM[a.id]!=='I')).sort((a,b)=>a.n.localeCompare(b.n)).map(a=>el('option',{value:a.id},a.n)));quem.value=REF||'';
- const sec=(t,...f)=>el('section',{className:'bl'},el('h3',{},t),...f);
- const chips=el('div',{className:'rol',role:'group','aria-label':'Ir para'},atalhos.map(([i,t])=>el('button',{type:'button','aria-pressed':String(i===id),onclick:()=>focar(i)},t)));
+ const sir=$('#ir');sir.replaceChildren(el('option',{value:''},'Ir para…'),...atalhos.map(([i,t])=>el('option',{value:i},t)));sir.value='';sir.onchange=()=>{const v=sir.value;sir.value='';if(v)focar(v)};
+ const quem=el('select',{id:'quem','aria-label':'Quem é você na família?',onchange:e=>{if(e.target.value)S.eu=e.target.value;else delete S.eu;tudo();if(S.eu)focar(S.eu)}},el('option',{value:''},'Ninguém escolhido'),...todos().filter(a=>GER[a.id]<=2&&a.vivo!==false&&(RAM[a.id]!=='F'&&RAM[a.id]!=='I')).sort((a,b)=>a.n.localeCompare(b.n)).map(a=>el('option',{value:a.id},a.n)));quem.value=REF||'';
+ const lis=(t,f)=>f.length?el('section',{className:'bl'},el('h3',{},t),el('ul',{className:'lst'},f)):'';
  const trilho=lin.length>1?el('nav',{className:'rol lin','aria-label':'Linha direta'},lin.flatMap((i,k)=>[k?el('span',{'aria-hidden':'true'},'›'):null,el('button',{type:'button','aria-current':i===id?'true':null,onclick:()=>focar(i)},curto(i))])):null;
- const gr=(l,cls)=>el('div',{className:'grade'+(cls==='pai'&&l.length>1?' dois':'')},l.map(i=>cartao(i,cls)));
- const irm=ir.map(a=>a.id);
- E.replaceChildren(chips,trilho||'',
-  pp.length?sec('Pais',gr(pp,'pai')):el('p',{className:'vaz'},'Os pais ainda não estão na árvore.'),el('i',{className:'elo'}),
-  el('article',{className:'fx'+(x.ded?' duv':''),tabIndex:-1},el('p',{className:'rel'},REL[id][0].toUpperCase()+REL[id].slice(1)),el('h2',{},x.n),
-   el('p',{className:'dd'},[datas(x),x.local].filter(Boolean).join(' · ')||'Falta saber datas e cidade'),partiu(x)?el('p',{className:'mem'},flor(),'em memória'):null,x.ded?el('p',{className:'duvt'},'? '+x.ded):null,
-   cj.length?el('div',{className:'com'},el('span',{},cj.length>1?'Com':casado(id,cj[0])?(P[id].rel||P[cj[0]].rel?'Namora com':'Casamento com'):'Filhos com'),...cj.map(c=>el('button',{type:'button',onclick:()=>focar(c)},P[c].n))):null,
-   el('div',{className:'fila'},el('button',{type:'button',className:'p',onclick:()=>escolher(id)},'Detalhes e fontes'),el('button',{type:'button',onclick:()=>naArvore(id)},'Ver na árvore'))),
-  fi.length?el('i',{className:'elo'}):'',fi.length?sec(`Filhos (${fi.length})`,gr(fi.map(a=>a.id))):'',
-  irm.length?sec(`Irmãos (${irm.length})`,gr(irm.slice(0,4)),irm.length>4?el('details',{},el('summary',{},`Ver mais ${irm.length-4}`),gr(irm.slice(4))):null):'',
-  el('label',{className:'quem'},el('b',{},'Quem é você na família?'),el('span',{},'Escolha seu nome para ver seu parentesco com cada pessoa. Fica só neste aparelho.'),quem));
- for(const r of E.querySelectorAll('.rol')){const a=r.querySelector('[aria-pressed=true],[aria-current]');if(a)r.scrollLeft=a.offsetLeft-r.clientWidth/2+a.offsetWidth/2}
+ const irm=ir.map(a=>item1(a.id)),muitos=irm.length>5;
+ const tc=cj.length>1?'Pares':casado(id,cj[0]||id)?(cj[0]&&(x.rel||P[cj[0]].rel)?'Namoro':'Casamento'):'Filhos com';
+ E.replaceChildren(trilho||'',
+  el('article',{className:'fx',tabIndex:-1},el('h2',{},x.n),el('p',{className:'rel'},REL[id][0].toUpperCase()+REL[id].slice(1)),
+   el('p',{className:'dd'},[datas(x),x.local].filter(Boolean).join(' · ')||'Falta saber datas e cidade',partiu(x)?el('span',{className:'mem'},flor(),'em memória'):null),x.ded?el('p',{className:'duvt'},x.ded):null,
+   el('div',{className:'fila'},el('button',{type:'button',className:'p',onclick:()=>escolher(id)},'Detalhes'),el('button',{type:'button',onclick:()=>naArvore(id)},'Ver na árvore'))),
+  x.p.some(Boolean)?lis('Pais',[0,1].filter(k=>x.p[k]).map(k=>item1(x.p[k],k?'mãe':'pai'))):'',
+  lis(tc,cj.map(c=>item1(c))),lis(`Filhos (${fi.length})`,fi.map(a=>item1(a.id))),
+  muitos?el('details',{className:'bl'},el('summary',{},`Irmãos (${irm.length})`),el('ul',{className:'lst'},irm)):lis(`Irmãos (${irm.length})`,irm),
+  el('details',{className:'bl quem'},el('summary',{},REF?`Você é ${curto(REF)}`:'Quem é você na família?'),el('p',{},'Escolha seu nome para ver seu parentesco com cada pessoa. Fica só neste aparelho.'),quem));
+ for(const r of E.querySelectorAll('.rol'))r.scrollLeft=r.scrollWidth;
  if(topo)$('#v-exp').scrollTop=0}
 async function naArvore(id){await abrir('arvore');if(!visiveis().has(id)||estreito())porRamo(ramoCom(id));abrirGrupo(id);$('#dica').hidden=true;mexeu=true;porModo(false);sel=id;marcar();z=estreito()?.86:.92;mostrar(id,true)}
 
 /* ==== partes da página ==== */
 let vista='exp',arvVista=false;
 async function abrir(v){if(v===vista||!await podeSair())return;if(v==='exp'&&sel)foco1=sel;sel=null;sujo=false;modo='ver';vaiPara(v==='exp'?'p/'+encodeURIComponent(foco1):v)}
-function botoesVista(){for(const n of ['exp','arvore','ger','per','pis'])$('#v-'+n).hidden=n!==vista;$('#ferr').hidden=vista==='per'||vista==='pis';$('#zoom').hidden=vista!=='arvore';$('#ramos').hidden=vista==='exp';$$('header nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
-function botoesLado(){$('#ramos').replaceChildren(...RAMOS().map(([k,t])=>el('button',{type:'button','aria-pressed':String(k===filtro),onclick:async()=>{if(!await podeSair())return;sujo=false;porRamo(k);mexeu=false;inicio();botoesLado()}},t)));const a=$('#ramos [aria-pressed=true]');if(a)$('#ramos').scrollLeft=a.offsetLeft-60}
+function botoesVista(){for(const n of ['exp','arvore','ger','per','pis'])$('#v-'+n).hidden=n!==vista;$('#ferr').hidden=vista==='per'||vista==='pis';$('#zoom').hidden=vista!=='arvore';$('#ramos').hidden=$('#ramosel').hidden=vista==='exp';$('#ir').hidden=vista!=='exp';$$('header nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function botoesLado(){const rs=$('#ramosel');rs.replaceChildren(...RAMOS().map(([k,t])=>el('option',{value:k},k?t:'Família toda')));rs.value=filtro;rs.onchange=async()=>{const k=rs.value;if(!await podeSair()){rs.value=filtro;return}sujo=false;porRamo(k);mexeu=false;inicio()};
+ $('#ramos').replaceChildren(...RAMOS().map(([k,t])=>el('button',{type:'button','aria-pressed':String(k===filtro),onclick:async()=>{if(!await podeSair())return;sujo=false;porRamo(k);mexeu=false;inicio();botoesLado()}},t)));const a=$('#ramos [aria-pressed=true]');if(a)$('#ramos').scrollLeft=a.offsetLeft-60}
 $$('header nav button').forEach(b=>b.onclick=()=>abrir(b.dataset.v));
 function tudo(gravar=true){if(gravar)salvar();montar();desenhar();geracoes();contar();painel();if(vista==='exp')explorar()}
 montar();foco1=lerRota().id;botoesVista();botoesLado();tudo(false);perguntas();pistas();inicio();if(lerRota().v!=='exp')rota();
