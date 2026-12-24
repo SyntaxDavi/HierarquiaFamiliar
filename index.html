@@ -134,7 +134,27 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 .fx h2{font-size:1.45rem;overflow-wrap:anywhere}.fx .rel{color:var(--pai);padding:0;margin-top:2px}.fx .dd{color:var(--tx2)}.fx .mem{margin-left:10px}.fx .fila{margin-top:12px}
 .quem{border-top:1px solid var(--bd);padding-top:6px}.quem p{color:var(--tx2);font-size:.9rem;margin:0 4px 8px}
 #ir{width:auto;flex:0 1 190px}
-@media(max-width:1240px){header{grid-template-columns:1fr}#titulo,header nav{grid-column:1;justify-self:center}}
+
+/* início */
+#casa{grid-column:1;grid-row:1;justify-self:start;border:0;background:none;color:var(--pai);font-weight:600;padding:8px 6px}
+#v-ini{padding:0 0 60px}#v-ini>.capa{max-width:none}
+.capa{background:var(--pano);border-bottom:1px solid var(--bd);padding-bottom:40px;text-align:center}
+.barra{height:75px;margin-bottom:34px;background-repeat:repeat-x;background-position:calc(50% + 12.5px) 0}
+.capa h2{font-size:clamp(1.75rem,1.1rem + 2.9vw,3rem);max-width:17em;margin:0 auto;padding:0 20px}
+.capa>p{color:var(--tx2);max-width:34em;margin:12px auto 0;padding:0 20px}
+.busca1{max-width:460px;margin:24px auto 0;padding:0 20px;text-align:left}.busca1 label{display:block;font-weight:600;margin-bottom:6px}
+.busca1 #busca{max-width:none}.busca1 input{min-height:50px}.busca1 #achados{max-width:100%}
+.capa .fila{justify-content:center;padding:0 20px}.capa .fila button{min-height:48px;padding:8px 22px}
+.parte{max-width:980px;margin:38px auto 0;padding:0 20px}.parte>h2{font-size:1.45rem;margin-bottom:14px}
+.rota li{position:relative;padding-left:26px}.rota li::before{content:"";position:absolute;left:5px;top:0;bottom:0;border-left:2px solid var(--fio)}
+.rota li:first-child::before{top:24px}.rota li:last-child::before{bottom:calc(100% - 24px)}
+.rota li::after{content:"";position:absolute;left:0;top:18px;width:12px;height:12px;border-radius:50%;background:var(--pai);box-shadow:0 0 0 3px var(--mesa)}.rota li:last-child::after{background:var(--mae)}
+.rota button{display:block;width:100%;border:0;background:none;text-align:left;padding:9px 10px;line-height:1.35}.rota button:hover{background:var(--pano)}
+.rota b{display:block;font-weight:600}.rota span{color:var(--tx2);font-size:.93rem}
+.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 28px;align-items:start}
+.dois h3{font:600 .9rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin:0 4px 6px}
+.conto{border-top:1px solid var(--bd);padding:14px 0}.conto h3{font-size:1.12rem}.conto p{margin-top:4px;max-width:65ch}
+@media(max-width:1240px){header{position:relative;grid-template-columns:1fr}#titulo,header nav{grid-column:1;justify-self:center}}
 @media(max-width:760px){
  html{font-size:15px}body{font-size:1rem}input,select,textarea{font-size:16px}
  header{padding:7px 14px}#titulo{font-size:1.4rem}
@@ -146,13 +166,16 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
  #aviso{bottom:calc(72px + env(safe-area-inset-bottom))}
  #ir{flex:0 1 44%;width:0;min-width:0;padding:6px 8px}
  #ferr{padding:7px 14px;gap:8px}#busca{max-width:none}#achados{max-width:calc(100vw - 28px)}
- .vista{padding:14px 14px 40px}#v-exp{padding-top:2px}.lin{margin-top:0}.lin button{min-height:40px;font-size:.88rem;padding:4px 6px}.bl{margin-top:14px}.fx{padding:12px 14px}.fx h2{font-size:1.3rem}.fx .fila button{flex:1;min-height:42px;padding:6px}
+ .vista{padding:14px 14px 40px}#v-ini{padding:0 0 40px}.barra{margin-bottom:24px}.capa{padding-bottom:28px}.capa .fila button{flex:1;padding:8px 10px}.parte{margin-top:30px;padding:0 14px}#casa{position:absolute;left:8px;min-height:40px;padding:4px 6px;font-size:.95rem}#v-exp{padding-top:2px}.lin{margin-top:0}.lin button{min-height:40px;font-size:.88rem;padding:4px 6px}.bl{margin-top:14px}.fx{padding:12px 14px}.fx h2{font-size:1.3rem}.fx .fila button{flex:1;min-height:42px;padding:6px}
  .ln{border-width:0 0 1px 3px;border-radius:0;margin:0;padding:7px 12px;background:var(--pano);border-bottom-color:var(--bd)}.ln .fa{display:none}.ger h2{font-size:1.1rem}.vista h2.tt{font-size:1.3rem}.q{padding:12px 14px;margin-bottom:8px}.acoes{padding:14px}.pista{padding:14px 0}.pista h3{font-size:1.05rem}
  #recolher{position:absolute;z-index:5;right:12px;bottom:12px;box-shadow:0 2px 8px var(--som)}#v-arvore{padding-bottom:72px}
  /* com a pessoa aberta embaixo, sobra espaço para o cartão dela subir */
  #corpo:has(#painel:not([hidden])) #v-arvore{padding-bottom:78dvh}#corpo:has(#painel:not([hidden])) #recolher{display:none}
  #painel{position:fixed;z-index:40;inset:auto 0 0 0;width:auto;max-height:72dvh;padding:14px 16px 24px;border:0;border-top:3px solid var(--tx);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px var(--som)}
  #painel.alto{max-height:88dvh}}
+@media(min-width:900px){
+ .rota{display:grid;grid-template-columns:repeat(7,1fr)}.rota li{padding:22px 0 0}.rota button{padding:8px 12px 8px 0;height:100%;display:flex;flex-direction:column;justify-content:flex-start}.rota button:hover{background:none;text-decoration:underline}
+ .rota li::before,.rota li:first-child::before{left:0;right:0;top:9px;bottom:auto;border-left:0;border-top:2px solid var(--fio)}.rota li:last-child::before{content:none}.rota li::after{top:4px}}
 @media(min-width:761px){.rol{flex-wrap:wrap}.cima>li,.baixo>li{--pas:max(16px,calc(34px - 2px*var(--nv)))}.cartao.lado>.abre{width:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -160,6 +183,7 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 <body>
 <header>
 <h1 id="titulo">Família Muller</h1>
+<button id="casa" type="button"><span aria-hidden="true">‹ </span>Início</button>
 <nav aria-label="Partes da página">
 <button data-v="exp">Explorar</button><button data-v="arvore">Árvore</button><button data-v="ger">Gerações</button><button data-v="per">Perguntas<b id="nper"></b></button><button data-v="pis">Histórias</button>
 </nav>
@@ -171,6 +195,16 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 <div id="busca"><input id="nome" type="search" placeholder="Buscar nome" aria-label="Buscar pessoa pelo nome" role="combobox" aria-expanded="false" aria-controls="achados" aria-autocomplete="list" autocomplete="off"><ul id="achados" role="listbox" aria-label="Pessoas encontradas" hidden></ul></div>
 <button id="recolher" type="button" hidden>Recolher tudo</button>
 </div>
+<section id="v-ini" class="vista" aria-label="Início" hidden>
+<div class="capa"><div class="barra" aria-hidden="true"></div>
+<h2>De Buch, na Alemanha, até Missal, no Paraná</h2><p id="resumo"></p>
+<div class="busca1" id="busca1"><label for="nome">Procure alguém da família</label></div>
+<div class="fila"><button type="button" class="p" data-ir="arvore">Ver a árvore</button><button type="button" data-ir="ger">Lista por geração</button></div></div>
+<div class="parte"><h2>O caminho dos Müller</h2><ol class="rota" id="rota"></ol></div>
+<div class="parte"><h2>Escolha uma parte da família</h2><div class="dois" id="ramos"></div></div>
+<div class="parte"><h2>Histórias</h2><div id="contos"></div><div class="fila"><button type="button" data-ir="pis">Ver todas as histórias</button></div></div>
+<div class="parte"><h2>Ajude a completar</h2><p id="ajuda"></p><div class="fila"><button type="button" data-ir="per">Responder perguntas</button></div></div>
+</section>
 <section id="v-exp" class="vista" aria-label="Explorar a família"><div id="ex"></div></section>
 <section id="v-arvore" class="vista" aria-label="Árvore da família" hidden><div id="mundo"></div></section>
 <section id="v-ger" class="vista" aria-label="Família por geração" hidden></section>
@@ -865,7 +899,7 @@ const lim=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let
 function buscar(){const t=lim($('#nome').value.trim()),u=$('#achados'),ps=t.split(/\s+/);const r=t?todos().filter(x=>ps.every(p=>lim(x.n+' '+REL[x.id]).includes(p))).sort((a,b)=>lim(b.n).startsWith(t)-lim(a.n).startsWith(t)):[];foco=Math.max(0,Math.min(foco,r.length-1));
  u.hidden=!t;$('#nome').setAttribute('aria-expanded',!!t);u.replaceChildren(...(r.length?r.map((x,k)=>el('li',{id:'ac'+k,role:'option','aria-selected':String(k===foco),onpointerdown:e=>{e.preventDefault();pegar(x.id)}},x.n,el('small',{},REL[x.id]))):[el('li',{role:'option','aria-disabled':'true'},'Ninguém com esse nome')]));
  r.length?$('#nome').setAttribute('aria-activedescendant','ac'+foco):$('#nome').removeAttribute('aria-activedescendant');u.children[foco]?.scrollIntoView({block:'nearest'});return r}
-async function pegar(id){$('#nome').value='';foco=0;buscar();$('#nome').blur();if(vista==='exp')return focar(id);await escolher(id,true);if(vista==='ger')abrirGeracao(id)}
+async function pegar(id){$('#nome').value='';foco=0;buscar();$('#nome').blur();if(vista==='exp'||vista==='ini')return focar(id);await escolher(id,true);if(vista==='ger')abrirGeracao(id)}
 $('#nome').oninput=()=>{foco=0;buscar()};$('#nome').onfocus=buscar;$('#nome').onblur=()=>{$('#achados').hidden=true;$('#nome').setAttribute('aria-expanded',false)};
 $('#nome').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();foco+=e.key==='ArrowDown'?1:-1;buscar()}else if(e.key==='Enter'){const r=buscar();if(r[foco])pegar(r[foco].id)}else if(e.key==='Escape'){$('#nome').value='';buscar()}};
 
@@ -904,11 +938,11 @@ $('#arq').onchange=async e=>{const arq=e.target.files[0];if(!arq)return;let o;tr
 /* ==== explorar: uma pessoa por vez, tocar para andar ==== */
 let foco1='francisco';
 const ABAS=['arvore','ger','per','pis'];
-const lerRota=()=>{const h=location.hash.slice(1),m=/^p\/(.+)$/.exec(h);let id='francisco';try{if(m)id=decodeURIComponent(m[1])}catch(_){}return{v:ABAS.includes(h)?h:'exp',id:P[id]?id:'francisco'}};
+const lerRota=()=>{const h=location.hash.slice(1),m=/^p\/(.+)$/.exec(h);let id='francisco';try{if(m)id=decodeURIComponent(m[1])}catch(_){}return{v:!h||h==='inicio'?'ini':ABAS.includes(h)?h:'exp',id:P[id]?id:'francisco'}};
 /* cada aba, pessoa e painel aberto é um passo do botão voltar */
 function vaiPara(h){if(history.state?.painel)history.replaceState(null,'','#'+h);else if(location.hash!=='#'+h)history.pushState(null,'','#'+h);rota()}
 function rota(){const {v,id}=lerRota();if(v==='exp')foco1=id;
- if(v!==vista){vista=v;marca=null;if(v==='per')perguntas();botoesVista()}
+ if(v!==vista){vista=v;marca=null;if(v==='per')perguntas();botoesVista();if(v==='ini'){inicio();$('#v-ini').scrollTop=0}}
  painel();marcar();if(v==='exp')explorar(true)}
 function focar(id){if(!P[id])return;if(sel!==id)sel=null;vaiPara('p/'+encodeURIComponent(id))}
 addEventListener('popstate',()=>{if(sel&&!history.state?.painel){if(sujo){history.pushState({painel:1},'');return fechar()}sel=null;modo='ver'}rota()});
@@ -940,13 +974,48 @@ function explorar(topo){if(!P[foco1])foco1='francisco';const id=foco1,x=P[id],E=
  if(topo)$('#v-exp').scrollTop=0}
 async function naArvore(id){if(vista!=='arvore')await abrir('arvore');else if(sel)await fechar();if(vista!=='arvore'||sel)return;marca=id;marcar();mostrar(id,true);naTela('id',id)?.focus({preventScroll:true})}
 
+/* ==== início ==== */
+const ROTA=[['1779','Buch, Alemanha','Nasce Andreas Müller.','andreasm'],['1846','São Leopoldo, RS','Andreas chega ao Brasil com três filhos.','andreasm'],['1863','São José do Hortêncio, RS','Nasce Pedro, neto de Andreas.','pedrom'],['1901','Poço das Antas, RS','Nasce Estevão, filho de Pedro.','stefano'],['1967','Peritiba, SC','Francisco, filho de Estevão, casa com Iría.','francisco'],['1968','Capanema, PR','Nasce Davi Antônio, o primeiro filho.','daviant'],['1970','Missal, PR','A família chega à cidade.','francisco']];
+const CAPA=['Dois irmãos casaram na mesma manhã','Casa cheia','Uma freira na família'];
+/* barrado em ponto cruz, como nos panos de parede: r = linha vermelha, b = azul */
+const PONTO=[
+'b.b.b.b.b.b.b.b.',
+'................',
+'...rr.rr........',
+'..rrrrrrr.......',
+'..rrrrrrr.......',
+'...rrrrr.....b..',
+'....rrr.....b.b.',
+'.....r.....b.r.b',
+'.....b......b.b.',
+'..b..b..b....b..',
+'..bb.b.bb.......',
+'...bbbbb........',
+'.....b..........',
+'................',
+'b.b.b.b.b.b.b.b.'];
+{const d={r:'',b:''};PONTO.forEach((l,y)=>[...l].forEach((c,x)=>{if(c!=='.')d[c]+=`M${x*5+.8} ${y*5+.8}l3.4 3.4m-3.4 0l3.4-3.4`}));
+ $('.barra').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="75" fill="none" stroke-width="1.3" stroke-linecap="round"><path stroke="#b8434a" d="${d.r}"/><path stroke="#2f68b5" d="${d.b}"/></svg>`)}")`}
+function inicio(){const n=Object.keys(P).length,f=PERGUNTAS.filter(q=>!S.re[q.id]).length;
+ $('#resumo').textContent=`A árvore reúne ${n} pessoas, com o que os avós contaram, o livro da família e os registros públicos.`;
+ $('#rota').replaceChildren(...ROTA.map(([a,l,t,i])=>el('li',{},el('button',{type:'button',onclick:()=>focar(i)},el('b',{},`${a} · ${l}`),el('span',{},t)))));
+ const vai=(i,t,d)=>el('li',{},el('button',{type:'button',className:'lx',onclick:()=>focar(i)},el('span',{},el('b',{},t),el('small',{},d)),el('span',{className:'seta','aria-hidden':'true'},'›')));
+ const grupo=(t,l)=>el('div',{},el('h3',{},t),el('ul',{className:'lst'},l));
+ $('#ramos').replaceChildren(grupo('Francisco, Iría e filhos',[vai('francisco','Francisco e Iría','casados em 1967'),...filhos('francisco').sort(porNasc).map(x=>{const k=filhos(x.id).length;return vai(x.id,x.n,k?`${k} filho${k>1?'s':''}`:'')})]),
+  grupo('Famílias mais antigas',[vai('andreasm','Müller','da Alemanha, família do Francisco'),vai('jules','Vuadens','da Suíça, família da Iría'),vai('hermann','Reinisch','também família da Iría')]));
+ $('#contos').replaceChildren(...CAPA.map(t=>CURIOSIDADES.find(c=>c[0]===t)).filter(Boolean).map(([t,x])=>el('article',{className:'conto'},el('h3',{},t),el('p',{},x))));
+ $('#ajuda').textContent=f?`Faltam ${f} respostas. Conte o que você lembra e mande para o Davi, que atualiza a árvore.`:'Todas as perguntas foram respondidas. Obrigado!'}
+
 /* ==== partes da página ==== */
 let vista='exp';
-async function abrir(v){if(v===vista||!await podeSair())return;if(v==='exp'&&sel)foco1=sel;sel=null;sujo=false;modo='ver';vaiPara(v==='exp'?'p/'+encodeURIComponent(foco1):v)}
-function botoesVista(){for(const n of ['exp','arvore','ger','per','pis'])$('#v-'+n).hidden=n!==vista;$('#ferr').hidden=vista==='per'||vista==='pis';$('#ir').hidden=vista==='ger';botaoRecolher();$$('header nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+async function abrir(v){if(v===vista||!await podeSair())return;if(v==='exp'&&sel)foco1=sel;sel=null;sujo=false;modo='ver';vaiPara(v==='exp'?'p/'+encodeURIComponent(foco1):v==='ini'?'inicio':v)}
+function botoesVista(){for(const n of ['ini','exp','arvore','ger','per','pis'])$('#v-'+n).hidden=n!==vista;const ini=vista==='ini';$('#casa').hidden=ini;
+ // a busca é uma só: fica na capa ou na barra de cima
+ ini?$('#busca1').append($('#busca')):$('#ir').after($('#busca'));$('#ferr').hidden=ini||vista==='per'||vista==='pis';$('#ir').hidden=vista==='ger';botaoRecolher();$$('header nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 $$('header nav button').forEach(b=>b.onclick=()=>abrir(b.dataset.v));
-function tudo(gravar=true){if(gravar)salvar();montar();desenhar();geracoes();atalhos();contar();painel();if(vista==='exp')explorar()}
-montar();foco1=lerRota().id;botoesVista();tudo(false);perguntas();pistas();if(lerRota().v!=='exp')rota();
+function tudo(gravar=true){if(gravar)salvar();montar();desenhar();geracoes();atalhos();contar();painel();if(vista==='exp')explorar();if(vista==='ini')inicio()}
+$('#casa').onclick=()=>abrir('ini');$$('[data-ir]').forEach(b=>b.onclick=()=>abrir(b.dataset.ir));
+montar();foco1=lerRota().id;if(lerRota().v==='ini')vista='ini';botoesVista();tudo(false);perguntas();pistas();if(lerRota().v!==vista)rota();
 </script>
 </body>
 </html>
