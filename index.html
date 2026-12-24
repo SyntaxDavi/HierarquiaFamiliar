@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
-<title>Árvore da família Muller</title>
+<title>Famílias Muller e Wuaden</title>
 <style>
 /* Inspiração: panos de parede bordados das cozinhas do Sul. Linha azul = pai, vermelha = mãe, amarela = quem está vendo. */
 :root{color-scheme:light;
@@ -99,7 +99,18 @@ li>.no>.corpo::before{width:calc(var(--pas) - var(--x))}
 .acoes h3{font-size:1.15rem;margin-bottom:4px}.acoes+.acoes{margin-top:12px}
 .fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #qs{margin-top:16px}.sec{border-top:1px solid var(--bd)}.sec>summary{display:flex;align-items:center;gap:12px;padding:14px 0;font-weight:600;font-size:1.1rem;cursor:pointer;list-style:none}.sec>summary::-webkit-details-marker{display:none}.sec>summary::before{content:"+";width:1em;color:var(--tx2)}.sec[open]>summary::before{content:"−"}.sec>summary span{flex:1}.sec>summary small{color:var(--tx2);font-weight:400;font-size:.9rem}.sec ol{list-style:none;padding:0;margin:0 0 10px}
-.tempo li{display:flex;gap:16px;padding:9px 0}.tempo b{flex:none;width:3em}
+#fita{height:18px;flex:none;background:var(--pano) var(--m-fita) repeat-x 50% 3px;border-bottom:1px solid var(--bd)}
+.tt{display:flex;align-items:center;gap:14px}.tt::before{content:"";width:50px;height:50px;flex:none;background:var(--m) center/contain no-repeat}
+.pq{display:none}
+#filtro button[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}#filtro button{display:flex;align-items:center;gap:8px}
+.tM{--l:var(--pai)}.tI{--l:var(--mae)}.tT{--l:var(--eul)}.tL{--l:var(--tx2)}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:12px;font-size:.9rem}.leg .tL{background:none;border:2px solid var(--l);margin-left:12px}
+.epoca{margin-top:26px}.epoca h3{font-size:1.2rem}.epoca h3 small{font:400 .9rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin-left:8px;white-space:nowrap}
+.tempo{margin-top:8px}.tempo li{position:relative;display:grid;grid-template-columns:3em minmax(0,1fr);gap:0 38px;padding:11px 0}
+.tempo li::before{content:"";position:absolute;left:calc(3em + 18px);top:0;bottom:0;border-left:2px solid var(--bd)}.tempo li:first-child::before{top:18px}.tempo li:last-child::before{bottom:calc(100% - 18px)}
+.tempo li::after{content:"";position:absolute;left:calc(3em + 12px);top:16px;width:14px;height:14px;border-radius:50%;background:var(--l);box-shadow:0 0 0 3px var(--mesa)}.tempo li.tL::after{background:var(--mesa);border:2px solid var(--l)}
+.tempo .an{font-weight:600;font-variant-numeric:tabular-nums}.tempo h4{margin:0;font-size:1rem;font-weight:600}.tempo p{color:var(--tx2);overflow-wrap:anywhere}
+.tempo .lk{display:flex;flex-wrap:wrap;gap:0 18px}.tempo .lk button{border:0;background:none;padding:4px 0;min-height:36px;color:var(--pai);text-decoration:underline;text-underline-offset:3px}.tempo .lk a{display:inline-flex;align-items:center;min-height:36px;text-underline-offset:3px}
 .pista{padding:18px 0;border-top:1px solid var(--bd)}.pista h3{font-size:1.15rem}.pista p{margin-top:5px;overflow-wrap:anywhere}
 .grau{font-size:.88rem;color:var(--duv);font-weight:600}
 
@@ -146,48 +157,48 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 .busca1 #busca{max-width:none}.busca1 input{min-height:50px}.busca1 #achados{max-width:100%}
 .capa .fila{justify-content:center;padding:0 20px}.capa .fila button{min-height:48px;padding:8px 22px}
 .parte{max-width:980px;margin:38px auto 0;padding:0 20px}.parte>h2{font-size:1.45rem;margin-bottom:14px}
-.rota li{position:relative;padding-left:26px}.rota li::before{content:"";position:absolute;left:5px;top:0;bottom:0;border-left:2px solid var(--fio)}
+.rota li{position:relative;padding-left:26px}.rota li::before{content:"";position:absolute;left:5px;top:0;bottom:0;border-left:2px solid var(--bd)}
 .rota li:first-child::before{top:24px}.rota li:last-child::before{bottom:calc(100% - 24px)}
-.rota li::after{content:"";position:absolute;left:0;top:18px;width:12px;height:12px;border-radius:50%;background:var(--pai);box-shadow:0 0 0 3px var(--mesa)}.rota li:last-child::after{background:var(--mae)}
+.rota li::after{content:"";position:absolute;left:0;top:18px;width:12px;height:12px;border-radius:50%;background:var(--l);box-shadow:0 0 0 3px var(--mesa)}
 .rota button{display:block;width:100%;border:0;background:none;text-align:left;padding:9px 10px;line-height:1.35}.rota button:hover{background:var(--pano)}
 .rota b{display:block;font-weight:600}.rota span{color:var(--tx2);font-size:.93rem}
 .dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 28px;align-items:start}
+#rota{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.dois h3.fam{font:600 1.15rem/1.25 "Sitka Heading","Sitka Text",Cambria,"Noto Serif",Georgia,serif;color:var(--tx);margin:0 0 6px}.fam small{display:block;font:400 .9rem "Segoe UI",system-ui,sans-serif;color:var(--tx2)}
 .dois h3{font:600 .9rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin:0 4px 6px}
 .conto{border-top:1px solid var(--bd);padding:14px 0}.conto h3{font-size:1.12rem}.conto p{margin-top:4px;max-width:65ch}
-@media(max-width:1240px){header{position:relative;grid-template-columns:1fr}#titulo,header nav{grid-column:1;justify-self:center}}
+@media(max-width:1460px){#casa{position:absolute;left:14px;top:8px;z-index:1}header{position:relative;grid-template-columns:1fr}#titulo,header nav{grid-column:1;justify-self:center}}
 @media(max-width:760px){
  html{font-size:15px}body{font-size:1rem}input,select,textarea{font-size:16px}
  header{padding:7px 14px}#titulo{font-size:1.4rem}
  body{padding-bottom:calc(51px + env(safe-area-inset-bottom))}
  header nav{position:fixed;z-index:35;inset:auto 0 0 0;background:var(--pano);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);justify-content:space-around;justify-self:stretch;gap:0}
- header nav button{flex:1 1 0;padding:4px 0;font-size:.82rem;min-height:50px;border-bottom:0;border-top:3px solid transparent}header nav button[aria-current]{border-top-color:var(--mae)}
- header nav b{font-size:.68rem;line-height:16px;min-width:16px;padding:0 4px;margin-left:2px}
+ header nav button{flex:1 1 0;padding:4px 0;font-size:clamp(.7rem,3.3vw,.82rem);min-height:50px;border-bottom:0;border-top:3px solid transparent}header nav button[aria-current]{border-top-color:var(--mae)}
+ header nav b{position:absolute;top:1px;right:2px;font-size:.66rem;line-height:15px;min-width:15px;padding:0 3px;margin:0}header nav button{position:relative}.gd{display:none}.pq{display:inline}#fita{height:15px;background-position:50% 1px}
+ .tt{gap:10px}.tt::before{width:40px;height:40px}.tempo li{gap:0 32px}.tempo li::before{left:calc(3em + 13px)}.tempo li::after{left:calc(3em + 7px)}.tempo .lk button,.tempo .lk a{min-height:44px}#filtro button{flex:1 1 auto;justify-content:center;padding:6px 10px}
  button,input,select,summary{min-height:44px}#fechar{width:44px;height:44px}.cam button{min-height:44px;min-width:44px}.pista a{display:inline-block;padding:10px 0}
  #aviso{bottom:calc(72px + env(safe-area-inset-bottom))}
  #ir{flex:0 1 44%;width:0;min-width:0;padding:6px 8px}
  #ferr{padding:7px 14px;gap:8px}#busca{max-width:none}#achados{max-width:calc(100vw - 28px)}
- .vista{padding:14px 14px 40px}#v-ini{padding:0 0 40px}.barra{margin-bottom:24px}.capa{padding-bottom:28px}.capa .fila button{flex:1;padding:8px 10px}.parte{margin-top:30px;padding:0 14px}#casa{position:absolute;left:8px;min-height:40px;padding:4px 6px;font-size:.95rem}#v-exp{padding-top:2px}.lin{margin-top:0}.lin button{min-height:40px;font-size:.88rem;padding:4px 6px}.bl{margin-top:14px}.fx{padding:12px 14px}.fx h2{font-size:1.3rem}.fx .fila button{flex:1;min-height:42px;padding:6px}
+ .vista{padding:14px 14px 40px}#v-ini{padding:0 0 40px}.barra{margin-bottom:24px}.capa{padding-bottom:28px}.capa .fila button{flex:1;padding:8px 10px}.parte{margin-top:30px;padding:0 14px}#casa{left:-8px;top:-6px;height:36px;min-height:36px;padding:4px 6px;font-size:.95rem}#v-exp{padding-top:2px}.lin{margin-top:0}.lin button{min-height:40px;font-size:.88rem;padding:4px 6px}.bl{margin-top:14px}.fx{padding:12px 14px}.fx h2{font-size:1.3rem}.fx .fila button{flex:1;min-height:42px;padding:6px}
  .ln{border-width:0 0 1px 3px;border-radius:0;margin:0;padding:7px 12px;background:var(--pano);border-bottom-color:var(--bd)}.ln .fa{display:none}.ger h2{font-size:1.1rem}.vista h2.tt{font-size:1.3rem}.q{padding:12px 14px;margin-bottom:8px}.acoes{padding:14px}.pista{padding:14px 0}.pista h3{font-size:1.05rem}
  #recolher{position:absolute;z-index:5;right:12px;bottom:12px;box-shadow:0 2px 8px var(--som)}#v-arvore{padding-bottom:72px}
  /* com a pessoa aberta embaixo, sobra espaço para o cartão dela subir */
  #corpo:has(#painel:not([hidden])) #v-arvore{padding-bottom:78dvh}#corpo:has(#painel:not([hidden])) #recolher{display:none}
  #painel{position:fixed;z-index:40;inset:auto 0 0 0;width:auto;max-height:72dvh;padding:14px 16px 24px;border:0;border-top:3px solid var(--tx);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px var(--som)}
  #painel.alto{max-height:88dvh}}
-@media(min-width:900px){
- .rota{display:grid;grid-template-columns:repeat(7,1fr)}.rota li{padding:22px 0 0}.rota button{padding:8px 12px 8px 0;height:100%;display:flex;flex-direction:column;justify-content:flex-start}.rota button:hover{background:none;text-decoration:underline}
- .rota li::before,.rota li:first-child::before{left:0;right:0;top:9px;bottom:auto;border-left:0;border-top:2px solid var(--fio)}.rota li:last-child::before{content:none}.rota li::after{top:4px}}
 @media(min-width:761px){.rol{flex-wrap:wrap}.cima>li,.baixo>li{--pas:max(16px,calc(34px - 2px*var(--nv)))}.cartao.lado>.abre{width:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
-<h1 id="titulo">Família Muller</h1>
+<h1 id="titulo"><span class="so">Famílias </span>Muller e Wuaden</h1>
 <button id="casa" type="button"><span aria-hidden="true">‹ </span>Início</button>
 <nav aria-label="Partes da página">
-<button data-v="exp">Explorar</button><button data-v="arvore">Árvore</button><button data-v="ger">Gerações</button><button data-v="per">Perguntas<b id="nper"></b></button><button data-v="pis">Histórias</button>
+<button data-v="exp">Explorar</button><button data-v="arvore">Árvore</button><button data-v="ger">Gerações</button><button data-v="tempo" aria-label="Linha do tempo"><span class="gd">Linha do tempo</span><span class="pq">Tempo</span></button><button data-v="per">Perguntas<b id="nper"></b></button><button data-v="pis">Histórias</button>
 </nav>
 </header>
+<div id="fita" aria-hidden="true"></div>
 <div id="corpo">
 <main id="area">
 <div id="ferr">
@@ -197,24 +208,25 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 </div>
 <section id="v-ini" class="vista" aria-label="Início" hidden>
 <div class="capa"><div class="barra" aria-hidden="true"></div>
-<h2>De Buch, na Alemanha, até Missal, no Paraná</h2><p id="resumo"></p>
-<div class="busca1" id="busca1"><label for="nome">Procure alguém da família</label></div>
+<h2>Da Alemanha e da Suíça até Missal, no Paraná</h2><p id="resumo"></p>
+<div class="busca1" id="busca1"><label for="nome">Procure alguém das famílias</label></div>
 <div class="fila"><button type="button" class="p" data-ir="arvore">Ver a árvore</button><button type="button" data-ir="ger">Lista por geração</button></div></div>
-<div class="parte"><h2>O caminho dos Müller</h2><ol class="rota" id="rota"></ol></div>
+<div class="parte"><h2>O caminho das duas famílias</h2><div class="dois" id="rota"></div><div class="fila"><button type="button" data-ir="tempo">Ver a linha do tempo completa</button></div></div>
 <div class="parte"><h2>Escolha uma parte da família</h2><div class="dois" id="ramos"></div></div>
 <div class="parte"><h2>Histórias</h2><div id="contos"></div><div class="fila"><button type="button" data-ir="pis">Ver todas as histórias</button></div></div>
 <div class="parte"><h2>Ajude a completar</h2><p id="ajuda"></p><div class="fila"><button type="button" data-ir="per">Responder perguntas</button></div></div>
 </section>
 <section id="v-exp" class="vista" aria-label="Explorar a família"><div id="ex"></div></section>
-<section id="v-arvore" class="vista" aria-label="Árvore da família" hidden><div id="mundo"></div></section>
+<section id="v-arvore" class="vista" aria-label="Árvore da família" hidden><h2 class="tt" style="--m:var(--m-arvore)">Árvore das famílias</h2><div id="mundo"></div></section>
 <section id="v-ger" class="vista" aria-label="Família por geração" hidden></section>
+<section id="v-tempo" class="vista" aria-label="Linha do tempo" hidden><div class="estreita"><h2 class="tt" style="--m:var(--m-casa)">Linha do tempo</h2><p class="sub">As famílias Muller e Wuaden, de 1673 até hoje. Veja as duas juntas ou uma de cada vez.</p><div class="fila" id="filtro" role="group" aria-label="Lado da família"></div><p class="sub leg"><span class="ponto tT"></span>as duas famílias <span class="ponto tL"></span>história das cidades</p><div id="tp"></div></div></section>
 <section id="v-per" class="vista" aria-label="Perguntas" hidden><div class="estreita">
-<h2 class="tt">Perguntas para confirmar</h2><p class="sub" id="cont"></p>
+<h2 class="tt" style="--m:var(--m-flor)">Perguntas para confirmar</h2><p class="sub" id="cont"></p>
 <div id="qs"></div>
 <div class="acoes"><h3>Enviar para o Davi</h3><p>O que você preencher aqui fica só no seu aparelho. Copie e mande para o Davi, que atualiza a árvore para todo mundo.</p><div class="fila"><button class="p" id="copiar">Copiar respostas para o Davi</button></div></div>
 <div class="acoes"><h3>Guardar uma cópia</h3><p>Se preencheu bastante coisa, salve um backup para não perder.</p><div class="fila"><button id="exportar">Salvar backup</button><button id="importar">Abrir backup</button><input type="file" id="arq" accept=".json" aria-label="Arquivo de backup" hidden></div></div>
 </div></section>
-<section id="v-pis" class="vista" aria-label="Histórias" hidden><div class="estreita"><h2 class="tt">Histórias da família</h2><p class="sub" style="margin-bottom:16px">O que veio dos avós, do livro da família e dos registros públicos.</p><div id="ps"></div></div></section>
+<section id="v-pis" class="vista" aria-label="Histórias" hidden><div class="estreita"><h2 class="tt" style="--m:var(--m-ave)">Histórias das famílias</h2><p class="sub" style="margin-bottom:16px">O que veio dos avós, do livro da família e dos registros públicos.</p><div id="ps"></div></div></section>
 </main>
 <aside id="painel" aria-label="Pessoa escolhida" hidden></aside>
 </div>
@@ -580,34 +592,20 @@ const BASE=[
 ];
 /* t: 'sn' (sim ou não) ou 'tx'; campo: atualiza a pessoa; ok: ids cuja dedução o "sim" confirma */
 const PERGUNTAS=[
-{"id": "porquecapanema", "t": "tx", "g": "Comece por estas", "q": "Por que o Francisco e a Iría foram de Peritiba para Capanema, logo depois do casamento?", "m": "O tio Leopoldo morreu em Capanema, em 1994. Vale contar se ele já morava lá."},
+{"id": "leopoldocap", "t": "sn", "g": "Comece por estas", "q": "O tio Leopoldo já morava em Capanema quando o Francisco e a Iría foram para lá?", "m": "Ele morreu em Capanema, em 1994."},
 {"id": "freira", "t": "tx", "g": "Comece por estas", "q": "De que ordem ou convento era a Maria Terezinha, a Irmã Maria Roswita?", "m": "O registro diz que ela era freira e morreu no Lar Maria Albertina, em São Paulo."},
 {"id": "pedropaulo", "t": "tx", "g": "Comece por estas", "q": "O Francisco teve um tio chamado Pedro Paulo em Peritiba? E primos chamados Evaldo e Maria Neli?", "m": "A Maria Neli casou em 1950 com o Erno Reinisch. Vale perguntar à Iría se o Erno era parente dela."},
 {"id": "conjirmaos", "t": "tx", "g": "Comece por estas", "q": "Com quem os irmãos do Francisco casaram, quais filhos tiveram e onde foram morar?", "m": "Vale um irmão de cada vez, com o que lembrarem."},
 {"id": "irmaosvivos", "t": "tx", "g": "Comece por estas", "q": "Quais irmãos da Iría ainda estão vivos, e em que cidade moram?", "m": "O livro já trouxe os casamentos e os filhos. Só a cidade, sem endereço."},
-{"id": "casainf", "t": "tx", "g": "Infância", "q": "Como era a casa e o lugar onde cada um cresceu?", "m": "Se era perto de rio, igreja ou venda, isso ajuda a achar o lugar."},
-{"id": "lingua", "t": "tx", "g": "Infância", "q": "Que língua se falava em casa? Ainda lembram de alguma palavra, reza ou música?", "m": "Se puder, grave no celular. É o tipo de coisa que se perde."},
-{"id": "escola", "t": "tx", "g": "Infância", "q": "Onde estudaram, e até que série?", "m": ""},
-{"id": "trabalho", "t": "tx", "g": "Infância", "q": "O que a família plantava e criava? Com que idade começaram a trabalhar?", "m": ""},
-{"id": "comoestevao", "t": "tx", "g": "Pais e avós", "q": "Como eram o Estevão e a Ana Maria? O que faziam, e do que gostavam?", "m": "São os pais do Francisco."},
-{"id": "comojose", "t": "tx", "g": "Pais e avós", "q": "Como eram o José Arthur e a Wilma? O que faziam, e do que gostavam?", "m": "São os pais da Iría."},
-{"id": "avosvivos", "t": "tx", "g": "Pais e avós", "q": "Vocês chegaram a conhecer algum dos avós? O que lembram deles?", "m": "O avô Emilio morreu em 1949, quando a Iría era pequena. Falta saber quando a avó Elisabetha morreu."},
-{"id": "origemmuller", "t": "tx", "g": "Pais e avós", "q": "Já ouviram falar de Buch, na Alemanha, ou de um Müller alfaiate?", "m": "A pesquisa achou que o primeiro Müller veio de lá em 1846, com três filhos."},
+{"id": "mortelisabetha", "t": "tx", "g": "Pais e avós", "q": "Em que ano e cidade morreu a avó da Iría, Elisabetha Horn?", "m": "Era casada com o Emilio Vuaden, que morreu em 1949."},
 {"id": "pequenos", "t": "tx", "g": "Pais e avós", "q": "Algum irmão ou irmã morreu pequeno e não está na árvore?", "m": "Era comum naquela época, e muitas vezes não ficou registrado."},
 {"id": "tumulo", "t": "tx", "g": "Pais e avós", "q": "Onde o Estevão e a Ana Maria estão enterrados?", "m": "Uma foto da lápide confirma as datas, como aconteceu com a Wilma."},
 {"id": "mesjose", "t": "tx", "g": "Pais e avós", "q": "Em que mês de 1991 o José Arthur, pai da Iría, faleceu?", "m": "A lápide mostra dia 25, mas as flores cobrem o mês na foto."},
-{"id": "conheceram", "t": "tx", "g": "Casamento e mudança", "q": "Como vocês se conheceram, e como foi a festa do casamento?", "m": "Quem foram os padrinhos também ajuda."},
-{"id": "comecomissal", "t": "tx", "g": "Casamento e mudança", "q": "Como era Missal em 1970? O que já tinha, e o que era mato?", "m": ""},
-{"id": "saojose", "t": "sn", "g": "Casamento e mudança", "q": "A família já morou na Linha São José, em Missal?", "m": "Uma família Müller foi das primeiras de lá. Falta saber se é a nossa ou se é parente."},
 {"id": "documento", "t": "tx", "g": "Dúvidas da pesquisa", "q": "O RG do Francisco ou a certidão de casamento traz os pais como Estevão (ou Stefano) Müller e Ana Maria Weber? Como está escrito?", "m": "O Francisco já confirmou os nomes. O papel mostra a grafia certa."},
 {"id": "doisleopoldos", "t": "tx", "g": "Dúvidas da pesquisa", "q": "Quem se chamava Leopoldo Camilo: o irmão do Francisco, o tio que morou em Capanema, ou os dois?", "m": "Nos registros do tio aparece só Leopoldo."},
 {"id": "engel", "t": "tx", "g": "Dúvidas da pesquisa", "q": "A Alma Engel, esposa do José Armando, era parente da Madalena Engel, esposa do tio Leopoldo?", "m": "Um tio e um sobrinho casaram com mulheres de mesmo sobrenome."},
 {"id": "portouniao", "t": "tx", "g": "Dúvidas da pesquisa", "q": "A família morou em Porto União, SC, antes de Peritiba?", "m": "O Silvestre, irmão do Francisco, foi batizado lá em 1925."},
-{"id": "julesja", "t": "tx", "g": "Dúvidas da pesquisa", "q": "A Iría já tinha ouvido a história do Jules e da Maria, que vieram da Suíça? Como contavam em casa?", "m": ""},
-{"id": "historias", "t": "tx", "g": "Para guardar", "q": "Que história da família eles querem que os netos e bisnetos conheçam?", "m": "Por exemplo: a viagem, o trabalho na roça, a língua que falavam em casa, de onde diziam que a família veio."},
-{"id": "receita", "t": "tx", "g": "Para guardar", "q": "Que comida de família não pode se perder? Como se faz?", "m": ""},
-{"id": "fotos", "t": "tx", "g": "Para guardar", "q": "Tem fotos antigas guardadas? Quem aparece nelas?", "m": "Vale fotografar a foto e escrever os nomes de quem está nela."},
-{"id": "recado", "t": "tx", "g": "Para guardar", "q": "Que recado querem deixar para os netos e bisnetos?", "m": ""}
+{"id": "saojose", "t": "sn", "g": "Dúvidas da pesquisa", "q": "A família já morou na Linha São José, em Missal?", "m": "Uma família Müller foi das primeiras de lá. Falta saber se é a nossa ou se é parente."}
 ];
 const PISTAS=[
 {"t": "Os Müller vieram de Buch, na Alemanha", "g": "Registro da igreja, de 1851", "x": "O Cornelius casou com a Sophia Würzius em 18/02/1851, em São José do Hortêncio, RS. O livro da igreja diz que ele era filho de Andreas Müller e Margareta Neumann, naturais da Prússia e moradores da Picada Walachai. Um batismo de 1826 em Buch, na região do Hunsrück, tem os mesmos pais. A data de nascimento não está certa: a árvore colaborativa diz 1823.", "f": [["Casamento de 1851", "https://www.familysearch.org/ark:/61903/1:1:6BG2-34CC"], ["Página do livro", "https://www.familysearch.org/ark:/61903/3:1:939N-W89F-P8"], ["Batismo em Buch", "https://www.familysearch.org/ark:/61903/1:1:NKXS-848"], ["Andreas no FamilySearch", "https://www.familysearch.org/pt/tree/person/details/G9X3-ZR4"]]},
@@ -631,28 +629,60 @@ const PISTAS=[
 {"t": "Stefano era Estevão Müller, de Poço das Antas", "g": "Registro de cartório e árvore colaborativa", "x": "Ele nasceu em 1901 em Poço das Antas (RS), a mesma cidade de onde saíram os primeiros colonos alemães de Peritiba. A árvore do FamilySearch lista 14 filhos, entre eles Francisco, casado com Iria Wuaden.", "f": [["Estevão no FamilySearch", "https://www.familysearch.org/pt/tree/person/details/G96V-VK1"], ["Óbito da Ana Maria Weber", "https://www.familysearch.org/ark:/61903/1:1:CV3D-VYMM"], ["IBGE: Peritiba", "https://cidades.ibge.gov.br/brasil/sc/peritiba/historico"]]},
 {"t": "Uma origem na atual República Tcheca", "g": "Pais confirmados no cartório, origem só em árvore colaborativa", "x": "Hermann Reinisch e Anna Antonia Eger, avós da Wilma, eram de Varnsdorf, na atual República Tcheca, e teriam casado em 1887. A Anna morreu em Peritiba, em 1935. Falta conferir os documentos.", "f": [["Hermann no FamilySearch", "https://www.familysearch.org/pt/tree/person/details/G2XB-CDY"], ["Anna Antonia no FamilySearch", "https://www.familysearch.org/pt/tree/person/details/G161-888"]]}
 ];
-const LINHA=[
-["1673", "Nasce Jean Vuadin, na Suíça. É o nome mais antigo da árvore."],
-["1779", "Andreas Müller nasce em Buch, na Alemanha."],
-["1829", "Os Ludwig chegam a São Leopoldo, RS."],
-["1846", "Andreas Müller chega a São Leopoldo com três filhos. É o primeiro Müller da família no Brasil."],
-["1851", "Cornelius e Sophia se casam em São José do Hortêncio, RS."],
-["1863", "Pedro Müller, avô do Francisco, nasce em São José do Hortêncio, RS."],
-["1876", "Jules César Vuadens sai de Vouvry, na Suíça, para o Brasil."],
-["1888", "Jules e Maria morrem em Roca Sales, RS. Os seis filhos são criados por parentes e vizinhos."],
-["1901", "Estevão Müller nasce em Poço das Antas, RS."],
-["1919", "Chegam os primeiros alemães a Peritiba, SC, vindos de Poço das Antas, segundo o IBGE."],
-["1925", "Estevão e Ana Maria se casam em Poço das Antas. Em outubro, o primeiro filho é batizado em Porto União, SC."],
-["1934", "José Arthur e Wilma se casam em Peritiba."],
-["1943", "Francisco nasce."],
-["1945", "Iría nasce."],
-["1963", "Missal é fundada, no Paraná."],
-["1967", "Francisco e Iría se casam em Peritiba."],
-["1967", "Entre 1967 e 1968, o casal se muda de Peritiba para Capanema, no Paraná."],
-["1968", "Nasce Davi Antônio, em Capanema, no Paraná."],
-["1970", "A família sai de Capanema e chega a Missal."],
-["1971", "Nascem os gêmeos Jair e Janice, em Céu Azul."],
-["1977", "Jean nasce em Missal."]
+const TEMPO=[
+[0, "1673", "I", "Nasce Jean Vuadin", "É o nome mais antigo da árvore. Ele veio de Blonay e se estabeleceu em Vouvry, na Suíça.", "a1673", ""],
+[0, "1735", "M", "Nasce Matthias Müller", "É o Müller mais antigo que apareceu até agora. A ligação com ele vem só de árvore colaborativa.", "matthiasm", ""],
+[0, "1753", "I", "Um Vuadin é prefeito de Vouvry", "Joseph Vuadin, filho do Jean, teve 14 filhos.", "a1708", ""],
+[0, "1758", "M", "Matthias casa com Maria Catharina Ody", "Em 06/02, em Buch, na Alemanha.", "matthiasm", ""],
+[0, "1779", "M", "Nasce Andreas Müller", "Em 11/09, em Buch. Era alfaiate.", "andreasm", ""],
+[0, "1799", "I", "Nasce Jean François Vuadens", "Em 09/08, em Vouvry. Casou em 1823 com Marie Catherine Bays e teve 12 filhos.", "jeanf", ""],
+[0, "1826", "M", "Cornelius é batizado em Buch", "Em 23/10. A árvore colaborativa diz que ele nasceu antes, em 1823.", "cornelius", "https://www.familysearch.org/ark:/61903/1:1:NKXS-848"],
+[1, "1829", "M", "Os Ludwig chegam a São Leopoldo, RS", "Vieram de Bardenbach, na Alemanha. São a família da Helena, mãe do Estevão.", "helenal", ""],
+[1, "1837", "M", "Andreas fica viúvo", "Maria Catharina Neumann morre em 17/08, ainda na Alemanha.", "neumann", ""],
+[1, "1840", "I", "Nasce Jules César Vuadens", "Em 24/01, em Vouvry.", "jules", ""],
+[1, "1845", "M", "Os Dill deixam a Alemanha", "Saíram de Thalexweiler. São a família da Maria Dill, mãe da Ana Maria.", "mariad", ""],
+[1, "1846", "M", "Andreas chega ao Brasil", "Em 26/10, em São Leopoldo, RS, aos 67 anos, com os filhos Joannes, Cornelius e Maria Catharina. Quem conta é outro descendente, em uma nota no FamilySearch.", "andreasm", "https://www.familysearch.org/pt/tree/person/details/G9X3-ZR4"],
+[1, "1851", "M", "Cornelius casa com Sophia Würzius", "Em 18/02, em São José do Hortêncio, RS. A família morava na Picada Walachai.", "cornelius", "https://www.familysearch.org/ark:/61903/1:1:6BG2-34CC"],
+[1, "1863", "M", "Nasce Pedro Müller", "Em 06/12, em São José do Hortêncio. É o avô do Francisco.", "pedrom", ""],
+[1, "1876", "I", "Jules sai da Suíça", "O registro de Vouvry anota a partida para o Brasil em 12/04.", "jules", ""],
+[1, "1884", "I", "Jules recebe terras em Garibaldi, RS", "Na Linha Azevedo Castro. No mapa da colônia já aparece o filho Emilio, avô da Iría.", "emilio", ""],
+[1, "1885", "I", "Os Vuadens vão para Roca Sales, RS", "O Jules vende as terras de Garibaldi e se muda para a Linha Nova Constância. Queria construir um moinho.", "jules", ""],
+[1, "1887", "M", "Pedro e Helena batizam o filho José", "Em 14/12, em São José do Hortêncio. É o filho mais velho que se conhece.", "m_josep", "https://www.familysearch.org/ark:/61903/1:1:66GZ-R5CW"],
+[1, "1888", "I", "Jules e Maria morrem", "Com um dia de diferença, em 21 e 22/09, em Roca Sales. Os seis filhos foram criados por parentes e vizinhos.", "mariak", ""],
+[2, "1891", "I", "Nasce Germano Reinisch Filho", "Em 20/09, em Salvador do Sul, RS. Os pais dele eram de Varnsdorf, na atual República Tcheca.", "germano", ""],
+[2, "1895", "M", "Morre Cornelius", "Em 28/10, em Poço das Antas, RS, segundo a árvore colaborativa.", "cornelius", ""],
+[2, "1901", "M", "Nasce Estevão Müller", "Em 12/11, em Poço das Antas. É o pai do Francisco.", "stefano", ""],
+[2, "1903", "M", "Nasce Ana Maria Weber", "Em 26/06, em São Sebastião do Caí, RS. É a mãe do Francisco.", "anamaria", ""],
+[2, "1909", "I", "Nasce José Arthur Wuaden", "Em 05/03, no Rio Grande do Sul. É o pai da Iría.", "josearthur", ""],
+[2, "1910", "M", "Morre Helena, mãe do Estevão", "Em 21/11, aos 42 anos. O Estevão tinha 9, e o Leopoldo, 1.", "helenal", ""],
+[2, "1913", "M", "Pedro registra cinco filhos de uma vez", "Em abril, no cartório de Poço das Antas. O Estevão já tinha 11 anos.", "pedrom", "https://www.familysearch.org/ark:/61903/3:1:3QS7-99LD-S9MM-6"],
+[2, "1915", "I", "Germano casa com Maria Thereza Wolfart", "Em 24/05, em Poço das Antas. São os pais da Wilma.", "germano", "https://www.familysearch.org/ark:/61903/1:1:6YQ3-5DJD"],
+[2, "1915", "M", "Pedro casa de novo", "Em 08/12, também em Poço das Antas, com Paulina Weschenfelder.", "paulina", "https://www.familysearch.org/ark:/61903/1:1:6Y99-NRM7"],
+[2, "1917", "I", "Nasce Wilma Reinisch", "Em 06/09, em Boa Vista do Cadeado, RS. É a mãe da Iría.", "wilma", ""],
+[2, "1925", "M", "Estevão casa com Ana Maria", "Em 17/01, às dez da manhã, em Poço das Antas. O irmão dela, João, casou na mesma manhã.", "stefano", "https://www.familysearch.org/ark:/61903/3:1:3QS7-L9G7-69V4-R"],
+[3, "1919", "L", "Chegam os primeiros alemães a Peritiba, SC", "Vieram de Poço das Antas, segundo o IBGE. É a mesma cidade do Estevão.", "", "https://cidades.ibge.gov.br/brasil/sc/peritiba/historico"],
+[3, "1925", "M", "O primeiro filho é batizado em Porto União, SC", "O Silvestre nasceu em 27/09 e foi batizado em 18/10. A família já tinha deixado o Rio Grande do Sul.", "silvestre", "https://www.familysearch.org/ark:/61903/1:1:66G8-W4RG"],
+[3, "1931", "M", "Morre Pedro Müller", "Em 05/05, em Poço das Antas. O registro lista 17 filhos vivos.", "pedrom", "https://www.familysearch.org/ark:/61903/3:1:3QS7-89G7-F3F"],
+[3, "1934", "I", "José Arthur casa com Wilma", "Em 14/06, em Peritiba. Tiveram 12 filhos.", "josearthur", "https://www.familysearch.org/ark:/61903/1:1:6NGY-B9L6"],
+[3, "1943", "M", "Nasce Francisco", "Em Piratuba, SC. É um dos 14 filhos do Estevão e da Ana Maria.", "francisco", ""],
+[3, "1945", "I", "Nasce Iría", "Em Concórdia, SC.", "iria", ""],
+[3, "1948", "L", "Peritiba muda de município", "Deixa de ser distrito de Concórdia e passa para Piratuba. Por isso as cidades se misturam nos documentos.", "", "https://servicodados.ibge.gov.br/api/v1/biblioteca?aspas=3&codmun=421260"],
+[3, "1949", "I", "Morre Emilio Vuaden", "Avô da Iría. Morou em Concórdia e plantava cana-de-açúcar.", "emilio", ""],
+[3, "1963", "L", "Missal é fundada, no Paraná", "Em 25/07, pelo padre José Backes. No mesmo ano, Peritiba vira município.", "", "https://biblioteca.ibge.gov.br/visualizacao/dtb/parana/missal.pdf"],
+[3, "1967", "M", "Morre Maria Terezinha", "Irmã do Francisco, em 11/05, em São Paulo. Era freira, com o nome de Irmã Maria Roswita.", "mteresinha", "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS8H-FDX4"],
+[3, "1967", "T", "Francisco e Iría se casam", "Em Peritiba.", "francisco", ""],
+[4, "1967", "T", "A mudança para o Paraná", "Entre 1967 e 1968, o casal vai de Peritiba para Capanema.", "iria", ""],
+[4, "1968", "T", "Nasce Davi Antônio", "Em Capanema. É o primeiro filho.", "daviant", ""],
+[4, "1970", "T", "A família chega a Missal", "A cidade tinha só sete anos.", "francisco", ""],
+[4, "1971", "T", "Nascem os gêmeos Jair e Janice", "Em Céu Azul, PR. A família já morava em Missal.", "jair", ""],
+[4, "1976", "M", "Morre Ana Maria Weber", "Mãe do Francisco, em 15/06. O óbito está em Concórdia, SC.", "anamaria", "https://www.familysearch.org/ark:/61903/1:1:CV3D-VYMM"],
+[4, "1977", "T", "Nasce Jean", "Em Missal.", "jean", ""],
+[4, "1989", "M", "Morre Estevão", "Pai do Francisco, em 16/11, em Peritiba, aos 88 anos.", "stefano", ""],
+[4, "1991", "I", "Morre José Arthur", "Pai da Iría, em Peritiba.", "josearthur", ""],
+[4, "1994", "M", "Morre o tio Leopoldo", "Em 19/05, em Capanema, onde o Francisco e a Iría tinham morado.", "m_leopoldo", "https://www.familysearch.org/ark:/61903/1:1:8WLJ-6MN2"],
+[4, "2005", "I", "Morre Wilma", "Mãe da Iría, em 11/05, em Peritiba, aos 87 anos.", "wilma", ""],
+[4, "2025", "T", "Morre Davi Antônio", "O filho mais velho do Francisco e da Iría.", "daviant", ""],
+[4, "2026", "T", "A família monta esta árvore", "Em dezembro, o Francisco e a Iría confirmam os nomes dos pais e dos irmãos.", "francisco", ""]
 ];
 const CURIOSIDADES=[
 ["O primeiro Müller era alfaiate", "O Andreas veio de Buch, na Alemanha, em 1846. Tinha 67 anos, era viúvo e trouxe três filhos. Um deles era o Cornelius, bisavô do Francisco. Quem conta é outro descendente, em uma nota no FamilySearch."],
@@ -834,7 +864,7 @@ const gerAbertas=new Set(['2','1','0','-1']);
 function geracoes(){const ids=Object.keys(ONDE),gs=[...new Set(ids.map(i=>GER[i]??'x'))].sort((a,b)=>a==='x'?1:b==='x'?-1:b-a);
  const nome=k=>k==='F'?'Família do Francisco':k==='I'?'Família da Iría':k==='fi'?'O casal':P[k]?`Ramo: ${P[k].n}`:'Falta ligar',conta=t=>t.length===1?'1 pessoa':t.length+' pessoas';
  const dobra=(k,cl,tit,t,f)=>el('details',{className:cl,open:gerAbertas.has(k),ontoggle:e=>e.target.open?gerAbertas.add(k):gerAbertas.delete(k)},el('summary',{},tit,el('span',{},conta(t))),f);
- $('#v-ger').replaceChildren(...gs.map(g=>{const t=ids.filter(i=>(GER[i]??'x')===g),ks=[...new Set(t.map(i=>RAM[i]))].sort((a,b)=>(b==='fi')-(a==='fi')||(a==='F'||a==='I')-(b==='F'||b==='I'));
+ $('#v-ger').replaceChildren(el('h2',{className:'tt',style:'--m:var(--m-casal)'},'Famílias por geração'),...gs.map(g=>{const t=ids.filter(i=>(GER[i]??'x')===g),ks=[...new Set(t.map(i=>RAM[i]))].sort((a,b)=>(b==='fi')-(a==='fi')||(a==='F'||a==='I')-(b==='F'||b==='I'));
   // nas gerações do casal para baixo, tios e primos ficam recolhidos
   return dobra(''+g,'ger',el('h2',{},g==='x'?'Sem ligação ainda':g===2&&!REF?'Francisco, Iría e irmãos':nomeGer(g)),t,
    el('div',{className:'lados'},ks.map(k=>{const l=t.filter(i=>RAM[i]===k),h=el('h3',{},nome(k));return g<=2&&(k==='F'||k==='I')?dobra(g+k,'L',h,l,l.map(linha)):el('div',{className:'L'},h,l.map(linha))})))}));marcar()}
@@ -919,7 +949,7 @@ function item(q,mudando){const at=S.re[q.id],li=el('li',{className:'q'+(at&&!mud
   if(at)fm.append(el('button',{type:'button',onclick:()=>troca()},'Cancelar'),el('button',{type:'button',onclick:()=>{delete S.re[q.id];if(q.pes&&S.ed[q.pes])delete S.ed[q.pes][q.campo];tudo();troca()}},'Apagar resposta'))}
  li.append(el('p',{},q.q),q.m?el('small',{},q.m):'',fm);return li}
 function pistas(){const par=l=>l.map(([t,x])=>el('article',{className:'pista'},el('h3',{},t),el('p',{},x)));
- $('#ps').replaceChildren(secao('Curiosidades',true,...par(CURIOSIDADES)),secao('Linha do tempo',false,el('ol',{className:'tempo'},...LINHA.map(([a,x])=>el('li',{},el('b',{},a),el('span',{},x))))),secao('O que falta descobrir',false,...par(FALTA)),secao('O que a pesquisa encontrou',false,...PISTAS.map(p=>{const f=el('p',{},'Fontes: ');p.f.forEach(([n,u],i)=>f.append(i?', ':'',el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},n)));
+ $('#ps').replaceChildren(secao('Curiosidades',true,...par(CURIOSIDADES)),secao('O que falta descobrir',false,...par(FALTA)),secao('O que a pesquisa encontrou',false,...PISTAS.map(p=>{const f=el('p',{},'Fontes: ');p.f.forEach(([n,u],i)=>f.append(i?', ':'',el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},n)));
  return el('article',{className:'pista'},el('h3',{},p.t),el('p',{className:'grau'},p.g),el('p',{},p.x),p.f.length?f:null)})))}
 
 /* ==== copiar e backup ==== */
@@ -937,7 +967,7 @@ $('#arq').onchange=async e=>{const arq=e.target.files[0];if(!arq)return;let o;tr
 
 /* ==== explorar: uma pessoa por vez, tocar para andar ==== */
 let foco1='francisco';
-const ABAS=['arvore','ger','per','pis'];
+const ABAS=['arvore','ger','tempo','per','pis'];
 const lerRota=()=>{const h=location.hash.slice(1),m=/^p\/(.+)$/.exec(h);let id='francisco';try{if(m)id=decodeURIComponent(m[1])}catch(_){}return{v:!h||h==='inicio'?'ini':ABAS.includes(h)?h:'exp',id:P[id]?id:'francisco'}};
 /* cada aba, pessoa e painel aberto é um passo do botão voltar */
 function vaiPara(h){if(history.state?.painel)history.replaceState(null,'','#'+h);else if(location.hash!=='#'+h)history.pushState(null,'','#'+h);rota()}
@@ -951,7 +981,7 @@ const quantos=n=>n===1?'1 filho':n+' filhos';
 function item1(id,papel){const x=P[id],n=filhos(id).length;
  return el('li',{},el('button',{type:'button',className:'lx'+(id===REF?' eu':''),onclick:()=>focar(id)},el('span',{},el('b',{},x.n),el('small',{},[id===REF?'você':'',papel,anos(x),n&&papel!=='pai'&&papel!=='mãe'?quantos(n):''].filter(Boolean).join(' · '),x.ded?el('i',{className:'duvt'},' a confirmar'):null)),el('span',{className:'seta','aria-hidden':'true'},'›')))}
 /* atalhos: na aba Explorar mostra a pessoa, na Árvore abre o caminho até ela */
-function atalhos(){const s=$('#ir');s.replaceChildren(el('option',{value:''},'Ir para…'),...[[REF,'Você'],['francisco','Francisco e Iría'],...filhos('francisco').map(f=>[f.id,f.n.replace(/ (Francisco|José|Maria)? ?Muller$/,'')]),['stefano','Estevão'],['andreasm','Müller mais antigos'],['jules','Vuadens, da Suíça'],['hermann','Reinisch']].filter(a=>P[a[0]]).map(([i,t])=>el('option',{value:i},t)));
+function atalhos(){const s=$('#ir');s.replaceChildren(el('option',{value:''},'Ir para…'),...[[REF,'Você'],['francisco','Francisco e Iría'],...filhos('francisco').map(f=>[f.id,f.n.replace(/ (Francisco|José|Maria)? ?Muller$/,'')]),['stefano','Estevão, pai do Francisco'],['josearthur','José Arthur, pai da Iría'],['andreasm','Muller mais antigos'],['jules','Wuaden mais antigos'],['hermann','Reinisch']].filter(a=>P[a[0]]).map(([i,t])=>el('option',{value:i},t)));
  s.onchange=()=>{const v=s.value;s.value='';if(v)vista==='arvore'?naArvore(v):focar(v)}}
 function explorar(topo){if(!P[foco1])foco1='francisco';const id=foco1,x=P[id],E=$('#ex'),cj=conj(id),fi=filhos(id),ir=irmaos(id);
  fi.sort(porNasc);ir.sort(porNasc);
@@ -975,8 +1005,10 @@ function explorar(topo){if(!P[foco1])foco1='francisco';const id=foco1,x=P[id],E=
 async function naArvore(id){if(vista!=='arvore')await abrir('arvore');else if(sel)await fechar();if(vista!=='arvore'||sel)return;marca=id;marcar();mostrar(id,true);naTela('id',id)?.focus({preventScroll:true})}
 
 /* ==== início ==== */
-const ROTA=[['1779','Buch, Alemanha','Nasce Andreas Müller.','andreasm'],['1846','São Leopoldo, RS','Andreas chega ao Brasil com três filhos.','andreasm'],['1863','São José do Hortêncio, RS','Nasce Pedro, neto de Andreas.','pedrom'],['1901','Poço das Antas, RS','Nasce Estevão, filho de Pedro.','stefano'],['1967','Peritiba, SC','Francisco, filho de Estevão, casa com Iría.','francisco'],['1968','Capanema, PR','Nasce Davi Antônio, o primeiro filho.','daviant'],['1970','Missal, PR','A família chega à cidade.','francisco']];
-const CAPA=['Dois irmãos casaram na mesma manhã','Casa cheia','Uma freira na família'];
+const ROTA=[['Muller','da Alemanha, família do Francisco','M',[['1779','Buch, Alemanha','Nasce Andreas Müller.','andreasm'],['1846','São Leopoldo, RS','Andreas chega ao Brasil com três filhos.','andreasm'],['1863','São José do Hortêncio, RS','Nasce Pedro, neto de Andreas.','pedrom'],['1901','Poço das Antas, RS','Nasce Estevão, filho de Pedro.','stefano'],['1943','Piratuba, SC','Nasce Francisco, filho de Estevão.','francisco']]],
+['Wuaden','da Suíça, família da Iría','I',[['1840','Vouvry, Suíça','Nasce Jules César Vuadens.','jules'],['1884','Garibaldi, RS','Jules recebe terras na colônia.','jules'],['1885','Roca Sales, RS','A família se muda com os filhos, entre eles Emilio.','emilio'],['1934','Peritiba, SC','José Arthur, filho de Emilio, casa com Wilma.','josearthur'],['1945','Concórdia, SC','Nasce Iría, filha de José Arthur.','iria']]],
+['As duas juntas','desde o casamento','T',[['1967','Peritiba, SC','Francisco e Iría se casam.','francisco'],['1968','Capanema, PR','Nasce Davi Antônio, o primeiro filho.','daviant'],['1970','Missal, PR','A família chega à cidade.','francisco']]]];
+const CAPA=['Dois irmãos casaram na mesma manhã','Ausente na Suíça, 36 anos depois de morrer','Casa cheia'];
 /* barrado em ponto cruz, como nos panos de parede: r = linha vermelha, b = azul */
 const PONTO=[
 'b.b.b.b.b.b.b.b.',
@@ -994,28 +1026,46 @@ const PONTO=[
 '.....b..........',
 '................',
 'b.b.b.b.b.b.b.b.'];
-{const d={r:'',b:''};PONTO.forEach((l,y)=>[...l].forEach((c,x)=>{if(c!=='.')d[c]+=`M${x*5+.8} ${y*5+.8}l3.4 3.4m-3.4 0l3.4-3.4`}));
- $('.barra').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="75" fill="none" stroke-width="1.3" stroke-linecap="round"><path stroke="#b8434a" d="${d.r}"/><path stroke="#2f68b5" d="${d.b}"/></svg>`)}")`}
+function bordado(D,c){const d={r:'',b:''},k=c*.16,t=c*.68,L=D[0].length*c,A=D.length*c;D.forEach((l,y)=>[...l].forEach((p,x)=>{if(p!=='.')d[p]+=`M${(x*c+k).toFixed(2)} ${(y*c+k).toFixed(2)}l${t} ${t}m-${t} 0l${t}-${t}`}));
+ return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${A}" viewBox="0 0 ${L} ${A}" fill="none" stroke-width="${c*.26}" stroke-linecap="round"><path stroke="#b8434a" d="${d.r}"/><path stroke="#2f68b5" d="${d.b}"/></svg>`)}")`}
+/* um bordado pequeno para cada aba, e a fita que fica embaixo do título */
+const BORDADOS={
+fita:['b...','.b.b','..r.'],
+arvore:['.....b.....','....bbb....','...bbrbb...','..bbbbbbb..','.bbrbbbrbb.','..bbbbbbb..','.bbbbrbbbb.','bbrbbbbbrbb','.....b.....','.....b.....','...rrrrr...'],
+casal:['...........','.bbb...rrr.','.bbb...rrr.','..b.....r..','bbbbb.rrrrr','b.b.bbr.r.r','..b....rrr.','.b.b..rrrrr','.b.b...r.r.','.b.b...r.r.','...........'],
+casa:['.....r.....','....rrr....','...rrrrr...','..rrrrrrr..','.rrrrrrrrr.','..bbbbbbb..','..b.bbb.b..','..bbbbbbb..','..bbb.bbb..','..bbb.bbb..','...........'],
+flor:['..rr.rr....','.rrrrrrr...','.rrrrrrr...','..rrrrr....','...rrr.....','....r......','....b......','.b..b..b...','.bb.b.bb...','..bbbbb....','....b......'].map(l=>'.'+l.slice(0,10)),
+ave:['......bb...','.....bbbbr.','.....bbb...','b...bbbb...','bb.bbrbbb..','.bbbrrbbb..','..bbbbbb...','...bbbb....','.....r.....','....rr.....','...........']};
+$('.barra').style.backgroundImage=bordado(PONTO,5);
+for(const k in BORDADOS)document.documentElement.style.setProperty('--m-'+k,bordado(BORDADOS[k],4));
+
+/* ==== linha do tempo: [época, ano, lado, título, texto, pessoa, fonte]; M = Francisco, I = Iría, T = os dois, L = história do lugar ==== */
+const EPOCAS=[['Antes do Brasil','1673 a 1828'],['A chegada ao Brasil','1829 a 1888'],['Rio Grande do Sul','1889 a 1925'],['Santa Catarina','1919 a 1967'],['Paraná','de 1967 até hoje']];
+let lado='';
+function linhaTempo(){$('#filtro').replaceChildren(...[['','As duas'],['M','Muller'],['I','Wuaden']].map(([k,t])=>el('button',{type:'button','aria-pressed':String(lado===k),onclick:()=>{lado=k;linhaTempo();$$('#filtro button').find(b=>b.getAttribute('aria-pressed')==='true').focus({preventScroll:true})}},k?el('span',{className:'ponto t'+k}):null,t)));
+ $('#tp').replaceChildren(...EPOCAS.map(([n,a],k)=>{const l=TEMPO.filter(t=>t[0]===k&&(!lado||t[2]===lado||t[2]==='T'));return l.length?el('section',{className:'epoca'},el('h3',{},n,el('small',{},a)),el('ol',{className:'tempo'},l.map(([,ano,r,t,x,i,u])=>el('li',{className:'t'+r},el('span',{className:'an'},ano),el('div',{},el('h4',{},t),el('p',{},x),
+  (i&&P[i])||u?el('div',{className:'lk'},i&&P[i]?el('button',{type:'button',onclick:()=>focar(i)},'Ver '+curto(i)):null,u?el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},'Ver fonte'):null):null))))):''}))}
+
 function inicio(){const n=Object.keys(P).length,f=PERGUNTAS.filter(q=>!S.re[q.id]).length;
- $('#resumo').textContent=`A árvore reúne ${n} pessoas, com o que os avós contaram, o livro da família e os registros públicos.`;
- $('#rota').replaceChildren(...ROTA.map(([a,l,t,i])=>el('li',{},el('button',{type:'button',onclick:()=>focar(i)},el('b',{},`${a} · ${l}`),el('span',{},t)))));
+ $('#resumo').textContent=`As famílias Muller e Wuaden se uniram em 1967, no casamento do Francisco com a Iría. Aqui estão ${n} pessoas dos dois lados.`;
+ $('#rota').replaceChildren(...ROTA.map(([f,o,r,l])=>el('section',{className:'t'+r},el('h3',{className:'fam'},f,el('small',{},o)),el('ol',{className:'rota'},l.map(([a,c,t,i])=>el('li',{},el('button',{type:'button',onclick:()=>focar(i)},el('b',{},`${a} · ${c}`),el('span',{},t))))))));
  const vai=(i,t,d)=>el('li',{},el('button',{type:'button',className:'lx',onclick:()=>focar(i)},el('span',{},el('b',{},t),el('small',{},d)),el('span',{className:'seta','aria-hidden':'true'},'›')));
  const grupo=(t,l)=>el('div',{},el('h3',{},t),el('ul',{className:'lst'},l));
  $('#ramos').replaceChildren(grupo('Francisco, Iría e filhos',[vai('francisco','Francisco e Iría','casados em 1967'),...filhos('francisco').sort(porNasc).map(x=>{const k=filhos(x.id).length;return vai(x.id,x.n,k?`${k} filho${k>1?'s':''}`:'')})]),
-  grupo('Famílias mais antigas',[vai('andreasm','Müller','da Alemanha, família do Francisco'),vai('jules','Vuadens','da Suíça, família da Iría'),vai('hermann','Reinisch','também família da Iría')]));
+  grupo('Famílias mais antigas',[vai('andreasm','Muller','da Alemanha, onde se escrevia Müller'),vai('jules','Wuaden','da Suíça, onde se escrevia Vuadens'),vai('hermann','Reinisch','família da Wilma, mãe da Iría')]));
  $('#contos').replaceChildren(...CAPA.map(t=>CURIOSIDADES.find(c=>c[0]===t)).filter(Boolean).map(([t,x])=>el('article',{className:'conto'},el('h3',{},t),el('p',{},x))));
  $('#ajuda').textContent=f?`Faltam ${f} respostas. Conte o que você lembra e mande para o Davi, que atualiza a árvore.`:'Todas as perguntas foram respondidas. Obrigado!'}
 
 /* ==== partes da página ==== */
 let vista='exp';
 async function abrir(v){if(v===vista||!await podeSair())return;if(v==='exp'&&sel)foco1=sel;sel=null;sujo=false;modo='ver';vaiPara(v==='exp'?'p/'+encodeURIComponent(foco1):v==='ini'?'inicio':v)}
-function botoesVista(){for(const n of ['ini','exp','arvore','ger','per','pis'])$('#v-'+n).hidden=n!==vista;const ini=vista==='ini';$('#casa').hidden=ini;
+function botoesVista(){$('#fita').hidden=vista==='ini';for(const n of ['ini','exp',...ABAS])$('#v-'+n).hidden=n!==vista;const ini=vista==='ini';$('#casa').hidden=ini;
  // a busca é uma só: fica na capa ou na barra de cima
- ini?$('#busca1').append($('#busca')):$('#ir').after($('#busca'));$('#ferr').hidden=ini||vista==='per'||vista==='pis';$('#ir').hidden=vista==='ger';botaoRecolher();$$('header nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+ ini?$('#busca1').append($('#busca')):$('#ir').after($('#busca'));$('#ferr').hidden=ini||['tempo','per','pis'].includes(vista);$('#ir').hidden=vista==='ger';botaoRecolher();$$('header nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 $$('header nav button').forEach(b=>b.onclick=()=>abrir(b.dataset.v));
 function tudo(gravar=true){if(gravar)salvar();montar();desenhar();geracoes();atalhos();contar();painel();if(vista==='exp')explorar();if(vista==='ini')inicio()}
 $('#casa').onclick=()=>abrir('ini');$$('[data-ir]').forEach(b=>b.onclick=()=>abrir(b.dataset.ir));
-montar();foco1=lerRota().id;if(lerRota().v==='ini')vista='ini';botoesVista();tudo(false);perguntas();pistas();if(lerRota().v!==vista)rota();
+montar();foco1=lerRota().id;if(lerRota().v==='ini')vista='ini';botoesVista();tudo(false);perguntas();pistas();linhaTempo();if(lerRota().v!==vista)rota();
 </script>
 </body>
 </html>
