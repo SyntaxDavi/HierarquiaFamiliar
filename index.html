@@ -959,7 +959,11 @@ function texto(){const l=['Minhas respostas da árvore:',''];PERGUNTAS.forEach(q
  const e=Object.keys(S.ed).filter(i=>P[i]&&Object.keys(S.ed[i]).length);if(e.length){l.push('','Dados que preenchi:');e.forEach(i=>{const x=P[i];l.push(`- ${x.n}: `+[['nascimento',x.nasc],['falecimento',x.fal],['cidade',x.local],['situação',x.vivo==null?'':x.vivo?'vivo(a)':'falecido(a)'],['obs.',x.obs]].filter(a=>a[1]).map(a=>a.join(' ')).join('; '))})}
  return l.join('\n')}
 $('#copiar').onclick=async()=>{const t=texto();try{await navigator.clipboard.writeText(t);avisar('Copiado. Agora mande para o Davi.')}catch(e){const a=el('textarea',{rows:12,value:t,'aria-label':'Suas respostas'});dlg.replaceChildren(el('p',{},'Copie o texto abaixo e mande para o Davi:'),a,el('div',{className:'fila'},el('button',{onclick:()=>dlg.close()},'Fechar')));dlg.showModal();a.select()}};
-$('#exportar').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'})),download:'arvore-backup.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);avisar('Backup salvo na pasta de downloads.')};
+/* data e hora no nome, para o arquivo novo nao se confundir com um antigo */
+const quando=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}h${z(d.getMinutes())}`};
+/* outra aba aberta gravou: usa os dados dela, para uma nao apagar as respostas da outra */
+addEventListener('storage',e=>{if(e.key!==CH||!e.newValue||sujo)return;try{const o=JSON.parse(e.newValue);if(o&&o.ed&&o.ad&&o.re){S=o;tudo(false);perguntas()}}catch(_){}});
+$('#exportar').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'})),download:`arvore-backup-${quando()}.json`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);avisar('Backup salvo na pasta de downloads.')};
 $('#importar').onclick=()=>$('#arq').click();
 $('#arq').onchange=async e=>{const arq=e.target.files[0];if(!arq)return;let o;try{o=JSON.parse(await arq.text());if(!o||!Array.isArray(o.ad)||!o.ed||!o.re||o.ad.some(a=>!a||!a.id||!a.n))throw 0}catch(_){e.target.value='';return avisar('Esse arquivo não é um backup da árvore.')}
  e.target.value='';const tem=S.ad.length||Object.keys(S.ed).length||Object.keys(S.re).length;if(tem&&!await confirmar('O backup vai substituir o que está preenchido agora.','Abrir backup'))return;
