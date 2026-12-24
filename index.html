@@ -90,6 +90,7 @@ header nav b{display:inline-block;min-width:21px;padding:0 6px;border-radius:11p
 .q{background:var(--pano);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:12px}
 .q p{font-weight:600;overflow-wrap:anywhere}.q small{color:var(--tx2);display:block;font-size:.9rem;margin-top:2px}
 .q form{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}.q input{flex:1 1 220px;width:auto}
+.q textarea{flex:1 1 100%}.gq h3{font-size:1.15rem;margin:20px 0 8px}.gq:first-child h3{margin-top:0}
 .q.ok{background:none}.q .rs{flex:1 1 200px;border-left:4px solid var(--eul);padding-left:10px;overflow-wrap:anywhere;white-space:pre-wrap}
 .q button[aria-pressed=true]{background:var(--ac);color:var(--acx)}
 .acoes{background:var(--pano);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-top:22px}
@@ -307,12 +308,25 @@ const BASE=[
 ];
 /* t: 'sn' (sim ou não) ou 'tx'; campo: atualiza a pessoa; ok: ids cuja dedução o "sim" confirma */
 const PERGUNTAS=[
-{"id": "tiosavos", "t": "sn", "q": "O Francisco teve irmãos chamados Silvestre, José Armando, Leopoldo, Arcenio, Maria Terezinha, Cecilia, Antonio, Miguel, Hugo, Beno, Antonia, Arnolf e Roque?", "m": "Falta o próprio Francisco reconhecer a lista, ou ver os nomes dos pais no RG ou na certidão dele."},
-{"id": "solteiras", "t": "sn", "q": "A bisavó Ana Maria era Weber, e a bisavó Wilma era Reinisch?", "m": "É assim que está nos registros de cartório."},
-{"id": "francisco43", "t": "tx", "q": "O Francisco nasceu mesmo em 1943, e em que cidade?", "m": "Uma árvore na internet diz \"aproximadamente 1940\", sem documento. Vale olhar o RG dele."},
-{"id": "iriairm", "t": "tx", "q": "Quem são os irmãos da Iría, e em que cidade ela nasceu?", "m": "Apareceu uma irmã, Erna, nascida em 1935."},
-{"id": "wilmaf", "t": "tx", "q": "Quando e onde a bisavó Wilma e o bisavô José Arthur faleceram?", "m": "Os registros não foram encontrados."},
-{"id": "missal", "t": "tx", "q": "Quando a família Muller chegou a Missal, e de que cidade veio?", "m": "Vale contar também quem veio junto e em que linha ou bairro foram morar."}
+{"id": "paisfran", "t": "tx", "g": "Sobre o Francisco", "q": "Qual é o nome completo do pai e da mãe do Francisco?", "m": "É a pergunta mais importante. A pesquisa aponta Estevão (ou Stefano) Müller e Ana Maria Weber. O RG dele traz os nomes."},
+{"id": "francisco43", "t": "tx", "g": "Sobre o Francisco", "q": "Em que ano e em que cidade o Francisco nasceu?", "m": "Aqui está 1943. Uma árvore na internet diz \"aproximadamente 1940\"."},
+{"id": "tiosavos", "t": "sn", "g": "Sobre o Francisco", "q": "O Francisco teve irmãos chamados Silvestre, José Armando, Leopoldo, Arcenio, Maria Terezinha, Cecilia, Antonio, Miguel, Hugo, Beno, Antonia, Arnolf e Roque?", "m": "Se ele reconhecer a lista, os pais dele ficam praticamente confirmados."},
+{"id": "irmaosfran", "t": "tx", "g": "Sobre o Francisco", "q": "Falta algum irmão nessa lista, ou algum nome está errado? Com quem casaram e onde foram morar?", "m": "Anote o que ele lembrar, mesmo incompleto."},
+{"id": "avosfran", "t": "tx", "g": "Sobre o Francisco", "q": "O Francisco lembra o nome dos avós dele?", "m": "A pesquisa aponta Pedro Müller e Helena Ludwig por um lado, e José Weber e Maria Dill pelo outro."},
+{"id": "tioleopoldo", "t": "sn", "g": "Sobre o Francisco", "q": "O Francisco teve um tio Leopoldo Müller, casado com Madalena Engel, que morou em Capanema (PR)?", "m": "Ele morreu em 1994. Pode ser irmão do Estevão."},
+{"id": "solteiras", "t": "sn", "g": "Sobre a Iría", "q": "Os pais da Iría eram José Arthur Wuaden e Wilma Reinisch?", "m": "É assim que está no registro de casamento deles, de 1934, em Peritiba (SC)."},
+{"id": "iriaonde", "t": "tx", "g": "Sobre a Iría", "q": "Em que ano e em que cidade a Iría nasceu?", "m": "Aqui está 1945, sem a cidade."},
+{"id": "iriairm", "t": "tx", "g": "Sobre a Iría", "q": "Quem são os irmãos da Iría? Com quem casaram e onde foram morar?", "m": "Só apareceu uma irmã, Erna, nascida em 1935."},
+{"id": "wilmaf", "t": "tx", "g": "Sobre a Iría", "q": "Em que ano e cidade o José Arthur e a Wilma, pais da Iría, faleceram?", "m": "Os registros não foram encontrados."},
+{"id": "primosiria", "t": "sn", "g": "Sobre a Iría", "q": "A Iría conheceu os primos Bruno e Erica Vuaden, de Coronel Vivida (PR)?", "m": "São filhos do Alfredo e do João Silverio, irmãos do José Arthur."},
+{"id": "suica", "t": "tx", "g": "Sobre a Iría", "q": "A família da Iría contava que veio da Suíça? O que ela lembra disso?", "m": "A pesquisa aponta Jules César Vuadens, que saiu de Vouvry, na Suíça, por volta de 1875."},
+{"id": "casamento", "t": "tx", "g": "Casamento e mudança", "q": "Em que ano e em que cidade o Francisco e a Iría casaram?", "m": "É nesse cartório que está a certidão com o nome dos pais dos dois."},
+{"id": "missal", "t": "tx", "g": "Casamento e mudança", "q": "Quando a família chegou a Missal, e de que cidade veio?", "m": "Vale contar também quem veio junto."},
+{"id": "saojose", "t": "sn", "g": "Casamento e mudança", "q": "A família já morou na Linha São José, em Missal?", "m": "Uma família Müller foi das primeiras de lá. Falta saber se é a nossa ou se é parente."},
+{"id": "ceu64", "t": "tx", "g": "Casamento e mudança", "q": "Alguém da família morou em Céu Azul ou em Capanema? Quem, e quando?", "m": "Em 1964, um grupo saiu de Piratuba (SC) para Céu Azul."},
+{"id": "filhosfi", "t": "tx", "g": "Filhos e histórias", "q": "O Francisco e a Iría tiveram outros filhos além do Jair, do Davi Antônio, do Jean e da Janice? Em que ordem nasceram, e em que cidade?", "m": "A certidão de nascimento de qualquer um deles também traz o nome dos avós."},
+{"id": "daviant", "t": "tx", "g": "Filhos e histórias", "q": "Em que ano o Davi Antônio nasceu, e em que ano faleceu?", "m": "Pode pular, se for um assunto difícil."},
+{"id": "historias", "t": "tx", "g": "Filhos e histórias", "q": "Que história da família eles querem que os netos e bisnetos conheçam?", "m": "Por exemplo: a viagem, o trabalho na roça, a língua que falavam em casa, de onde diziam que a família veio."}
 ];
 const PISTAS=[
 {"t": "Quem são os pais do Francisco?", "g": "Ainda falta o documento", "x": "Não apareceu nenhum registro que cite o Francisco e os pais dele, nem em Missal. Três documentos que a família pode ter em casa resolvem: o RG dele, a certidão de casamento com a Iría, ou a certidão de nascimento de um dos filhos, que traz o nome dos avós. Se for preciso pedir em cartório, vale tentar primeiro Peritiba (SC): ali casaram o José Armando, em 1950, e os pais da Iría, em 1934.", "f": [["Casamento do José Armando", "https://www.familysearch.org/ark:/61903/1:1:6NLQ-6TFZ"], ["Óbito da Maria Terezinha", "https://www.familysearch.org/ark:/61903/1:1:65TR-K64F"]]},
@@ -672,14 +686,14 @@ $('#nome').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDef
 function contar(){const n=PERGUNTAS.filter(q=>S.re[q.id]).length,f=PERGUNTAS.length-n;$('#nper').textContent=f;$('#nper').hidden=!f;
  $('#cont').textContent=`${n} de ${PERGUNTAS.length} respondidas. Responda o que souber, na ordem que quiser.`;
  $('#pontos').replaceChildren(...PERGUNTAS.map((_,i)=>sv('svg',{viewBox:'0 0 10 10',class:i<n?'f':''},sv('path',{d:'M1.5 1.5L8.5 8.5M8.5 1.5L1.5 8.5',stroke:'currentColor','stroke-width':2.4,'stroke-linecap':'round'}))))}
-function perguntas(){$('#qs').replaceChildren(...[...PERGUNTAS].sort((a,b)=>!!S.re[a.id]-!!S.re[b.id]).map(q=>item(q)))}
+function perguntas(){let g='';$('#qs').replaceChildren(...PERGUNTAS.flatMap(q=>{const t=q.g&&q.g!==g?el('li',{className:'gq'},el('h3',{},g=q.g)):null;return[t,item(q)].filter(Boolean)}))}
 function item(q,mudando){const at=S.re[q.id],li=el('li',{className:'q'+(at&&!mudando?' ok':'')});
  const troca=(m,s)=>{const n=item(q,m);li.replaceWith(n);n.querySelector(s||'button,input')?.focus()};
  const resp=v=>{S.re[q.id]=v;if(q.pes)S.ed[q.pes]={...S.ed[q.pes],[q.campo]:v};tudo();troca()};
  const fm=el('form',{onsubmit:e=>e.preventDefault()});
  if(at&&!mudando)fm.append(el('span',{className:'rs'},at),el('button',{type:'button','aria-label':'Mudar resposta: '+q.q,onclick:()=>troca(true,'input,button')},'Mudar'));
  else{if(q.t==='sn')['Sim','Não','Não sei'].forEach(v=>fm.append(el('button',{type:'button','aria-pressed':String(at===v),onclick:()=>resp(v)},v)));
-  else{const i=el('input',{'aria-label':q.q,value:at||''});fm.onsubmit=e=>{e.preventDefault();if(i.value.trim())resp(i.value.trim())};fm.append(i,el('button',{className:'p'},'Salvar'))}
+  else{const i=el('textarea',{rows:2,'aria-label':q.q,value:at||'',oninput:()=>{const v=i.value.trim();if(v&&!q.pes){S.re[q.id]=v;salvar();contar()}}});fm.onsubmit=e=>{e.preventDefault();if(i.value.trim())resp(i.value.trim())};fm.append(i,el('button',{className:'p'},'Salvar'))}
   if(at)fm.append(el('button',{type:'button',onclick:()=>troca()},'Cancelar'),el('button',{type:'button',onclick:()=>{delete S.re[q.id];if(q.pes&&S.ed[q.pes])delete S.ed[q.pes][q.campo];tudo();troca()}},'Apagar resposta'))}
  li.append(el('p',{},q.q),q.m?el('small',{},q.m):'',fm);return li}
 function pistas(){$('#ps').replaceChildren(...PISTAS.map(p=>{const f=el('p',{},'Fontes: ');p.f.forEach(([n,u],i)=>f.append(i?', ':'',el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},n)));
