@@ -195,8 +195,8 @@ const BASE=[
 {"id": "jair", "n": "Jair José Muller", "vivo": true, "p": ["francisco", "iria"], "local": "Céu Azul, PR", "par": ["fabiane"], "nasc": "1971", "obs": "Irmão gêmeo da Janice. Nasceram em Céu Azul, mas a família já morava em Missal."},
 {"id": "leila", "n": "Leila Rosa da Costa Muller", "vivo": false, "p": [null, null], "nasc": "1975", "fal": "2017", "local": "Crissiumal, RS"},
 {"id": "fabiane", "n": "Fabiane Dahmer Muller", "vivo": true, "p": [null, null], "nasc": "1981", "local": "Caibaté, RS"},
-{"id": "francisco", "n": "Francisco Muller", "vivo": true, "p": ["stefano", "anamaria"], "nasc": "1943", "obs": "Mora em Missal, PR. O próprio Francisco confirmou os pais, os avós e os irmãos, em dezembro de 2026. A árvore do FamilySearch traz os mesmos nomes. Ainda não achamos a certidão. Casou com a Iría em 1967. Também está no livro da família Vuaden, página 20.", "par": ["iria"], "local": "Piratuba, SC"},
-{"id": "iria", "n": "Iría Wuaden Muller", "vivo": true, "p": ["josearthur", "wilma"], "nasc": "1945", "obs": "Mora em Missal, PR. Ela confirmou os pais em dezembro de 2026. Casou com o Francisco em 1967. Também está no livro da família Vuaden, página 20.", "local": "Concórdia, SC"},
+{"id": "francisco", "n": "Francisco Muller", "vivo": true, "p": ["stefano", "anamaria"], "nasc": "1943", "obs": "Mora em Missal, PR. O próprio Francisco confirmou os pais, os avós e os irmãos, em dezembro de 2026. A árvore do FamilySearch traz os mesmos nomes. Ainda não achamos a certidão. Casou com a Iría em 1967, em Peritiba, SC. Também está no livro da família Vuaden, página 20.", "par": ["iria"], "local": "Piratuba, SC"},
+{"id": "iria", "n": "Iría Wuaden Muller", "vivo": true, "p": ["josearthur", "wilma"], "nasc": "1945", "obs": "Mora em Missal, PR. Ela confirmou os pais em dezembro de 2026. Casou com o Francisco em 1967, em Peritiba, SC. Também está no livro da família Vuaden, página 20.", "local": "Concórdia, SC"},
 {"id": "stefano", "n": "Estevão (Stefano) Müller", "vivo": false, "p": ["pedrom", "helenal"], "nasc": "12/11/1901", "fal": "16/11/1989", "local": "Poço das Antas, RS", "obs": "Fonte: registro civil, consultado no índice do FamilySearch. Nascimento registrado em 1913. A morte, em Peritiba, e o nome \"Stefano\" vêm da árvore colaborativa. Casou em 08/10/1924. O registro desse casamento ainda não foi achado.", "par": ["anamaria"]},
 {"id": "anamaria", "n": "Ana Maria Weber Müller", "vivo": false, "p": ["josew", "mariad"], "nasc": "26/06/1903", "fal": "15/06/1976", "local": "São Sebastião do Caí, RS", "obs": "Fonte: registro civil, consultado no índice do FamilySearch. Óbito registrado em Concórdia, SC, com Estevão Müller como marido. O dia do nascimento vem da árvore colaborativa."},
 {"id": "josearthur", "n": "José Arthur Wuaden", "vivo": false, "p": ["emilio", "elisabetha"], "nasc": "05/03/1909", "local": "Rio Grande do Sul", "obs": "Fonte: registro civil, consultado no índice do FamilySearch. Nascimento em 1909 e casamento em Peritiba em 14/06/1934. Nos registros o sobrenome aparece como Vuaden. Morreu em Peritiba, segundo a família. O ano da morte está na lápide. O dia é 25, mas o mês está coberto por flores na foto. Também está no livro da família Vuaden, página 20.", "par": ["wilma"], "fal": "1991"},
@@ -525,7 +525,6 @@ const BASE=[
 /* t: 'sn' (sim ou não) ou 'tx'; campo: atualiza a pessoa; ok: ids cuja dedução o "sim" confirma */
 const PERGUNTAS=[
 {"id": "capanema", "t": "tx", "g": "Comece por estas", "q": "Em que ano a família saiu de Peritiba para Capanema, e por que foi para lá?", "m": "O tio Leopoldo morreu em Capanema, em 1994. Vale contar se ele já morava lá."},
-{"id": "cidadecas", "t": "tx", "g": "Comece por estas", "q": "Em que cidade o Francisco e a Iría casaram, em 1967?", "m": "Pode ter sido em Peritiba ou em Capanema. A certidão traz o nome dos pais dos dois."},
 {"id": "conjirmaos", "t": "tx", "g": "Comece por estas", "q": "Com quem os irmãos do Francisco casaram, quais filhos tiveram e onde foram morar?", "m": "Vale um irmão de cada vez, com o que lembrarem."},
 {"id": "irmaosvivos", "t": "tx", "g": "Comece por estas", "q": "Quais irmãos da Iría ainda estão vivos, e em que cidade moram?", "m": "O livro já trouxe os casamentos e os filhos. Só a cidade, sem endereço."},
 {"id": "casainf", "t": "tx", "g": "Infância", "q": "Como era a casa e o lugar onde cada um cresceu?", "m": "Se era perto de rio, igreja ou venda, isso ajuda a achar o lugar."},
@@ -587,7 +586,7 @@ const LINHA=[
 ["1943", "Francisco nasce."],
 ["1945", "Iría nasce."],
 ["1963", "Missal é fundada, no Paraná."],
-["1967", "Francisco e Iría se casam."],
+["1967", "Francisco e Iría se casam em Peritiba."],
 ["1968", "Nasce Davi Antônio, em Capanema, no Paraná."],
 ["1970", "A família sai de Capanema e chega a Missal."],
 ["1971", "Nascem os gêmeos Jair e Janice, em Céu Azul."],
@@ -596,7 +595,7 @@ const LINHA=[
 const CURIOSIDADES=[
 ["O primeiro Müller era alfaiate", "O Andreas veio de Buch, na Alemanha, em 1846. Tinha 67 anos, era viúvo e trouxe três filhos. Um deles era o Cornelius, bisavô do Francisco. Quem conta é outro descendente, em uma nota no FamilySearch."],
 ["Existem dois ramos Müller na árvore", "O Francisco descende dos Müller de Buch. A Iría também tem uma antepassada Müller, a Elisabetha, bisavó dela, mas de outra família, que veio de Laibach."],
-["Quase 60 anos de casados", "O Francisco e a Iría casaram em 1967. Em 2027 completam 60 anos juntos."],
+["Quase 60 anos de casados", "O Francisco e a Iría casaram em Peritiba, em 1967. Em 2027 completam 60 anos juntos."],
 ["Missal tinha só sete anos", "Quando a família chegou, em 1970, o povoado ainda era novo. Tinha sido fundado em 1963."],
 ["As duas famílias já se cruzavam em 1915", "Em maio, os pais da Wilma casaram em Poço das Antas, RS. Em dezembro, o Pedro Müller, avô do Francisco, casou pela segunda vez no mesmo lugar. O Francisco e a Iría só casariam 52 anos depois."],
 ["Ausente na Suíça, 36 anos depois de morrer", "Em 1924, o tribunal de Monthey, na Suíça, declarou o Jules ausente. Ele tinha morrido no Brasil em 1888. Está no registro de Vouvry, na página 8 do livro da família."],
@@ -609,7 +608,7 @@ const CURIOSIDADES=[
 const FALTA=[
 ["O fim da história do Andreas", "Ele chegou em 1846, já com 67 anos. Não sabemos quando morreu nem onde está enterrado."],
 ["O ano em que o Cornelius nasceu", "O batismo diz 1826 e a árvore colaborativa diz 1823. O livro da igreja de Buch resolveria."],
-["Um papel com os pais do Francisco", "Ele já confirmou os nomes. Falta ver em um documento, como a certidão do casamento de 1967."],
+["Um papel com os pais do Francisco", "Ele já confirmou os nomes. Falta ver em um documento, como a certidão do casamento de 1967. Os livros de Peritiba que estão na internet param em fevereiro de 1959, então ela precisa ser pedida no cartório."],
 ["O casamento do Estevão com a Ana Maria", "Foi em 08/10/1924, segundo a árvore colaborativa. O registro não apareceu."],
 ["A ida de Peritiba para Capanema", "A família morou em Capanema antes de Missal, e o Davi Antônio nasceu lá em 1968. Falta saber em que ano ela saiu de Peritiba."],
 ["Os irmãos do Francisco e da Iría", "Faltam casamentos, filhos e cidades de quase todos os irmãos do Francisco, e as datas dos irmãos da Iría."],
