@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Árvore da família Muller</title>
 <style>
-/* Inspiração: panos de parede bordados das cozinhas do Sul. Linha azul = pai, vermelha = mãe, amarela = Davi e irmãos. */
+/* Inspiração: panos de parede bordados das cozinhas do Sul. Linha azul = pai, vermelha = mãe, amarela = quem está vendo. */
 :root{color-scheme:light;
  --mesa:#f4f6f8;--pano:#fff;--trama:#0f172a0a;--tx:#1f2733;--tx2:#6b7686;--bd:#e3e7ec;
  --pai:#2f68b5;--paif:#f2f7fd;--mae:#b8434a;--maef:#fdf4f4;--eu:#8a6a16;--euf:#fffaed;--eul:#c9a44a;
@@ -29,11 +29,11 @@ input,select,textarea{background:var(--pano);border:1px solid var(--tx2);border-
 
 header{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px 20px 8px;background:var(--pano);border-bottom:1px solid var(--bd)}
 #titulo{font-size:1.32rem;font-weight:600;letter-spacing:.01em;flex:0 1 auto;min-width:0}
-nav{display:flex;gap:2px}
-nav button{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;padding:8px 14px 6px;color:var(--tx2);white-space:nowrap}
-nav button:hover{color:var(--tx)}
-nav button[aria-current]{color:var(--tx);font-weight:600;border-bottom-color:var(--mae)}
-nav b{display:inline-block;min-width:21px;padding:0 6px;border-radius:11px;background:var(--mae);color:var(--pano);font-size:.78rem;line-height:21px;text-align:center;margin-left:3px}
+header nav{display:flex;gap:2px}
+header nav button{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;padding:8px 14px 6px;color:var(--tx2);white-space:nowrap}
+header nav button:hover{color:var(--tx)}
+header nav button[aria-current]{color:var(--tx);font-weight:600;border-bottom-color:var(--mae)}
+header nav b{display:inline-block;min-width:21px;padding:0 6px;border-radius:11px;background:var(--mae);color:var(--pano);font-size:.78rem;line-height:21px;text-align:center;margin-left:3px}
 #corpo{flex:1;display:flex;min-height:0}
 #area{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 #ferr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 20px}
@@ -115,17 +115,44 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12p
 dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:22px;width:min(480px,92vw)}dialog::backdrop{background:#0009}
 #aviso{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ac);color:var(--acx);padding:10px 18px;border-radius:10px;max-width:90vw}#aviso:empty{display:none}
 
+/* explorar */
+#ex{max-width:760px}#v-exp{padding-top:12px}
+.rol,#ramos{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;position:relative;padding:3px;align-items:center;overscroll-behavior-x:contain}.rol::-webkit-scrollbar,#ramos::-webkit-scrollbar{display:none}
+.rol button,#ramos button{flex:none;border-radius:20px;white-space:nowrap;padding:6px 14px;font-size:.92rem}
+.rol button[aria-pressed=true],#ramos button[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+#ramos{flex:1 1 100%;order:3;min-width:0}
+.lin{gap:2px;margin-top:6px}.lin button{border:0;background:none;padding:6px 7px;color:var(--pai)}.lin button[aria-current]{color:var(--tx);font-weight:700}.lin span{color:var(--tx2);flex:none}
+.bl{margin-top:16px}.bl h3{font:600 .95rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin-bottom:7px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}.bl details .grade{margin-top:8px}.grade.dois{grid-template-columns:1fr 1fr}
+.cx{text-align:left;border:1.5px solid var(--pai);background:var(--paif);border-radius:11px;padding:9px 12px;min-height:62px;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
+.cx b{font-weight:600;overflow-wrap:anywhere}.cx small{color:var(--tx2);font-size:.83rem}.cx small:empty{display:none}.cx .nf{color:var(--pai)}
+.cx.duv{border-style:dashed;background:var(--pano)}.cx.eu{border-color:var(--eul);background:var(--euf)}
+.elo{display:block;width:2px;height:20px;background:var(--pai);margin:6px auto -4px}
+.fx{background:var(--pano);border:2px solid var(--pai);border-radius:16px;padding:18px;margin-top:4px;box-shadow:0 4px 18px var(--som)}.fx.duv{border-style:dashed}.fx:focus{outline:none}
+.fx h2{font-size:1.55rem;margin:2px 0 4px}.fx .rel{color:var(--pai);padding:0}.fx .dd{color:var(--tx2)}.fx .fila{margin-top:14px}
+.com{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:12px;color:var(--tx2)}.com button{background:var(--paif);border-color:var(--pai);color:var(--tx)}
+.vaz{color:var(--tx2);text-align:center;margin-top:16px;font-size:.92rem}
+.bl summary{cursor:pointer;color:var(--pai);font-weight:600;padding:12px 2px}
+.quem{display:block;margin-top:30px;padding:16px;background:var(--pano);border:1px solid var(--bd);border-radius:12px}.quem span{display:block;color:var(--tx2);font-size:.9rem;margin:2px 0 10px}
 @media(max-width:1060px){header{flex-wrap:wrap}}
 @media(max-width:760px){
  #gers{width:74px}#gers span{width:68px;font-size:.72rem;padding:0 5px;white-space:normal}
- header{padding:10px 14px 0;gap:4px}#titulo{font-size:1.1rem}
- nav{width:100%;justify-content:space-between}nav button{padding:8px 6px;font-size:.94rem;min-height:44px}
+ header{padding:9px 14px;gap:4px}#titulo{font-size:1.1rem}
+ body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+ header nav{position:fixed;z-index:35;inset:auto 0 0 0;background:var(--pano);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);justify-content:space-around;gap:0}
+ header nav button{flex:1 1 0;padding:6px 0 4px;font-size:.8rem;min-height:55px;border-bottom:0;border-top:3px solid transparent}header nav button[aria-current]{border-top-color:var(--mae)}
+ header nav b{font-size:.68rem;line-height:16px;min-width:16px;padding:0 4px;margin-left:2px}
+ button,input,select,summary{min-height:44px}#fechar{width:44px;height:44px}.cam button{min-height:44px;min-width:44px}.pista a{display:inline-block;padding:10px 0}
+ #aviso{bottom:calc(72px + env(safe-area-inset-bottom))}
+ #ramos{margin:0 -14px;padding:0 14px;flex-basis:calc(100% + 28px)}
  #ferr{padding:7px 14px;gap:8px}.seg button{padding:4px 9px}.lg{display:none}.cu{display:inline!important}#busca{max-width:none}#achados{left:auto;right:0}
  .vista{padding:18px 14px 70px}
  #zoom{position:absolute;z-index:5;bottom:14px;right:12px}#zoom button{min-width:44px;min-height:44px;box-shadow:0 2px 8px var(--som)}#dica{bottom:70px}#leg{bottom:64px}#v-arvore:has(#dica:not([hidden])) #leg{display:none}
  .ger{grid-template-columns:minmax(0,1fr)}
  #painel{position:fixed;z-index:40;inset:auto 0 0 0;width:auto;max-height:56dvh;border:0;border-top:3px solid var(--tx);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px var(--som)}
  #painel.alto{max-height:88dvh}}
+@media(max-width:360px){#zoom button{padding:4px 8px;font-size:.86rem}}
+@media(min-width:761px){.rol,#ramos{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -133,19 +160,21 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 <header>
 <h1 id="titulo">Família Muller</h1>
 <nav aria-label="Partes da página">
-<button data-v="arvore">Árvore</button><button data-v="ger">Gerações</button><button data-v="per">Perguntas<b id="nper"></b></button><button data-v="pis">Pistas</button>
+<button data-v="exp">Explorar</button><button data-v="arvore">Árvore</button><button data-v="ger">Gerações</button><button data-v="per">Perguntas<b id="nper"></b></button><button data-v="pis">Pistas</button>
 </nav>
 </header>
 <div id="corpo">
 <main id="area">
 <div id="ferr">
+<div id="ramos" role="group" aria-label="Que ramo da família mostrar"></div>
 <div id="busca"><input id="nome" type="search" placeholder="Buscar nome" aria-label="Buscar pessoa pelo nome" role="combobox" aria-expanded="false" aria-controls="achados" aria-autocomplete="list" autocomplete="off"><ul id="achados" role="listbox" aria-label="Pessoas encontradas" hidden></ul></div>
-<div id="zoom"><button id="eu" aria-label="Ir para o Davi"><span class="lg">Ir para o Davi</span><span class="cu">Davi</span></button><button id="ajustar">Ver tudo</button><button id="menos" aria-label="Diminuir">−</button><button id="mais" aria-label="Aumentar">+</button></div>
+<div id="zoom"><button id="eu">Centralizar</button><button id="ajustar">Ver tudo</button><button id="menos" aria-label="Diminuir">−</button><button id="mais" aria-label="Aumentar">+</button></div>
 </div>
+<section id="v-exp" class="vista" aria-label="Explorar a família"><div id="ex"></div></section>
 <section id="v-arvore" aria-label="Árvore da família">
 <div id="tela" tabindex="0" role="group" aria-label="Árvore. Use as setas para andar e as teclas mais e menos para o tamanho."><div id="mundo"></div><div id="gers" aria-hidden="true"></div></div>
 <p id="leg"><i></i>Tracejado: falta confirmar</p>
-<p id="dica">Escolha uma pessoa para ver, corrigir ou adicionar parentes. Arraste para andar pela árvore. Os parentescos são em relação ao Davi.</p>
+<p id="dica">Toque em alguém para ver os detalhes. Para ver menos gente, escolha um ramo em cima.</p>
 </section>
 <section id="v-ger" class="vista" aria-label="Família por geração" hidden></section>
 <section id="v-per" class="vista" aria-label="Perguntas" hidden><div class="estreita">
@@ -169,11 +198,11 @@ const BASE=[
 {"id": "jair", "n": "Jair José Muller", "vivo": true, "p": ["francisco", "iria"], "local": "Céu Azul, PR", "par": ["fabiane"]},
 {"id": "leila", "n": "Leila Rosa da Costa Muller", "vivo": false, "p": [null, null], "nasc": "1975", "fal": "2017", "local": "Crissiumal, RS"},
 {"id": "fabiane", "n": "Fabiane Dahmer Muller", "vivo": true, "p": [null, null]},
-{"id": "francisco", "n": "Francisco Muller", "vivo": true, "p": ["stefano", "anamaria"], "nasc": "1943", "ded": "Pais prováveis, falta confirmar", "obs": "O pai do Davi disse que provavelmente são estes os pais do Francisco. A árvore do FamilySearch também traz Francisco Müller casado com Iria Wuaden, filho de Estevão Müller e Ana Maria Weber. Lá o nascimento está como \"aproximadamente 1940\", sem documento."},
+{"id": "francisco", "n": "Francisco Muller", "vivo": true, "p": ["stefano", "anamaria"], "nasc": "1943", "ded": "Pais prováveis, falta confirmar", "obs": "Segundo o Jair, provavelmente são estes os pais do Francisco. A árvore do FamilySearch também traz Francisco Müller casado com Iria Wuaden, filho de Estevão Müller e Ana Maria Weber. Lá o nascimento está como \"aproximadamente 1940\", sem documento.", "par": ["iria"]},
 {"id": "iria", "n": "Iría Wuaden Muller", "vivo": true, "p": ["josearthur", "wilma"], "nasc": "1945"},
-{"id": "stefano", "n": "Estevão (Stefano) Müller", "vivo": false, "p": ["pedrom", "helenal"], "nasc": "12/11/1901", "fal": "16/11/1989", "local": "Poço das Antas, RS", "obs": "Fonte: registro civil, consultado no índice do FamilySearch. Nascimento registrado em 1913. A morte, em Peritiba, e o nome \"Stefano\" vêm da árvore colaborativa. Casou em 08/10/1924."},
+{"id": "stefano", "n": "Estevão (Stefano) Müller", "vivo": false, "p": ["pedrom", "helenal"], "nasc": "12/11/1901", "fal": "16/11/1989", "local": "Poço das Antas, RS", "obs": "Fonte: registro civil, consultado no índice do FamilySearch. Nascimento registrado em 1913. A morte, em Peritiba, e o nome \"Stefano\" vêm da árvore colaborativa. Casou em 08/10/1924.", "par": ["anamaria"]},
 {"id": "anamaria", "n": "Ana Maria Weber Müller", "vivo": false, "p": ["josew", "mariad"], "nasc": "26/06/1903", "fal": "15/06/1976", "local": "São Sebastião do Caí, RS", "obs": "Fonte: registro civil, consultado no índice do FamilySearch. Óbito registrado em Concórdia, SC, com Estevão Müller como marido. O dia do nascimento vem da árvore colaborativa."},
-{"id": "josearthur", "n": "José Arthur Wuaden", "vivo": false, "p": ["emilio", "elisabetha"], "nasc": "05/03/1909", "local": "Rio Grande do Sul", "obs": "Fonte: registro civil, consultado no índice do FamilySearch. Nascimento em 1909 e casamento em Peritiba em 14/06/1934. Nos registros o sobrenome aparece como Vuaden."},
+{"id": "josearthur", "n": "José Arthur Wuaden", "vivo": false, "p": ["emilio", "elisabetha"], "nasc": "05/03/1909", "local": "Rio Grande do Sul", "obs": "Fonte: registro civil, consultado no índice do FamilySearch. Nascimento em 1909 e casamento em Peritiba em 14/06/1934. Nos registros o sobrenome aparece como Vuaden.", "par": ["wilma"]},
 {"id": "wilma", "n": "Wilma Reinisch Wuaden", "vivo": null, "p": ["germano", "mthereza"], "nasc": "06/09/1917", "local": "Boa Vista do Cadeado, RS", "obs": "Fonte: registro civil, consultado no índice do FamilySearch. Nascimento registrado em 03/10/1917. Também aparece como Vilma."},
 {"id": "daviant", "n": "Davi Antônio Muller", "vivo": false, "p": ["francisco", "iria"]},
 {"id": "joaolucas", "n": "João Lucas Muller", "vivo": null, "p": ["daviant", "juliana"]},
@@ -202,27 +231,27 @@ const BASE=[
 {"id": "mariad", "n": "Maria Dill Weber", "vivo": false, "p": ["adamd", "barbarak"], "nasc": "03/05/1873", "fal": "22/05/1917", "local": "São José do Hortêncio, RS", "obs": "Mãe no óbito da Ana Maria, como \"Maria Weber\". O sobrenome Dill e as datas vêm da árvore colaborativa."},
 {"id": "emilio", "n": "Emilio Vuaden", "vivo": false, "p": ["jules", "mariak"], "nasc": "1884", "fal": "1949", "local": "Rio Grande do Sul", "obs": "Fonte: registro civil, consultado no índice do FamilySearch. O óbito cita os pais Julio e Maria e os filhos José Arthur, João, Alfredo e Leo. O dia da morte varia entre as fontes."},
 {"id": "elisabetha", "n": "Elisabetha Horn Vuaden", "vivo": false, "p": ["peterh", "marial"], "nasc": "17/06/1883", "local": "Lajeado, RS", "obs": "Mãe no casamento do José Arthur. Data da árvore colaborativa."},
-{"id": "germano", "n": "Germano Reinisch Filho", "vivo": false, "p": ["hermann", "annaeger"], "nasc": "20/09/1891", "local": "Salvador do Sul, RS", "obs": "Pai no nascimento e no casamento da Wilma. Data da árvore colaborativa."},
+{"id": "germano", "n": "Germano Reinisch Filho", "vivo": false, "p": ["hermann", "annaeger"], "nasc": "20/09/1891", "local": "Salvador do Sul, RS", "obs": "Pai no nascimento e no casamento da Wilma. Data da árvore colaborativa.", "par": ["mthereza"]},
 {"id": "mthereza", "n": "Maria Thereza Wolfart Reinisch", "vivo": false, "p": ["joaow", "elisabethm"], "nasc": "11/04/1898", "local": "Estrela, RS", "obs": "Mãe no nascimento e no casamento da Wilma. Data da árvore colaborativa."},
 {"id": "joaos", "n": "João Silverio Vuaden", "vivo": false, "p": ["emilio", "elisabetha"], "nasc": "1907", "fal": "1993", "obs": "Citado como filho no óbito do Emilio. Datas da árvore colaborativa."},
 {"id": "alfredov", "n": "Alfredo Vuaden", "vivo": null, "p": ["emilio", "elisabetha"], "obs": "Citado como filho no óbito do Emilio."},
 {"id": "leov", "n": "Leo Vuaden", "vivo": null, "p": ["emilio", "elisabetha"], "obs": "Citado como filho no óbito do Emilio."},
-{"id": "cornelius", "n": "Cornelius Müller", "vivo": false, "p": [null, null], "nasc": "1823", "fal": "1895", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "sophia", "n": "Sophia Würzius Müller", "vivo": false, "p": [null, null], "nasc": "1833", "fal": "1902", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "joaol", "n": "João Ludwig", "vivo": false, "p": [null, null], "nasc": "1833", "fal": "1893", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "helenaw", "n": "Helena Weber Ludwig", "vivo": false, "p": [null, null], "nasc": "1834", "fal": "1915", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "henriquew", "n": "Henrique Weber", "vivo": false, "p": [null, null], "nasc": "1833", "fal": "1921", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "catharinaw", "n": "Catharina Winter Weber", "vivo": false, "p": [null, null], "nasc": "1843", "fal": "1921", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "adamd", "n": "Adam Dill", "vivo": false, "p": [null, null], "nasc": "1829", "fal": "1910", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "barbarak", "n": "Barbara Kaiser Dill", "vivo": false, "p": [null, null], "nasc": "1838", "fal": "1909", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
+{"id": "cornelius", "n": "Cornelius Müller", "vivo": false, "p": [null, null], "nasc": "1823", "fal": "1895", "obs": "Fonte: o registro civil do casamento do filho Pedro, em 08/12/1915 em Poço das Antas, cita Cornelio e Sophia Müller como pais: https://www.familysearch.org/ark:/61903/1:1:6Y99-NRM7. As datas ainda vêm da árvore colaborativa."},
+{"id": "sophia", "n": "Sophia Würzius Müller", "vivo": false, "p": [null, null], "nasc": "1833", "fal": "1902", "obs": "Fonte: o registro civil do casamento do filho Pedro, em 08/12/1915 em Poço das Antas, cita Cornelio e Sophia Müller como pais: https://www.familysearch.org/ark:/61903/1:1:6Y99-NRM7. As datas ainda vêm da árvore colaborativa."},
+{"id": "joaol", "n": "João Ludwig", "vivo": false, "p": [null, null], "nasc": "1833", "fal": "1893", "ded": "Falta o documento que cita a Helena Ludwig", "obs": "O casal aparece em registros de outros filhos. Que a Helena Ludwig também é filha deles vem da árvore colaborativa do FamilySearch. As datas ainda vêm da árvore colaborativa."},
+{"id": "helenaw", "n": "Helena Weber Ludwig", "vivo": false, "p": [null, null], "nasc": "1834", "fal": "1915", "ded": "Falta o documento que cita a Helena Ludwig", "obs": "O casal aparece em registros de outros filhos. Que a Helena Ludwig também é filha deles vem da árvore colaborativa do FamilySearch. As datas ainda vêm da árvore colaborativa."},
+{"id": "henriquew", "n": "Henrique Weber", "vivo": false, "p": [null, null], "nasc": "1833", "fal": "1921", "ded": "Falta o documento que cita o José Weber", "obs": "O casal aparece em registros de outros filhos. Que o José Weber também é filho deles vem da árvore colaborativa do FamilySearch. As datas ainda vêm da árvore colaborativa."},
+{"id": "catharinaw", "n": "Catharina Winter Weber", "vivo": false, "p": [null, null], "nasc": "1843", "fal": "1921", "ded": "Falta o documento que cita o José Weber", "obs": "O casal aparece em registros de outros filhos. Que o José Weber também é filho deles vem da árvore colaborativa do FamilySearch. As datas ainda vêm da árvore colaborativa."},
+{"id": "adamd", "n": "Adam Dill", "vivo": false, "p": [null, null], "nasc": "1829", "fal": "1910", "ded": "Falta o documento que cita a Maria Dill", "obs": "O casal aparece em registros de outros filhos. Que a Maria Dill também é filha deles vem da árvore colaborativa do FamilySearch. As datas ainda vêm da árvore colaborativa."},
+{"id": "barbarak", "n": "Barbara Kaiser Dill", "vivo": false, "p": [null, null], "nasc": "1838", "fal": "1909", "ded": "Falta o documento que cita a Maria Dill", "obs": "O casal aparece em registros de outros filhos. Que a Maria Dill também é filha deles vem da árvore colaborativa do FamilySearch. As datas ainda vêm da árvore colaborativa."},
 {"id": "jules", "n": "Jules César Vuadens", "vivo": false, "p": ["jeanf", "catherineb"], "nasc": "24/01/1840", "fal": "21/09/1888", "local": "Vouvry, Suíça", "obs": "Fontes: lista de imigrantes da Associação Suíço-Valesana do Brasil e registros civis de outros filhos do casal. Os dias exatos vêm da árvore colaborativa. No Brasil virou \"Julio Vuaden\"."},
 {"id": "mariak", "n": "Maria Kummer Vuadens", "vivo": false, "p": ["wendelin", "annac"], "nasc": "07/10/1853", "fal": "1888", "local": "Cantão do Valais, Suíça", "obs": "Fontes: lista de imigrantes da Associação Suíço-Valesana do Brasil e registros civis de outros filhos do casal. O dia exato vem da árvore colaborativa."},
-{"id": "peterh", "n": "Peter Horn", "vivo": false, "p": [null, null], "nasc": "1841", "fal": "1931", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "marial", "n": "Maria Lenhardt Horn", "vivo": false, "p": [null, null], "nasc": "1851", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "hermann", "n": "Hermann Reinisch", "vivo": false, "p": [null, null], "nasc": "1864", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. Casamento em 1887 na atual República Tcheca, segundo a mesma árvore."},
-{"id": "annaeger", "n": "Anna Antonia Eger Reinisch", "vivo": false, "p": [null, null], "nasc": "1862", "fal": "1935", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "joaow", "n": "João Wolfart", "vivo": false, "p": [null, null], "nasc": "1859", "fal": "1934", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
-{"id": "elisabethm", "n": "Elisabetha Müller Wolfart", "vivo": false, "p": [null, null], "nasc": "1867", "fal": "1898", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
+{"id": "peterh", "n": "Peter Horn", "vivo": false, "p": [null, null], "nasc": "1841", "fal": "1931", "ded": "Falta o documento que cita a Elisabetha Horn", "obs": "O casal aparece em registros de outros filhos. Que a Elisabetha Horn também é filha deles vem da árvore colaborativa do FamilySearch. As datas ainda vêm da árvore colaborativa."},
+{"id": "marial", "n": "Maria Lenhardt Horn", "vivo": false, "p": [null, null], "nasc": "1851", "ded": "Falta o documento que cita a Elisabetha Horn", "obs": "O casal aparece em registros de outros filhos. Que a Elisabetha Horn também é filha deles vem da árvore colaborativa do FamilySearch. As datas ainda vêm da árvore colaborativa."},
+{"id": "hermann", "n": "Hermann Reinisch", "vivo": false, "p": [null, null], "nasc": "1864", "obs": "Fonte: o registro civil do casamento do filho Germano, em 24/05/1915 em Poço das Antas, cita os dois como pais: https://www.familysearch.org/ark:/61903/1:1:6YQ3-5DJD. As datas ainda vêm da árvore colaborativa."},
+{"id": "annaeger", "n": "Anna Antonia Eger Reinisch", "vivo": false, "p": [null, null], "nasc": "1862", "fal": "1935", "obs": "Fonte: o registro civil do casamento do filho Germano, em 24/05/1915 em Poço das Antas, cita os dois como pais: https://www.familysearch.org/ark:/61903/1:1:6YQ3-5DJD. As datas ainda vêm da árvore colaborativa."},
+{"id": "joaow", "n": "João Wolfart", "vivo": false, "p": [null, null], "nasc": "1859", "fal": "1934", "ded": "Falta o documento que cita a Maria Thereza", "obs": "O casal aparece em registros de outros filhos. Que a Maria Thereza também é filha deles vem da árvore colaborativa do FamilySearch. As datas ainda vêm da árvore colaborativa."},
+{"id": "elisabethm", "n": "Elisabetha Müller Wolfart", "vivo": false, "p": [null, null], "nasc": "1867", "fal": "1898", "ded": "Falta o documento que cita a Maria Thereza", "obs": "O casal aparece em registros de outros filhos. Que a Maria Thereza também é filha deles vem da árvore colaborativa do FamilySearch. As datas ainda vêm da árvore colaborativa."},
 {"id": "jeanf", "n": "Jean François Vuadens", "vivo": false, "p": [null, null], "nasc": "1799", "fal": "1874", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. Casamento em Vouvry, Suíça, em 07/05/1823, segundo a mesma árvore."},
 {"id": "catherineb", "n": "Catherine Bays Vuadens", "vivo": false, "p": [null, null], "nasc": "1802", "fal": "1871", "ded": "Só em árvore colaborativa", "obs": "Fonte: árvore colaborativa do FamilySearch, feita por usuários. Falta conferir o documento. "},
 {"id": "wendelin", "n": "Wendelin Kummer", "vivo": false, "p": [null, null], "nasc": "1821", "fal": "1905", "local": "Goppisberg, Suíça", "obs": "Fonte: lista de imigrantes da Associação Suíço-Valesana do Brasil. O ano da morte vem da árvore colaborativa."},
@@ -235,7 +264,36 @@ const BASE=[
 {"id": "bianca", "n": "Bianca Eduarda França", "vivo": true, "p": [null, null], "par": ["davi"], "rel": "namorada"},
 {"id": "levi", "n": "Levi Muller da Silva", "vivo": true, "p": [null, "daniela"]},
 {"id": "iara", "n": "Iara", "vivo": true, "p": [null, "daniela"], "ded": "Falta o sobrenome"},
-{"id": "helena_d", "n": "Helena", "vivo": true, "p": [null, "daniela"], "ded": "Falta o sobrenome"}
+{"id": "helena_d", "n": "Helena", "vivo": true, "p": [null, "daniela"], "ded": "Falta o sobrenome"},
+{"id": "m_jose", "n": "José Müller", "vivo": false, "p": ["cornelius", "sophia"], "nasc": "1862", "fal": "1931", "obs": "Fonte: registro civil de óbito, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:XSXL-8DTK"},
+{"id": "m_henrique", "n": "Henrique Müller", "vivo": false, "p": ["cornelius", "sophia"], "nasc": "1866", "obs": "Fonte: registro civil de casamento de 1891, com Anna Britz, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:D68G-FKT2"},
+{"id": "m_sofia", "n": "Maria Sofia Müller", "vivo": false, "p": ["cornelius", "sophia"], "nasc": "1874", "obs": "Fonte: registro civil de casamento de 1891, em Feliz, com Pedro Henz, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:D68G-KPT2"},
+{"id": "m_felippe", "n": "Felippe Müller", "vivo": false, "p": ["cornelius", "sophia"], "obs": "Fonte: registro da Igreja Católica de um filho dele com Maria Breitenbach, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:66G8-S9L3"},
+{"id": "m_nicolau", "n": "Nicolau Müller", "vivo": false, "p": ["cornelius", "sophia"], "obs": "Fonte: registro civil de um filho dele com Magdalena Thome, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6Z7P-LCY3"},
+{"id": "w_nicolau", "n": "Nicolau Weber", "vivo": false, "p": ["henriquew", "catharinaw"], "nasc": "14/05/1873", "obs": "Fonte: registro da Igreja Católica (batismo), consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:66YK-PGD3"},
+{"id": "w_maria", "n": "Maria Weber", "vivo": false, "p": ["henriquew", "catharinaw"], "nasc": "1876", "obs": "Fonte: registro civil de casamento de 1915, em São José do Hortêncio, com Guilherme Würzius, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:63HH-B2ZM"},
+{"id": "w_miguel", "n": "Miguel Weber", "vivo": false, "p": ["henriquew", "catharinaw"], "nasc": "1879", "obs": "Fonte: registro civil de casamento de 1905, em São José do Hortêncio, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:DS1V-K16Z"},
+{"id": "w_catharina", "n": "Catharina Weber", "vivo": false, "p": ["henriquew", "catharinaw"], "nasc": "1884", "obs": "Fonte: registro civil de casamento de 1908, em São José do Hortêncio, com Jorge Hub, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:DSBT-34W2"},
+{"id": "w_margarida", "n": "Margarida Weber", "vivo": false, "p": ["henriquew", "catharinaw"], "obs": "Fonte: registro da Igreja Católica de uma filha dela com Carlos Zang, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:66G8-CS59"},
+{"id": "d_joao", "n": "João Dill", "vivo": false, "p": ["adamd", "barbarak"], "obs": "Fonte: registro civil de casamento de 1879, em Ivoti, com Margarida Bohnenberger, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:HKZQ-89ZM"},
+{"id": "d_frederico", "n": "Frederico Dill", "vivo": false, "p": ["adamd", "barbarak"], "nasc": "1865", "obs": "Fonte: registro civil de casamento de 1906, em São José do Hortêncio, com Guilhermina Thereza Fey, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:DSY5-ZPZM"},
+{"id": "d_margarida", "n": "Margarida Dill", "vivo": false, "p": ["adamd", "barbarak"], "nasc": "1868", "fal": "10/12/1952", "obs": "Fonte: registro civil de óbito, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:65TV-52BK"},
+{"id": "d_jose", "n": "José Dill", "vivo": false, "p": ["adamd", "barbarak"], "nasc": "1877", "fal": "25/05/1898", "obs": "Fonte: registro civil de óbito, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6GD9-54LQ"},
+{"id": "d_regina", "n": "Regina Dill", "vivo": false, "p": ["adamd", "barbarak"], "obs": "Fonte: registro da Igreja Católica de uma filha dela, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:66GZ-8JY3"},
+{"id": "h_joao", "n": "João Horn", "vivo": false, "p": ["peterh", "marial"], "nasc": "1874", "obs": "Fonte: registro civil de casamento de 1903, com Maria Christina Gerhard, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:68C2-253L"},
+{"id": "h_margarida", "n": "Margarida Horn", "vivo": false, "p": ["peterh", "marial"], "nasc": "1880", "fal": "20/01/1963", "obs": "Fonte: registro civil de óbito em Salgado Filho, PR, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:62VF-JBHY"},
+{"id": "l_pedro", "n": "Pedro Ludwig", "vivo": false, "p": ["joaol", "helenaw"], "obs": "Fonte: registro civil de casamento de 1886, em São Sebastião do Caí, com Barbara Klein, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:XN5K-6WB"},
+{"id": "l_jacob", "n": "Jacob Ludwig", "vivo": false, "p": ["joaol", "helenaw"], "obs": "Fonte: registro civil de casamento de 1893, em São Sebastião do Caí, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:HKZ9-9S3Z"},
+{"id": "l_elisabeth", "n": "Elisabeth Ludwig", "vivo": false, "p": ["joaol", "helenaw"], "nasc": "07/05/1875", "obs": "Fonte: registro da Igreja Católica (batismo), consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:66YK-14NB"},
+{"id": "f_jorge", "n": "Jorge Wolfart", "vivo": false, "p": ["joaow", "elisabethm"], "nasc": "1888", "obs": "Fonte: registro civil de casamento de 1912, em Roca Sales, com Elisabetha Erpen, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6KZQ-37H1"},
+{"id": "f_leopoldo", "n": "Leopoldo Wolfart", "vivo": false, "p": ["joaow", "elisabethm"], "nasc": "1889", "obs": "Fonte: registro civil de casamento de 1912, em Roca Sales, com Idalina Junges, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6KZQ-37H7"},
+{"id": "f_emilio", "n": "Emilio Wolfart", "vivo": false, "p": ["joaow", "elisabethm"], "nasc": "1891", "obs": "Fonte: registro civil de casamento de 1914, em Poço das Antas, com Mathilde Ludwig, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6YHM-PYBT"},
+{"id": "f_pedro", "n": "Pedro Arnoldo Wolfart", "vivo": false, "p": ["joaow", "elisabethm"], "nasc": "1893", "obs": "Fonte: registro civil de casamento de 1915, em Montenegro, com Anna Kuhn, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:XSX5-PYDC"},
+{"id": "f_guilherme", "n": "Guilherme Wolfart", "vivo": false, "p": ["joaow", "elisabethm"], "nasc": "1897", "obs": "Fonte: registro civil de casamento de 1921, em Roca Sales, com Veronica Heiss, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6T4H-1XD6"},
+{"id": "r_emilia", "n": "Emilia Elisabetha Reinisch", "vivo": false, "p": ["hermann", "annaeger"], "nasc": "09/08/1895", "fal": "1971", "obs": "Fonte: registro civil de nascimento, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6ZW7-ZRWX"},
+{"id": "r_diamantina", "n": "Diamantina Reinisch", "vivo": false, "p": ["hermann", "annaeger"], "nasc": "21/08/1899", "obs": "Fonte: registro civil de nascimento, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6ZW7-ZRWJ"},
+{"id": "r_roberto", "n": "Roberto Reinisch", "vivo": false, "p": ["hermann", "annaeger"], "nasc": "09/06/1904", "obs": "Fonte: registro civil de nascimento, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6Z7C-YM4F"},
+{"id": "paulina", "n": "Paulina Weschenfelder Müller", "vivo": false, "p": [null, null], "par": ["pedrom"], "obs": "Fonte: registro civil de casamento de 08/12/1915, em Poço das Antas. Foi a segunda esposa do Pedro, consultado no índice do FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6Y99-NRM7"}
 ];
 /* t: 'sn' (sim ou não) ou 'tx'; campo: atualiza a pessoa; ok: ids cuja dedução o "sim" confirma */
 const PERGUNTAS=[
@@ -247,14 +305,16 @@ const PERGUNTAS=[
 {"id": "ceu64", "t": "tx", "q": "Quem da família foi para Céu Azul, em que ano e saindo de onde?", "m": "Em 1964 um grupo saiu de Piratuba para lá."}
 ];
 const PISTAS=[
+{"t": "Os pais do Pedro Müller apareceram no cartório", "g": "Registro de cartório", "x": "Pedro casou de novo em 1915, em Poço das Antas, com Paulina Weschenfelder. O registro cita os pais dele, Cornelio e Sophia Müller. Outros filhos do casal também apareceram: José, Henrique, Maria Sofia, Felippe e Nicolau.", "f": [["Casamento do Pedro", "https://www.familysearch.org/ark:/61903/1:1:6Y99-NRM7"], ["Óbito do José", "https://www.familysearch.org/ark:/61903/1:1:XSXL-8DTK"]]},
+{"t": "Mais famílias antigas nos registros", "g": "Casais confirmados, ligação direta a conferir em cinco", "x": "O casamento do Germano Reinisch Filho cita os pais dele. Os casais Weber e Winter, Dill e Kaiser, Horn e Lenhardt, Ludwig e Weber, e Wolfart e Müller aparecem em registros de outros filhos, muitos em São José do Hortêncio e Roca Sales. Falta achar o documento do filho que é o nosso antepassado.", "f": [["Casamento do Germano", "https://www.familysearch.org/ark:/61903/1:1:6YQ3-5DJD"], ["Casamento do Miguel Weber", "https://www.familysearch.org/ark:/61903/1:1:DS1V-K16Z"], ["Óbito da Margarida Dill", "https://www.familysearch.org/ark:/61903/1:1:65TV-52BK"]]},
 {"t": "A família da Iría veio da Suíça", "g": "Bem documentado, com um elo a conferir", "x": "Jules César Vuadens, de Vouvry, e Maria Kummer estão na lista de imigrantes suíços que chegaram ao Rio Grande do Sul em 1875-76. No Brasil o sobrenome virou Vuaden e depois Wuaden. O óbito do filho Emilio cita os pais só como Julio e Maria, então vale conferir a imagem do documento.", "f": [["Lista da Associação Suíço-Valesana", "https://www.asvb.com.br/media/cf723_.asvb.---todos-nomes-imigr.-suicos-para-o-site-da-asvb---17.10.2023.pdf"], ["Emilio no FamilySearch", "https://www.familysearch.org/pt/tree/person/details/GKZZ-4YR"]]},
 {"t": "José Arthur e Wilma casaram em Peritiba em 1934", "g": "Registro de cartório", "x": "O casamento foi em 14/06/1934. O registro traz os pais dos dois: Emilio e Elisabetha Horn, e Germano Reinisch Filho e Maria Thereza.", "f": [["Registro de casamento", "https://www.familysearch.org/ark:/61903/1:1:6NGY-B9L6"]]},
 {"t": "Stefano era Estevão Müller, de Poço das Antas", "g": "Registro de cartório e árvore colaborativa", "x": "Ele nasceu em 1901 em Poço das Antas (RS), a mesma cidade de onde saíram os primeiros colonos alemães de Peritiba. A árvore do FamilySearch lista 14 filhos, entre eles Francisco, casado com Iria Wuaden.", "f": [["Estevão no FamilySearch", "https://www.familysearch.org/pt/tree/person/details/G96V-VK1"], ["Óbito da Ana Maria Weber", "https://www.familysearch.org/ark:/61903/1:1:CV3D-VYMM"], ["IBGE: Peritiba", "https://cidades.ibge.gov.br/brasil/sc/peritiba/historico"]]},
-{"t": "Uma origem na atual República Tcheca", "g": "Só em árvore colaborativa", "x": "Hermann Reinisch e Anna Antonia Eger, avós da bisavó Wilma, teriam casado em 1887 na região que hoje é a República Tcheca. Falta conferir o documento.", "f": [["Germano no FamilySearch", "https://www.familysearch.org/pt/tree/person/details/GTNY-762"]]},
+{"t": "Uma origem na atual República Tcheca", "g": "Pais confirmados no cartório, origem só em árvore colaborativa", "x": "Hermann Reinisch e Anna Antonia Eger, avós da bisavó Wilma, teriam casado em 1887 na região que hoje é a República Tcheca. Falta conferir o documento.", "f": [["Germano no FamilySearch", "https://www.familysearch.org/pt/tree/person/details/GTNY-762"]]},
 {"t": "Famílias da região de Peritiba foram para Céu Azul em 1964", "g": "Pode explicar a ligação dos Muller com a cidade", "x": "Segundo o IBGE, em outubro de 1964 várias famílias de origem alemã saíram de Piratuba (SC) para Céu Azul (PR). A fonte não cita os Muller.", "f": [["IBGE: Céu Azul", "https://servicodados.ibge.gov.br/api/v1/biblioteca?aspas=3&codmun=410530"]]}
 ];
 /* ==== fim dos dados ==== */
-const RAIZ='davi',CH='familia-muller-v1';
+let RAIZ='davi',REF=null;const CH='familia-muller-v1';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let S={ed:{},ad:[],re:{}};
 try{const o=JSON.parse(localStorage.getItem(CH)||'{}');if(o&&typeof o==='object')S=Object.assign(S,o)}catch(e){}
@@ -281,22 +341,43 @@ function montar(){P={};const add=new Set(S.ad.map(a=>a.id));
   x.p=[0,1].map(k=>e.p&&e.p[k]&&(add.has(e.p[k])||!bp[k])?e.p[k]:bp[k]||null);x.par=[...(e.par||b.par||[])];P[b.id]=x}
  for(const x of Object.values(P)){x.p=x.p.map(q=>q&&P[q]&&q!==x.id?q:null);x.par=x.par.filter(q=>P[q]&&q!==x.id)}
  for(const q of PERGUNTAS)if(q.ok&&S.re[q.id]==='Sim')q.ok.forEach(i=>P[i]&&(P[i].ded=''));
- percorrer();ramo();REL={};for(const i in P)REL[i]=P[i].rel||parentesco(i)}
+ if(!P[RAIZ])RAIZ='davi';REF=P[S.eu]?S.eu:null;percorrer();ramo();REL={};for(const i in P)REL[i]=REF?parentesco(i):neutro(i)}
 const todos=()=>Object.values(P),filhos=id=>todos().filter(x=>x.p.includes(id));
 const casado=(a,b)=>P[a].par.includes(b)||P[b].par.includes(a);
 const conj=id=>{const s=new Set(P[id].par);for(const x of todos())if(x.par.includes(id))s.add(x.id);filhos(id).forEach(f=>f.p.forEach(q=>q&&q!==id&&s.add(q)));return[...s]};
 const irmaos=id=>{const p=P[id].p.filter(Boolean);return todos().filter(x=>x.id!==id&&x.p.some(q=>q&&p.includes(q)))};
 const prim=id=>P[id].n.split(/\s+/)[0];
-function percorrer(){GER={[RAIZ]:0};PRE={[RAIZ]:null};const f=[RAIZ];
- const vai=(i,de,g)=>{if(i&&!(i in GER)){GER[i]=g;PRE[i]=de;f.push(i)}};
- for(const i of f){P[i].p.forEach(q=>vai(q,i,GER[i]+1));filhos(i).forEach(x=>vai(x.id,i,GER[i]-1));conj(i).forEach(c=>casado(i,c)&&vai(c,i,GER[i]))}}
-const caminho=id=>{if(!(id in PRE))return[];const r=[];for(let i=id;i;i=PRE[i])r.unshift(i);return r};
-function ramo(){const c=LADO={},pr=P[RAIZ].p;const sobe=(i,s)=>{if(!i||c[i])return;c[i]=s;P[i].p.forEach(q=>sobe(q,s))};sobe(pr[0],'L');sobe(pr[1],'L');c[RAIZ]='E';
- const fila=Object.keys(c);for(const i of fila){for(const x of [...filhos(i).map(f=>f.id),...conj(i),...P[i].p.filter(Boolean)])if(!c[x]){c[x]=P[x].p.some(q=>q&&pr.includes(q))?'E':c[i];fila.push(x)}}
- for(const i in P)c[i]??='S'} // S: ainda sem ligação
+/* nome curto: usa dois nomes quando o primeiro se repete entre os descendentes do Francisco e da Iría e seus pares */
+const perto=i=>RAM[i]!=='F'&&RAM[i]!=='I';
+const curto=id=>perto(id)&&todos().some(x=>x.id!==id&&perto(x.id)&&prim(x.id)===prim(id))?P[id].n.split(/\s+/).filter(t=>!/^d[aeo]s?$/i.test(t)).slice(0,2).join(' '):prim(id);
+function andarDe(r){const G={[r]:0},A={[r]:null},f=[r];
+ const vai=(i,de,g)=>{if(i&&!(i in G)){G[i]=g;A[i]=de;f.push(i)}};
+ for(const i of f){P[i].p.forEach(q=>vai(q,i,G[i]+1));filhos(i).forEach(x=>vai(x.id,i,G[i]-1));conj(i).forEach(c=>casado(i,c)&&vai(c,i,G[i]))}
+ return[G,A]}
+let RG={},RP={},RL={},RAM={};
+/* GER conta a partir do Francisco e da Iría, que são sempre a geração 2; RG e RP são do ponto de vista de quem olha */
+function percorrer(){[GER,PRE]=andarDe(RAIZ);const d=2-GER.francisco;for(const i in GER)GER[i]+=d;[RG,RP]=andarDe(REF||'francisco')}
+const segue=(A,id)=>{if(!(id in A))return[];const r=[];for(let i=id;i;i=A[i])r.unshift(i);return r};
+const caminho=id=>segue(PRE,id),ligacao=id=>segue(RP,id);
+const descende=id=>{const s=new Set([id]);for(const i of s)filhos(i).forEach(f=>s.add(f.id));return s};
+function ramo(){LADO={};for(const i in P)LADO[i]=i===REF?'E':'L';
+ const espalha=(c,topo)=>{const f=Object.keys(c);for(const i of f)for(const x of [...filhos(i).map(a=>a.id),...conj(i),...P[i].p.filter(Boolean)])if(!c[x]&&!topo.has(x)){c[x]=c[i];f.push(x)}return c};
+ // lado paterno ou materno de quem olha
+ RL={};if(REF){const sobe=(i,l)=>{if(!i||RL[i])return;RL[i]=l;P[i].p.forEach(q=>sobe(q,l))};sobe(P[REF].p[0],'L');sobe(P[REF].p[1],'R');RL[REF]='E';espalha(RL,new Set())}
+ // ramo: cada filho do Francisco e da Iría, a família dele (F) ou a dela (I)
+ RAM={francisco:'fi',iria:'fi'};for(const k of filhos('francisco'))descende(k.id).forEach(i=>RAM[i]??=k.id);
+ const c={...RAM};P.francisco.p.forEach(q=>q&&(c[q]='F'));P.iria.p.forEach(q=>q&&(c[q]='I'));delete c.francisco;delete c.iria;
+ RAM=espalha(c,new Set(['francisco','iria']));RAM.francisco=RAM.iria='fi'}
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+/* sem ninguém escolhido em "quem é você", o parentesco é contado pelos pais ou pelo casamento */
+function neutro(id){const x=P[id],g=genero(id),s=(m,f)=>g==='f'?f:g==='m'?m:m+'(a)',pp=x.p.filter(Boolean);
+ if(pp.length)return s('filho','filha')+' de '+lista(pp.map(curto));
+ const c=conj(id).find(c=>casado(id,c));if(c)return x.rel?`${x.rel} de ${curto(c)}`:`${s('casado','casada')} com ${curto(c)}`;
+ const f=filhos(id);if(f.length)return(g==='f'?'mãe':'pai')+' de '+(f.length>3?`${curto(f[0].id)} e mais ${f.length-1}`:lista(f.map(a=>curto(a.id))));
+ return'ligação a confirmar'}
 /* o arquivo não guarda o sexo: vale primeiro a posição (pai ou mãe de alguém), depois o primeiro nome */
 const NOMES_F='valmir janice solange iris ines agnes ruth raquel isabel mabel carmen beatriz ingrid elisabeth elizabeth margareth edith judith gertrud gertrudes hedwig helen karen ellen miriam nair zair ester esther lourdes marli marlei sueli noeli roseli neli ivani irani traudi heidi rosemeri marlis doris lilian vivian suellen evelyn yasmin iracy nelly leni irmgard hildegard erika mercedes dolores'.split(' ');
-const NOMES_M='roque silvestre jose andre rene luca juca joshua noa jorge felipe filipe henrique vicente alexandre guilherme dante duarte jaime josue enrique philippe wilhelm heinrich friedrich ulrich erich kurt ernst august helmut robert herbert norbert egbert albert gilbert hubert adalbert lambert david arnold leopold reinhold berthold harald gerald ronald donald bernard bernhard eduard gerhard richard leonard hendrik erik patrick isaac jacob jakob josef joseph rudolf adolf alfred manfred gottfried siegfried luiz diniz fritz franz moritz george'.split(' ');
+const NOMES_M='roque silvestre jose andre rene luca juca joshua noa jorge felipe felippe filipe henrique vicente alexandre guilherme dante duarte jaime josue enrique philippe wilhelm heinrich friedrich ulrich erich kurt ernst august helmut robert herbert norbert egbert albert gilbert hubert adalbert lambert david arnold leopold reinhold berthold harald gerald ronald donald bernard bernhard eduard gerhard richard leonard hendrik erik patrick isaac jacob jakob josef joseph rudolf adolf alfred manfred gottfried siegfried luiz diniz fritz franz moritz george'.split(' ');
 function genero(id){for(const x of todos()){if(x.p[0]===id)return'm';if(x.p[1]===id)return'f'}
  const n=prim(id).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  if(NOMES_M.includes(n))return'm';if(NOMES_F.includes(n))return'f';
@@ -305,11 +386,11 @@ function genero(id){for(const x of todos()){if(x.p[0]===id)return'm';if(x.p[1]==
 const linhagem=id=>{const m=new Map([[id,0]]),f=[id];for(const i of f)for(const q of P[i].p)if(q&&!m.has(q)){m.set(q,m.get(i)+1);f.push(q)}return m};
 const AVO=['','','avô','bisavô','trisavô','tetravô','pentavô','hexavô','heptavô'];
 function parentesco(id){
- if(id===RAIZ)return'ponto de partida';
+ if(id===REF)return'você';
  const g=genero(id),s=(m,f,n)=>g==='f'?f:g==='m'?m:n||m+'(a)',fem=t=>t.replace(/ô/g,'ó');
  const avo=a=>{const t=AVO[a]||`${a-1}º avô`;return s(t,fem(t).replace('º','ª'),t)};
- const D=linhagem(RAIZ),X=linhagem(id);let m=null;for(const [i,a] of D)if(X.has(i)){const b=X.get(i);if(!m||a+b<m.a+m.b)m={i,a,b}}
- const pr=P[RAIZ].p,nl=()=>{const l=LADO[id];return l==='L'?s(' paterno',' paterna',' por parte de pai'):l==='R'?s(' materno',' materna',' por parte de mãe'):''};
+ const D=linhagem(REF),X=linhagem(id);let m=null;for(const [i,a] of D)if(X.has(i)){const b=X.get(i);if(!m||a+b<m.a+m.b)m={i,a,b}}
+ const pr=P[REF].p,nl=()=>{const l=RL[id];return l==='L'?s(' paterno',' paterna',' por parte de pai'):l==='R'?s(' materno',' materna',' por parte de mãe'):''};
  if(m){const {a,b}=m;
   if(!b)return a===1?s('pai','mãe'):avo(a)+nl();
   if(!a)return b===1?s('filho','filha'):b===2?s('neto','neta'):b===3?s('bisneto','bisneta'):s('descendente','descendente','descendente');
@@ -319,17 +400,18 @@ function parentesco(id){
   if(a===1)return s('sobrinho','sobrinha')+(b===2?'':b===3?s('-neto','-neta','-neto(a)'):b===4?s('-bisneto','-bisneta','-bisneto(a)'):' distante');
   if(a===2&&b===2)return s('primo','prima')+nl();
   if(a===b)return`${s('primo','prima')} de ${a-1}º grau`;
-  if(a===3&&b===2)return`${s('primo','prima')} ${LADO[id]==='R'?'da mãe do Davi':'do pai do Davi'}`;
-  if(a===2)return s('filho','filha')+' de '+(b===3?'primo(a)':'primo(a) distante');
+  if(a===3&&b===2)return`${s('primo','prima')} ${RL[id]==='R'?'da sua mãe':'do seu pai'}`;
+  if(a===2){const q=b===3&&P[id].p.find(q=>q&&linhagem(q).has(m.i));return s('filho','filha')+(q?(genero(q)==='f'?' da sua prima ':genero(q)==='m'?' do seu primo ':' de ')+curto(q):' de primo(a) distante')}
   return s('primo','prima')+' distante'+nl()}
- const de=PRE[id];if(!de)return'parentesco a confirmar';
- const d=PRE[id]&&D.get(de),cas=GER[de]===GER[id];
- if(cas){if(de===RAIZ)return s('marido','esposa','cônjuge');if(d===1)return s('padrasto','madrasta','padrasto ou madrasta');
-  const p1=P[de].p;if(p1.some(q=>q&&pr.includes(q)))return s('cunhado','cunhada');if(p1.includes(RAIZ))return s('genro','nora','genro ou nora');
-  return`${s('marido','esposa','cônjuge')} de ${prim(de)}`}
- return`${GER[id]>GER[de]?s('pai','mãe'):s('filho','filha')} de ${prim(de)}`}
-const NG={0:'Geração do Davi',1:'Pais e tios','-1':'Filhos e sobrinhos','-2':'Netos e sobrinhos-netos'};
-const nomeGer=g=>NG[g]||(g>1?(AVO[g]?AVO[g][0].toUpperCase()+AVO[g].slice(1).replace('ô','ós'):`${g-1}ºs avós`):`${-g} gerações abaixo`);
+ const de=RP[id];if(!de)return'parentesco a confirmar';
+ const d=RP[id]&&D.get(de),cas=RG[de]===RG[id];
+ if(cas){const par=P[id].rel||(P[de].rel?s('namorado','namorada'):s('marido','esposa','cônjuge'));if(de===REF)return par;if(d===1)return s('padrasto','madrasta','padrasto ou madrasta');
+  const p1=P[de].p;if(p1.some(q=>q&&pr.includes(q)))return s('cunhado','cunhada');if(p1.includes(REF))return s('genro','nora','genro ou nora');
+  return`${par} de ${curto(de)}`}
+ return`${RG[id]>RG[de]?s('pai','mãe'):s('filho','filha')} de ${curto(de)}`}
+const NG={6:'Trisavós do casal',5:'Bisavós do casal',4:'Avós do casal',3:'Pais do casal',2:'Francisco e Iría',1:'Filhos',0:'Netos','-1':'Bisnetos','-2':'Trinetos'};
+const NV={4:'Trisavós',3:'Bisavós',2:'Avós',1:'Pais e tios',0:'Sua geração','-1':'Filhos e sobrinhos','-2':'Netos'};
+const nomeGer=g=>{if(REF&&REF in GER){const d=g-GER[REF];return NV[d]||(d>4?`${d-1}ºs avós`:`${-d} gerações abaixo`)}return NG[g]||(g>6?`${g-3}ºs avós do casal`:`${2-g} gerações abaixo`)};
 const datas=x=>{const v=x.vivo===false||x.fal;return x.nasc&&x.fal?`${x.nasc} – ${x.fal}`:x.nasc?(v?`nasceu em ${x.nasc}`:x.nasc):x.fal?`faleceu em ${x.fal}`:''};
 const ano=t=>{const m=/\d{4}/.exec(t||'');return m?(/aprox/i.test(t)?'aprox. ':'')+m[0]:t||''};
 const anos=x=>datas({...x,nasc:ano(x.nasc),fal:ano(x.fal)}).replace('nasceu em','n.').replace('faleceu em','f.');
@@ -338,18 +420,21 @@ const partiu=x=>x.vivo===false||(x.vivo==null&&!!x.fal);
 /* ==== posições: uma coluna por geração, pai em cima e mãe embaixo ==== */
 let W=196,G1=14,G2=27,GV=52,resumo=false; // resumo: só os nomes, para a família caber na tela
 let filtro='';
-function visiveis(){const pr=P[RAIZ].p;return new Set(Object.keys(P).filter(i=>{if(!filtro||i===RAIZ)return true;if(LADO[i]!=='E')return LADO[i]===filtro;
- const p=P[i].p;return p.includes(RAIZ)||!p.some(q=>q&&pr.includes(q))||p.includes(pr[filtro==='L'?0:1])}))}
+const RAMOS=()=>[['','Todos'],['desc','Francisco e Iría'],...filhos('francisco').map(f=>[f.id,f.n.replace(/ (Francisco|José|Maria)? ?Muller$/,'')]),['F','Antepassados do Francisco'],['I','Antepassados da Iría']];
+function visiveis(){const casa=i=>i==='francisco'||i==='iria',k=filtro;
+ return new Set(Object.keys(P).filter(i=>!k||(k==='F'?RAM[i]==='F'||i==='francisco':k==='I'?RAM[i]==='I'||i==='iria':casa(i)||(k==='desc'?RAM[i]!=='F'&&RAM[i]!=='I':RAM[i]===k))))}
+const raizDe=k=>k==='F'?'francisco':k==='I'?'iria':P[k]?filhos(k)[0]?.id||k:'davi';
+function porRamo(k){filtro=k;RAIZ=raizDe(k);montar();if(sel&&!visiveis().has(sel))sel=null;modo='ver';botoesLado();desenhar();geracoes();painel()}
 /* famílias grandes: quatro ou mais irmãos de um avô, bisavô... viram um cartão que abre e fecha */
 const abertos=new Set(),GR={};
 function agrupar(ids){for(const k in GR)delete GR[k];const dir=linhagem(RAIZ);
- for(const [i,a] of dir){if(a<2||!ids.has(i))continue;const m=irmaos(i).map(x=>x.id).filter(j=>ids.has(j)&&!dir.has(j)&&!Object.values(GR).some(g=>g.m.includes(j)));if(m.length<4)continue;
+ for(const [i,a] of dir){if(GER[i]<2||!ids.has(i))continue;const m=irmaos(i).map(x=>x.id).filter(j=>ids.has(j)&&!dir.has(j)&&!Object.values(GR).some(g=>g.m.includes(j)));if(m.length<4)continue;
   GR['g:'+i]={de:i,m};if(abertos.has(i))continue;
   const f=[...m];for(const j of f){if(!ids.has(j)||dir.has(j))continue;ids.delete(j);filhos(j).forEach(x=>f.push(x.id));conj(j).forEach(c=>GER[c]===GER[j]&&!P[c].p.some(q=>ids.has(q))&&f.push(c))}}}
 function abrirGrupo(id){for(const k in GR){const g=GR[k];if(!abertos.has(g.de)&&(g.m.includes(id)||caminho(id).some(i=>g.m.includes(i)))){abertos.add(g.de);desenhar();return}}}
 function cartaoGrupo(k){const g=GR[k],ab=abertos.has(g.de),nm=g.m.map(prim);
  return el('button',{className:`c grupo ${LADO[g.de]}`,type:'button','aria-expanded':String(ab),onclick:()=>{const p=pos[k],vx=tx+p.x*z,vy=ty+p.y*z;ab?abertos.delete(g.de):abertos.add(g.de);mexeu=true;desenhar();tx=vx-pos[k].x*z;ty=vy-pos[k].y*z;aplicar();$$('.grupo').find(c=>c.dataset.id===k)?.focus({preventScroll:true})}},
-  el('span',{className:'nm'},`${ab?'−':'+'} ${g.m.length} irmãos de ${prim(g.de)}`),el('span',{className:'sb'},ab?'Recolher':nm.slice(0,3).join(', ')+' e mais '+(nm.length-3)))}
+  el('span',{className:'nm'},`${ab?'−':'+'} ${g.m.length} irmãos de ${curto(g.de)}`),el('span',{className:'sb'},ab?'Recolher':nm.slice(0,3).join(', ')+' e mais '+(nm.length-3)))}
 function dispor(ids,alt){
  const vis=new Set(),dir=new Set([...linhagem(RAIZ).keys()].filter(i=>i!==RAIZ)),ger=i=>GR[i]?GER[GR[i].de]:GER[i]??0;
  const livre=i=>i&&ids.has(i)&&!vis.has(i)&&!dir.has(i);
@@ -431,14 +516,14 @@ function fios(){
   us.forEach((u,k)=>{u.fx=0;for(let j=0;j<k;j++)if(us[j].a<u.b+6&&u.a<us[j].b+6)u.fx=Math.max(u.fx,us[j].fx+1);mx=Math.max(mx,u.fx)});
   const base=ROWY[g]!=null?ROWY[g]-GV/2:(ROWY[g+1]??0)+(ROWH[g+1]??0)+GV/2,passo=Math.min(11,(GV-12)/Math.max(mx,1));
   us.forEach(u=>u.y=base+(u.fx-mx/2)*passo)}
- const s=sv('svg',{class:'fios',width:TW,height:TH,'aria-hidden':'true'}),lado=u=>{const l=new Set(u.q.map(i=>LADO[i]));return l.has('L')&&l.has('R')||l.has('E')?'E':[...l][0]};
+ const s=sv('svg',{class:'fios',width:TW,height:TH,'aria-hidden':'true'}),lado=()=>'L';
  for(const u of uni){if(u.lado){s.append(sv('path',{d:u.d,class:lado(u),style:'fill:none;stroke:var(--l);stroke-width:2.4'}));continue}const r=Math.min(9,(u.b-u.a)/2);let d=u.b-u.a>1?`M${u.a+r} ${u.y}H${u.b-r}`:'';
   const ponta=(x,y)=>{const dy=y<u.y?-1:1;d+=`M${x} ${y}`+(r<1?`V${u.y}`:x<=u.a?`V${u.y+dy*r}Q${x} ${u.y} ${x+r} ${u.y}`:x>=u.b?`V${u.y+dy*r}Q${x} ${u.y} ${x-r} ${u.y}`:`V${u.y}`)};
   u.q.forEach(i=>ponta(u.sx[i],pos[i].y+pos[i].h/2));u.f.forEach(i=>ponta(u.sx[i],pos[i].y-pos[i].h/2));
   s.append(sv('path',{d,class:lado(u),style:'fill:none;stroke:var(--l);stroke-width:2.4;stroke-linecap:round'}))}
  s.append(sv('path',{id:'trilha',style:'fill:none;stroke:var(--tx);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round'}));
  $('#mundo').prepend(s)}
-function marcar(){const cam=sel?caminho(sel):[];
+function marcar(){const cam=sel?ligacao(sel):[];
  $$('#mundo .c').forEach(c=>{c.classList.toggle('sel',c.dataset.id===sel);c.classList.toggle('trilha',c.dataset.id!==sel&&cam.includes(c.dataset.id));GR[c.dataset.id]||c.setAttribute('aria-pressed',c.dataset.id===sel)});
  $$('.ln').forEach(c=>c.classList.toggle('sel',c.dataset.id===sel));
  let d='';for(let k=1;k<cam.length;k++){const [a,b]=[cam[k-1],cam[k]];if(!pos[a]||!pos[b])continue;const mesma=pos[a].g===pos[b].g,[f,q]=pos[a].g<pos[b].g?[a,b]:[b,a];
@@ -447,9 +532,9 @@ function marcar(){const cam=sel?caminho(sel):[];
  $('#trilha')?.setAttribute('d',d)}
 
 /* ==== andar e zoom ==== */
-const V=$('#tela');let z=1,tx=0,ty=0,mexeu=false,semAnim=false;const ZMIN=.18,ZMAX=2,TOPO=8,ESQ=112;
+const V=$('#tela');let z=1,tx=0,ty=0,mexeu=false,semAnim=false;const ZMIN=.18,ZMAX=2,TOPO=8;let ESQ=112;
 const estreito=()=>matchMedia('(max-width:760px)').matches;
-function livreTela(){let h=V.clientHeight;const p=$('#painel');if(!p.hidden&&estreito())h=Math.max(TOPO+120,p.getBoundingClientRect().top-V.getBoundingClientRect().top);return{w:V.clientWidth,h}}
+function livreTela(){ESQ=estreito()?78:112;let h=V.clientHeight;const p=$('#painel');if(!p.hidden&&estreito())h=Math.max(TOPO+120,p.getBoundingClientRect().top-V.getBoundingClientRect().top);return{w:V.clientWidth,h}}
 function aplicar(suave){const {w,h}=livreTela(),m=90;tx=Math.min(w-m,Math.max(ESQ+m-TW*z,tx));ty=Math.min(h-m/2,Math.max(TOPO+m/2-TH*z,ty));
  const M=$('#mundo');M.classList.toggle('suave',!!suave&&!semAnim);if(suave)semAnim=false;M.classList.toggle('longe',!resumo&&z<.72);M.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;V.style.backgroundPosition=`${tx}px ${ty}px`;
  $('#leg').hidden=!resumo;$('#ajustar').textContent=tudoVisivel()?'Ver de perto':'Ver tudo';
@@ -462,19 +547,29 @@ function zoomEm(f,x=V.clientWidth/2,y=livreTela().h/2,suave){
 const pe=()=>$('#dica').hidden?38:66;
 const cabe=()=>{const {w,h}=livreTela();return Math.min((w-ESQ-32)/TW,(h-TOPO-pe()-12)/TH)};
 function porModo(v){if(resumo!==v){resumo=v;desenhar();semAnim=true}}
-const tudoVisivel=()=>{const {w,h}=livreTela();return resumo&&tx>=ESQ-1&&tx+TW*z<=w+1&&(estreito()||ty>=TOPO-1&&ty+TH*z<=h+1)};
+const tudoVisivel=()=>{const {w,h}=livreTela();if(resumo&&estreito())return true;return resumo&&tx>=ESQ-1&&tx+TW*z<=w+1&&(estreito()||ty>=TOPO-1&&ty+TH*z<=h+1)};
 function verTudo(suave){porModo(true);const {w,h}=livreTela();
  // no celular cabe de lado a lado, e o resto se ve arrastando: reduzir ate a altura deixaria os nomes ilegiveis
- if(estreito()){z=Math.max(ZMIN,Math.min(1,(w-ESQ-16)/TW));tx=ESQ+(w-ESQ-TW*z)/2;ty=TH*z<h-80?TOPO+(h-TOPO-TH*z)/2:h-70-pos[RAIZ].y*z;return aplicar(suave)}
+ if(estreito()){z=Math.max(.55,Math.min(1,(w-ESQ-16)/TW));const m=alvo();tx=TW*z<=w-ESQ?ESQ+(w-ESQ-TW*z)/2:(w+ESQ)/2-m.x*z;ty=TH*z<=h-66-TOPO?TOPO+(h-66-TOPO-TH*z)/2:h*.45-m.y*z;return aplicar(suave)}
  z=Math.max(ZMIN,Math.min(1.15,cabe()));tx=ESQ+(w-ESQ-TW*z)/2;ty=TOPO+(h-TOPO-pe()-TH*z)/2;aplicar(suave)}
-function paraVoce(suave){porModo(false);const {w,h}=livreTela(),p=pos[RAIZ];z=estreito()?.86:.92;tx=(w+ESQ)/2-(p.x+W/2)*z;ty=h-(estreito()?270:215)-p.y*z;aplicar(suave)}
-const inicio=()=>{if(!V.clientWidth)return;verTudo();if(z<.66||estreito())paraVoce()};
+/* quem precisa aparecer primeiro: o casal, ou a pessoa com os pais dela */
+function alvo(){const i=REF&&pos[REF]?REF:filtro==='F'?'francisco':filtro==='I'?'iria':null;
+ let q=(i?[i,...P[i].p]:['francisco','iria']).filter(a=>a&&pos[a]);if(!q.length)q=[pos[RAIZ]?RAIZ:Object.keys(pos)[0]];
+ // nos antepassados começa por um dos pais; quem ficaria longe demais para caber junto sai do enquadramento
+ if(!REF&&i&&q.length>1)q.push(q.shift());
+ const cabeX=(livreTela().w-ESQ-12)/(estreito()?.6:.92);q=q.reduce((a,b)=>{const t=[...a,b].map(k=>pos[k].x);return Math.max(...t)-Math.min(...t)+W<=cabeX?[...a,b]:a},[]);if(!q.length)q=[Object.keys(pos)[0]];
+ const xs=q.map(a=>pos[a].x+W/2),ys=q.map(a=>pos[a].y),lx=Math.max(...xs)-Math.min(...xs)+W;
+ return{x:(Math.max(...xs)+Math.min(...xs))/2,y:(Math.max(...ys)+Math.min(...ys))/2,lx,k:i?.5:.3}}
+function paraVoce(suave){porModo(false);const {w,h}=livreTela(),m=alvo();z=estreito()?Math.max(.6,Math.min(.86,(w-ESQ-12)/m.lx)):.92;tx=(w+ESQ)/2-m.x*z;ty=h*m.k-m.y*z;aplicar(suave)}
+const inicio=()=>{if(!V.clientWidth)return;porModo(false);const c=cabe();
+ if(c>=.62){const {w,h}=livreTela();z=Math.min(1,c);tx=ESQ+(w-ESQ-TW*z)/2;ty=TOPO+(h-TOPO-pe()-TH*z)/2;return aplicar()}
+ verTudo();if(z<.66||estreito())paraVoce()};
 function mostrar(id,centro){const p=pos[id];if(!p||!V.clientWidth)return;if(centro&&z<.8)z=.9;const {w,h}=livreTela(),x=tx+p.x*z,y=ty+(p.y-p.h/2)*z,lw=W*z,lh=p.h*z;
  if(centro||x<ESQ+8||x+lw>w-8)tx=Math.max(ESQ+12,(w+ESQ-lw)/2)-p.x*z;if(centro||y<TOPO+8||y+lh>h-8)ty=(TOPO+h)/2-p.y*z;aplicar(true)}
 const dedos=new Map();let arrastou=false,ini=null;
 V.addEventListener('pointerdown',e=>{if(e.button)return;if(!dedos.size){arrastou=false;ini={x:e.clientX,y:e.clientY}}dedos.set(e.pointerId,{x:e.clientX,y:e.clientY})});
 V.addEventListener('pointermove',e=>{const a=dedos.get(e.pointerId);if(!a)return;const n={x:e.clientX,y:e.clientY};
- if(dedos.size===1){if(!arrastou&&Math.hypot(n.x-ini.x,n.y-ini.y)<7)return;if(!arrastou){arrastou=true;V.classList.add('pega');try{V.setPointerCapture(e.pointerId)}catch(_){}}
+ if(dedos.size===1){if(!arrastou&&Math.hypot(n.x-ini.x,n.y-ini.y)<7)return;if(!arrastou){arrastou=true;$('#dica').hidden=true;V.classList.add('pega');try{V.setPointerCapture(e.pointerId)}catch(_){}}
   tx+=n.x-a.x;ty+=n.y-a.y;mexeu=true;aplicar()}
  else if(dedos.size===2){arrastou=true;const o=[...dedos].find(([k])=>k!==e.pointerId)[1],r=V.getBoundingClientRect(),d0=Math.hypot(a.x-o.x,a.y-o.y)||1,d1=Math.hypot(n.x-o.x,n.y-o.y)||1;
   tx+=(n.x-a.x)/2;ty+=(n.y-a.y)/2;zoomEm(d1/d0,(n.x+o.x)/2-r.left,(n.y+o.y)/2-r.top)}
@@ -491,10 +586,10 @@ $('#ajustar').onclick=()=>{if(!tudoVisivel()){mexeu=false;return verTudo(true)}m
 
 /* ==== lista por geração ==== */
 function geracoes(){const ids=visiveis(),gs=[...new Set([...ids].map(i=>GER[i]??'x'))].sort((a,b)=>a==='x'?1:b==='x'?-1:a-b);
- $('#v-ger').replaceChildren(...gs.map(g=>{const t=[...ids].filter(i=>(GER[i]??'x')===g);
-  const nomes=g===0?{E:'Davi e irmãos',S:'Família',L:'Lado do pai',R:'Lado da mãe'}:{E:g<0?'Do Davi e dos irmãos':'Família',S:'Falta ligar',L:'Lado do pai',R:'Lado da mãe'};
-  return el('section',{className:'ger'},el('div',{},el('h2',{},g==='x'?'Sem ligação ainda':nomeGer(g)),el('p',{},t.length===1?'1 pessoa':t.length+' pessoas')),
-   el('div',{className:'lados'},['E','L','R','S'].map(l=>{const q=t.filter(i=>LADO[i]===l);return q.length?el('div',{className:l},el('h3',{},nomes[l]),q.sort((a,b)=>(b===RAIZ)-(a===RAIZ)||(pos[a]?.x??0)-(pos[b]?.x??0)).map(linha)):null})))}));marcar()}
+ const nome=k=>k==='F'?'Família do Francisco':k==='I'?'Família da Iría':k==='fi'?'O casal':P[k]?`Ramo: ${P[k].n}`:'Falta ligar';
+ $('#v-ger').replaceChildren(...gs.map(g=>{const t=[...ids].filter(i=>(GER[i]??'x')===g),ks=[...new Set(t.map(i=>RAM[i]))].sort((a,b)=>(b==='fi')-(a==='fi'));
+  return el('section',{className:'ger'},el('div',{},el('h2',{},g==='x'?'Sem ligação ainda':g===2&&!REF?'Francisco, Iría e irmãos':nomeGer(g)),el('p',{},(t.length===1?'1 pessoa':t.length+' pessoas'))),
+   el('div',{className:'lados'},ks.map(k=>el('div',{className:'L'},el('h3',{},nome(k)),t.filter(i=>RAM[i]===k).sort((a,b)=>(pos[a]?.x??0)-(pos[b]?.x??0)).map(linha)))))}));marcar()}
 function linha(i){const x=P[i],f=[!x.nasc&&'nascimento',!x.local&&'cidade',x.vivo===false&&!x.fal&&'falecimento'].filter(Boolean);
  const b=el('button',{className:`ln ${LADO[i]}${x.ded?' duv':''}`,type:'button',onclick:()=>escolher(i)},el('b',{},x.n),el('small',{className:'sb'},REL[i]),
   [datas(x),x.local].some(Boolean)?el('small',{},[datas(x),x.local].filter(Boolean).join(' · ')):null,partiu(x)?el('small',{},el('span',{className:'mem'},flor(),'em memória')):null,
@@ -506,21 +601,22 @@ const dlg=$('#dlg');
 const confirmar=(t,sim)=>new Promise(r=>{const fim=v=>{dlg.onclose=null;if(dlg.open)dlg.close();r(v)};dlg.replaceChildren(el('p',{},t),el('div',{className:'fila'},el('button',{className:'p',onclick:()=>fim(true)},sim),el('button',{onclick:()=>fim(false)},'Cancelar')));dlg.onclose=()=>fim(false);dlg.showModal()});
 const podeSair=async()=>!sujo||await confirmar('Você ainda não salvou o que digitou. Sair mesmo assim?','Sair sem salvar');
 async function escolher(id,centro){if(!P[id]||!await podeSair())return;
- if(filtro&&!visiveis().has(id)){filtro='';botoesLado();desenhar();geracoes()}
- abrirGrupo(id);sel=id;modo='ver';sujo=false;volta=id;$('#dica').hidden=true;painel();marcar();mostrar(id,centro);$('#painel h2')?.focus({preventScroll:true})}
-async function fechar(){if(!await podeSair())return;sujo=false;sel=null;modo='ver';painel();marcar();aplicar();
- const l=vista==='ger'?'.ln':'.c';$$(l).find(c=>c.dataset.id===volta)?.focus({preventScroll:true})}
+ if(vista==='exp'&&foco1!==id)focar(id);
+ if(filtro&&!visiveis().has(id))porRamo(ramoCom(id));
+ abrirGrupo(id);sel=id;modo='ver';sujo=false;volta=id;$('#dica').hidden=true;painel();marcar();mostrar(id,centro);if(!history.state?.painel)history.pushState({painel:1},'');$('#painel h2')?.focus({preventScroll:true})}
+async function fechar(){if(!await podeSair())return;sujo=false;sel=null;if(history.state?.painel)history.back();modo='ver';painel();marcar();aplicar();
+ const l=vista==='ger'?'.ln':vista==='exp'?'.fx':'.c';$$(l).find(c=>c.dataset.id===volta)?.focus({preventScroll:true})}
 const muda=(m,foco)=>{modo=m;sujo=false;painel();$('#painel').scrollTop=0;$(foco||'#painel h2')?.focus({preventScroll:true})};
 const pessoa=(i,r)=>el('button',{type:'button',className:'pes '+LADO[i],onclick:()=>escolher(i,true)},P[i].n,el('small',{},r));
 function painel(){const A=$('#painel');A.hidden=!sel||!P[sel];if(A.hidden){sel=null;return}const id=sel,x=P[id];A.className=LADO[id]+(modo==='ver'?'':' alto');A.replaceChildren();
- A.append(el('p',{className:'rel'},id===RAIZ?'Ponto de partida':REL[id][0].toUpperCase()+REL[id].slice(1)),el('h2',{tabIndex:-1},x.n),el('button',{id:'fechar','aria-label':'Fechar',type:'button',onclick:fechar},'×'));
+ A.append(el('p',{className:'rel'},REL[id][0].toUpperCase()+REL[id].slice(1)),el('h2',{tabIndex:-1},x.n),el('button',{id:'fechar','aria-label':'Fechar',type:'button',onclick:fechar},'×'));
  if(modo==='editar')return A.append(formEditar(id));if(modo!=='ver')return A.append(formNovo(id,modo));
  if(partiu(x))A.append(el('p',{className:'mem'},flor(),'em memória'));
  if(x.ded)A.append(el('div',{className:'duvb'},el('b',{},'A confirmar'),x.ded));
  const dd=v=>el('dd',{className:v?'':'nada'},v||'falta saber'),dt=t=>el('dt',{},t);
- A.append(el('dl',{},dt('Nascimento'),dd(x.nasc),partiu(x)?[dt('Falecimento'),dd(x.fal)]:x.vivo==null?[dt('Vivo ou falecido'),dd('')]:[],dt('Cidade de origem'),dd(x.local)),x.obs?el('div',{className:'obs'},el('h3',{},'Observações e fontes'),el('p',{},x.obs)):'',
+ A.append(el('dl',{},dt('Nascimento'),dd(x.nasc),partiu(x)?[dt('Falecimento'),dd(x.fal)]:x.vivo==null?[dt('Vivo ou falecido'),dd('')]:[],dt('Cidade de origem'),dd(x.local)),x.obs?el('div',{className:'obs'},el('h3',{},'Observações e fontes'),el('p',{},...x.obs.split(/(https:\/\/[^\s]+?)(?=\.?(?:\s|$))/).map((t,k)=>k%2?el('a',{href:t,target:'_blank',rel:'noopener noreferrer'},'ver registro'):t))):'',
   el('button',{type:'button',className:'p',onclick:()=>muda('editar','#painel input')},'Corrigir dados'));
- const cam=caminho(id);if(cam.length>2)A.append(el('h3',{},'O caminho até o Davi'),el('div',{className:'cam'},cam.flatMap((i,k)=>[k?el('span',{'aria-hidden':'true'},'›'):null,el('button',{type:'button',className:LADO[i],title:P[i].n,onclick:()=>escolher(i,true)},prim(i))])));
+ const cam=ligacao(id);if(cam.length>2)A.append(el('h3',{},REF?'O caminho até você':'Ligação com o Francisco'),el('div',{className:'cam'},cam.flatMap((i,k)=>[k?el('span',{'aria-hidden':'true'},'›'):null,el('button',{type:'button',className:LADO[i],title:P[i].n,onclick:()=>escolher(i,true)},curto(i))])));
  const mais=(t,m,c='')=>el('button',{type:'button',className:'mais '+c,onclick:()=>muda(m,'#painel input')},t);
  A.append(el('h3',{},'Pais'),...[0,1].map(k=>x.p[k]?pessoa(x.p[k],k?'mãe':'pai'):mais(k?'+ Adicionar mãe':'+ Adicionar pai',k?'mae':'pai','pes')));
  const ir=irmaos(id);if(ir.length)A.append(el('h3',{},'Irmãos'),...ir.map(i=>{const c=i.p.filter(q=>q&&x.p.includes(q)),um=c.length===1&&x.p.filter(Boolean).length===2;return pessoa(i.id,um?`por parte de ${c[0]===x.p[0]?'pai':'mãe'}`:REL[i.id])}));
@@ -555,7 +651,7 @@ const lim=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let
 function buscar(){const t=lim($('#nome').value.trim()),u=$('#achados'),ps=t.split(/\s+/);const r=t?todos().filter(x=>ps.every(p=>lim(x.n+' '+REL[x.id]).includes(p))).sort((a,b)=>lim(b.n).startsWith(t)-lim(a.n).startsWith(t)):[];foco=Math.max(0,Math.min(foco,r.length-1));
  u.hidden=!t;$('#nome').setAttribute('aria-expanded',!!t);u.replaceChildren(...(r.length?r.map((x,k)=>el('li',{id:'ac'+k,role:'option','aria-selected':String(k===foco),onpointerdown:e=>{e.preventDefault();pegar(x.id)}},x.n,el('small',{},REL[x.id]))):[el('li',{role:'option','aria-disabled':'true'},'Ninguém com esse nome')]));
  r.length?$('#nome').setAttribute('aria-activedescendant','ac'+foco):$('#nome').removeAttribute('aria-activedescendant');u.children[foco]?.scrollIntoView({block:'nearest'});return r}
-async function pegar(id){$('#nome').value='';foco=0;buscar();$('#nome').blur();await escolher(id,true);if(vista==='ger')$$('.ln').find(c=>c.dataset.id===id)?.scrollIntoView({block:'center'})}
+async function pegar(id){$('#nome').value='';foco=0;buscar();$('#nome').blur();if(vista==='exp')return focar(id);await escolher(id,true);if(vista==='ger')$$('.ln').find(c=>c.dataset.id===id)?.scrollIntoView({block:'center'})}
 $('#nome').oninput=()=>{foco=0;buscar()};$('#nome').onfocus=buscar;$('#nome').onblur=()=>{$('#achados').hidden=true;$('#nome').setAttribute('aria-expanded',false)};
 $('#nome').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();foco+=e.key==='ArrowDown'?1:-1;buscar()}else if(e.key==='Enter'){const r=buscar();if(r[foco])pegar(r[foco].id)}else if(e.key==='Escape'){$('#nome').value='';buscar()}};
 
@@ -589,14 +685,52 @@ $('#arq').onchange=async e=>{const arq=e.target.files[0];if(!arq)return;let o;tr
  e.target.value='';const tem=S.ad.length||Object.keys(S.ed).length||Object.keys(S.re).length;if(tem&&!await confirmar('O backup vai substituir o que está preenchido agora.','Abrir backup'))return;
  S=o;sel=null;sujo=false;tudo();perguntas();avisar('Backup aberto.')};
 
+/* ==== explorar: uma pessoa por vez, tocar para andar ==== */
+let foco1='francisco';
+const ramoCom=id=>{const k=RAM[id];return k==='fi'?'desc':k||''};
+const ABAS=['arvore','ger','per','pis'];
+const lerRota=()=>{const h=location.hash.slice(1),m=/^p\/(.+)$/.exec(h);let id='francisco';try{if(m)id=decodeURIComponent(m[1])}catch(_){}return{v:ABAS.includes(h)?h:'exp',id:P[id]?id:'francisco'}};
+/* cada aba, pessoa e painel aberto é um passo do botão voltar */
+function vaiPara(h){if(history.state?.painel)history.replaceState(null,'','#'+h);else if(location.hash!=='#'+h)history.pushState(null,'','#'+h);rota()}
+function rota(){const {v,id}=lerRota();if(v==='exp')foco1=id;
+ if(v!==vista){vista=v;if(v==='per')perguntas();if(v==='arvore'&&!arvVista){arvVista=true;porRamo('desc')}botoesVista()}
+ painel();marcar();if(v==='exp')explorar(true)}
+function focar(id){if(!P[id])return;if(sel!==id)sel=null;vaiPara('p/'+encodeURIComponent(id))}
+addEventListener('popstate',()=>{if(sel&&!history.state?.painel){if(sujo){history.pushState({painel:1},'');return fechar()}sel=null;modo='ver'}rota()});
+function cartao(id,cls=''){const x=P[id],n=filhos(id).length,b=el('button',{type:'button',className:`cx ${cls}${x.ded?' duv':''}${id===REF?' eu':''}`,onclick:()=>focar(id)},el('b',{},x.n),el('small',{},[id===REF?'você':'',anos(x)].filter(Boolean).join(' · ')),n&&cls!=='pai'?el('small',{className:'nf'},n===1?'1 filho(a)':n+' filhos'):null);
+ if(cls==='pai'&&x.p.some(Boolean))b.append(el('small',{className:'nf'},'tem pais na árvore'));return b}
+function explorar(topo){if(!P[foco1])foco1='francisco';const id=foco1,x=P[id],E=$('#ex'),pp=x.p.filter(Boolean),cj=conj(id),fi=filhos(id),ir=irmaos(id);
+ const por=(a,b)=>(+ano(P[a.id].nasc).replace(/\D/g,'')||9999)-(+ano(P[b.id].nasc).replace(/\D/g,'')||9999);fi.sort(por);ir.sort(por);
+ // linha direta, do mais antigo até a pessoa
+ const lin=[id];for(let q=id;q=P[q].p[0]||P[q].p[1];)lin.unshift(q);
+ const atalhos=[['francisco','Francisco e Iría'],...filhos('francisco').map(f=>[f.id,f.n.replace(/ (Francisco|José|Maria)? ?Muller$/,'')]),['stefano','Estevão'],['cornelius','Müller mais antigos'],['jules','Vuadens, da Suíça'],['hermann','Reinisch']].filter(a=>P[a[0]]);
+ const quem=el('select',{id:'quem',onchange:e=>{if(e.target.value)S.eu=e.target.value;else delete S.eu;tudo();if(S.eu)focar(S.eu)}},el('option',{value:''},'Ninguém escolhido'),...todos().filter(a=>GER[a.id]<=2&&a.vivo!==false&&(RAM[a.id]!=='F'&&RAM[a.id]!=='I')).sort((a,b)=>a.n.localeCompare(b.n)).map(a=>el('option',{value:a.id},a.n)));quem.value=REF||'';
+ const sec=(t,...f)=>el('section',{className:'bl'},el('h3',{},t),...f);
+ const chips=el('div',{className:'rol',role:'group','aria-label':'Ir para'},atalhos.map(([i,t])=>el('button',{type:'button','aria-pressed':String(i===id),onclick:()=>focar(i)},t)));
+ const trilho=lin.length>1?el('nav',{className:'rol lin','aria-label':'Linha direta'},lin.flatMap((i,k)=>[k?el('span',{'aria-hidden':'true'},'›'):null,el('button',{type:'button','aria-current':i===id?'true':null,onclick:()=>focar(i)},curto(i))])):null;
+ const gr=(l,cls)=>el('div',{className:'grade'+(cls==='pai'&&l.length>1?' dois':'')},l.map(i=>cartao(i,cls)));
+ const irm=ir.map(a=>a.id);
+ E.replaceChildren(chips,trilho||'',
+  pp.length?sec('Pais',gr(pp,'pai')):el('p',{className:'vaz'},'Os pais ainda não estão na árvore.'),el('i',{className:'elo'}),
+  el('article',{className:'fx'+(x.ded?' duv':''),tabIndex:-1},el('p',{className:'rel'},REL[id][0].toUpperCase()+REL[id].slice(1)),el('h2',{},x.n),
+   el('p',{className:'dd'},[datas(x),x.local].filter(Boolean).join(' · ')||'Falta saber datas e cidade'),partiu(x)?el('p',{className:'mem'},flor(),'em memória'):null,x.ded?el('p',{className:'duvt'},'? '+x.ded):null,
+   cj.length?el('div',{className:'com'},el('span',{},cj.length>1?'Com':casado(id,cj[0])?(P[id].rel||P[cj[0]].rel?'Namora com':'Casamento com'):'Filhos com'),...cj.map(c=>el('button',{type:'button',onclick:()=>focar(c)},P[c].n))):null,
+   el('div',{className:'fila'},el('button',{type:'button',className:'p',onclick:()=>escolher(id)},'Detalhes e fontes'),el('button',{type:'button',onclick:()=>naArvore(id)},'Ver na árvore'))),
+  fi.length?el('i',{className:'elo'}):'',fi.length?sec(`Filhos (${fi.length})`,gr(fi.map(a=>a.id))):'',
+  irm.length?sec(`Irmãos (${irm.length})`,gr(irm.slice(0,4)),irm.length>4?el('details',{},el('summary',{},`Ver mais ${irm.length-4}`),gr(irm.slice(4))):null):'',
+  el('label',{className:'quem'},el('b',{},'Quem é você na família?'),el('span',{},'Escolha seu nome para ver seu parentesco com cada pessoa. Fica só neste aparelho.'),quem));
+ for(const r of E.querySelectorAll('.rol')){const a=r.querySelector('[aria-pressed=true],[aria-current]');if(a)r.scrollLeft=a.offsetLeft-r.clientWidth/2+a.offsetWidth/2}
+ if(topo)$('#v-exp').scrollTop=0}
+async function naArvore(id){await abrir('arvore');if(!visiveis().has(id)||estreito())porRamo(ramoCom(id));abrirGrupo(id);$('#dica').hidden=true;mexeu=true;porModo(false);sel=id;marcar();z=estreito()?.86:.92;mostrar(id,true)}
+
 /* ==== partes da página ==== */
-let vista='arvore';
-async function abrir(v){if(v===vista)return;if(!await podeSair())return;if(v==='per'||v==='pis'){sel=null;sujo=false;modo='ver';painel();marcar()}vista=v;if(v==='per')perguntas();botoesVista()}
-function botoesVista(){for(const n of ['arvore','ger','per','pis'])$('#v-'+n).hidden=n!==vista;$('#ferr').hidden=vista==='per'||vista==='pis';$('#zoom').hidden=vista!=='arvore';$$('nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
-function botoesLado(){$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===filtro))}
-$$('nav button').forEach(b=>b.onclick=()=>abrir(b.dataset.v));
-$$('.seg button').forEach(b=>b.onclick=async()=>{if(!await podeSair())return;sujo=false;filtro=b.dataset.l;if(sel&&!visiveis().has(sel))sel=null;modo='ver';botoesLado();desenhar();geracoes();painel();mexeu=false;inicio()});
-function tudo(gravar=true){if(gravar)salvar();montar();desenhar();geracoes();contar();painel()}botoesVista();botoesLado();tudo(false);perguntas();pistas();inicio();
+let vista='exp',arvVista=false;
+async function abrir(v){if(v===vista||!await podeSair())return;if(v==='exp'&&sel)foco1=sel;sel=null;sujo=false;modo='ver';vaiPara(v==='exp'?'p/'+encodeURIComponent(foco1):v)}
+function botoesVista(){for(const n of ['exp','arvore','ger','per','pis'])$('#v-'+n).hidden=n!==vista;$('#ferr').hidden=vista==='per'||vista==='pis';$('#zoom').hidden=vista!=='arvore';$('#ramos').hidden=vista==='exp';$$('header nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function botoesLado(){$('#ramos').replaceChildren(...RAMOS().map(([k,t])=>el('button',{type:'button','aria-pressed':String(k===filtro),onclick:async()=>{if(!await podeSair())return;sujo=false;porRamo(k);mexeu=false;inicio();botoesLado()}},t)));const a=$('#ramos [aria-pressed=true]');if(a)$('#ramos').scrollLeft=a.offsetLeft-60}
+$$('header nav button').forEach(b=>b.onclick=()=>abrir(b.dataset.v));
+function tudo(gravar=true){if(gravar)salvar();montar();desenhar();geracoes();contar();painel();if(vista==='exp')explorar()}
+montar();foco1=lerRota().id;botoesVista();botoesLado();tudo(false);perguntas();pistas();inicio();if(lerRota().v!=='exp')rota();
 </script>
 </body>
 </html>
